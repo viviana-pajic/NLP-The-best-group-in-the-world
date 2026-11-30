@@ -1,0 +1,28 @@
+{
+  "id": "spaghetti_aglio_olio",
+  "title": "Spaghetti Aglio e Olio",
+  "cuisine": "Italian",
+  "servings": 2,
+  "cooking_time_min": 17,
+  "dietary_tags": ["vegan", "vegetarian", "dairy-free"],
+  "allergens": ["gluten"],
+  "ingredients": [
+    {"name": "spaghetti", "quantity": 200, "unit": "g"},
+    {"name": "olive oil", "quantity": 60, "unit": "ml"},
+    {"name": "garlic", "quantity": 4, "unit": "clove"},
+    {"name": "chili flakes", "quantity": 0.5, "unit": "tsp"},
+    {"name": "parsley", "quantity": 10, "unit": "g"},
+    {"name": "salt", "quantity": 1, "unit": "tbsp"}
+  ],
+  "steps": [
+    "Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.",
+    "Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.",
+    "Add the chili flakes and take the pan off the heat.",
+    "Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.",
+    "Finish with chopped parsley and serve immediately."
+  ],
+  "substitutions": [
+    {"ingredient": "spaghetti", "substitute": "gluten-free spaghetti", "note": "Makes the dish gluten-free; check the cooking time on the pack."},
+    {"ingredient": "chili flakes", "substitute": "fresh red chili", "note": "Use 1 small chili, thinly sliced, added with the garlic."}
+  ]
+}

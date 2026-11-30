@@ -1,0 +1,22 @@
+{
+  "arborio rice": ["risotto rice", "carnaroli rice"],
+  "bay leaf": ["bay leaves", "lovor"],
+  "black pepper": ["pepper", "ground black pepper", "biber"],
+  "butter": ["unsalted butter", "maslac", "puter"],
+  "carrot": ["carrots", "mrkva"],
+  "chili flakes": ["red pepper flakes", "chilli flakes", "crushed red pepper"],
+  "garlic": ["garlic clove", "garlic cloves", "bijeli luk"],
+  "mushrooms": ["mushroom", "button mushrooms", "champignons", "pečurke", "gljive"],
+  "olive oil": ["extra virgin olive oil", "maslinovo ulje"],
+  "onion": ["onions", "yellow onion", "white onion", "luk", "crni luk"],
+  "parmesan": ["parmigiano reggiano", "parmesan cheese", "grated parmesan"],
+  "parsley": ["fresh parsley", "flat-leaf parsley", "peršun"],
+  "salt": ["sea salt", "so", "sol"],
+  "smoked beef": ["suho meso", "dried beef", "smoked meat"],
+  "spaghetti": ["pasta", "dried spaghetti", "špageti"],
+  "sweet paprika": ["paprika", "paprika powder", "slatka paprika", "aleva paprika"],
+  "tomato paste": ["tomato puree", "paradajz pire", "koncentrat paradajza"],
+  "vegetable oil": ["sunflower oil", "canola oil", "neutral oil", "ulje", "suncokretovo ulje"],
+  "vegetable stock": ["vegetable broth", "stock", "povrtni temeljac"],
+  "white beans": ["dried white beans", "cannellini beans", "beans", "grah"]
+}

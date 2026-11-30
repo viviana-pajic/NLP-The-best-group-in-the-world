@@ -1,0 +1,62 @@
+[
+  {
+    "id": "vivi-01",
+    "author": "Vivi",
+    "category": "lookup",
+    "history": [],
+    "user_input": "Which allergens are in the mushroom risotto?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": ["risotto_ai_funghi"],
+    "reference": "The Risotto ai Funghi contains milk (from the butter and parmesan) and celery (from the vegetable stock)."
+  },
+  {
+    "id": "vivi-02",
+    "author": "Vivi",
+    "category": "lookup",
+    "history": [],
+    "user_input": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": ["spaghetti_aglio_olio"],
+    "reference": "Cook the sliced garlic in the olive oil over low heat for 3 to 4 minutes until pale golden, not brown."
+  },
+  {
+    "id": "vivi-03",
+    "author": "Vivi",
+    "category": "lookup",
+    "history": [],
+    "user_input": "Is the Bosnian grah suitable for vegetarians?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": ["bosnian_grah"],
+    "reference": "No. Bosnian Grah contains smoked beef. It can be made vegan by replacing the smoked beef with smoked tofu added in the last 15 minutes."
+  },
+  {
+    "id": "vivi-04",
+    "author": "Vivi",
+    "category": "substitution",
+    "history": [],
+    "user_input": "Can I make grah with canned beans instead of dried ones?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": ["bosnian_grah"],
+    "reference": "Yes. Use about 3 cans (720 g drained) of white beans, skip the soaking and the first boil, and simmer for 30 minutes in total."
+  },
+  {
+    "id": "vivi-05",
+    "author": "Vivi",
+    "category": "substitution",
+    "history": [],
+    "user_input": "How can I make spaghetti aglio e olio gluten-free?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": ["spaghetti_aglio_olio"],
+    "reference": "Use gluten-free spaghetti instead of regular spaghetti and check the cooking time on the pack."
+  },
+  {
+    "id": "vivi-06",
+    "author": "Vivi",
+    "category": "retrieval_then_tool",
+    "history": ["What do I need for Bosnian grah?"],
+    "user_input": "Scale it to 8 servings.",
+    "expected_route": "mcp_tool",
+    "expected_recipe_ids": ["bosnian_grah"],
+    "reference": "For 8 servings: 1000 g white beans, 600 g smoked beef, 4 onions, 2 carrots, 6 cloves garlic, 6 tbsp vegetable oil, 2 tbsp sweet paprika, 2 tbsp tomato paste, 4 bay leaves, 2 tsp salt and 1 tsp black pepper."
+  }
+]

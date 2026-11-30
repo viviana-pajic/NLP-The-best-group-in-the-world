@@ -1,0 +1,102 @@
+# Flavor Chef: Agentic Culinary Assistant
+
+NLP & LLM Challenge, 3APPAI Deep Learning, Thomas More 2026–2027.
+
+A pantry-to-dinner assistant: *"What can I cook in 25 minutes with what I have?"* → *"Scale the first one to four and tell me what I need to buy."*
+It is built with LlamaIndex + Chroma (RAG), LangGraph (agent), FastMCP (tools), Groq (LLM), Ragas (evaluation) and Streamlit (UI).
+
+**Deadline: Friday 11 December, 17:00.** One ZIP per team with the PDF report, runnable Python files and a slide deck.
+
+## Who owns what
+
+| Part | Owner | Folder |
+|---|---|---|
+| Recipe data, ingredient matching, retrieval (LlamaIndex + Chroma, chunking experiment) | Vivi | `data/`, `flavor_data/` |
+| LangGraph agent, FastMCP server (pantry, scaling, unit conversion), token/latency telemetry | Tommy | `agent/`, `mcp_server/` |
+| Ragas evaluation, Streamlit UI | Muneeb | `evaluation/`, `app/` |
+
+Everyone writes **15 recipes** and **6 evaluation cases**, and reviews another teammate's cases.
+
+## Repository structure
+
+```
+data/
+  recipes/            one JSON file per recipe          -> docs/RECIPE_FORMAT.md
+  ingredients.json    ingredient names + aliases
+  eval_cases.json     evaluation questions (all of us)  -> docs/EVAL_CASES.md
+flavor_data/          data layer: load recipes, chunking, Chroma, retrieve()   [Vivi]
+agent/                LangGraph agent                                         [Tommy]
+mcp_server/           FastMCP server                                          [Tommy]
+evaluation/           Ragas scripts                                           [Muneeb]
+app/                  Streamlit UI                                            [Muneeb]
+docs/                 formats, example outputs, report material
+build_index.py        check recipes + build the vector store
+try_retrieval.py      ask a question, see the retrieved chunks
+requirements.txt      all Python packages (add yours here)
+```
+
+`agent/`, `mcp_server/`, `evaluation/` and `app/` are created by their owners.
+
+## Setup (once)
+
+Python 3.11 or 3.12.
+
+```bash
+git clone https://github.com/viviana-pajic/NLP-The-best-group-in-the-world.git
+cd NLP-The-best-group-in-the-world
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+# source .venv/bin/activate     # Mac / Linux
+pip install -r requirements.txt
+python build_index.py            # first run downloads the embedding model (~130 MB)
+python try_retrieval.py
+```
+
+`chroma_db/` (the vector store) is **not** in Git. Everyone builds it locally with `python build_index.py`. Run it again after `git pull` if recipes changed.
+
+## Using the data layer from your code
+
+Run your scripts from the repository root, so `import flavor_data` works.
+
+```python
+from flavor_data import retrieve, get_recipe, normalize
+
+# 1) Retrieval: for the agent's "retrieve" route, the UI chunk panel and Ragas
+hits = retrieve("Can I make grah with canned beans?", strategy="section", top_k=4)
+# optional filters: diet=["vegetarian"], max_time=30
+# each hit: {"text", "score", "recipe_id", "title", "section", "strategy"}
+
+contexts = [h["text"] for h in hits]          # -> Ragas retrieved_contexts / LLM prompt
+
+# 2) Full recipe with quantities: for the MCP scale_recipe tool
+recipe = get_recipe("bosnian_grah")
+recipe["servings"]                             # 4
+recipe["ingredients"]                          # [{"name": "white beans", "quantity": 500, "unit": "g"}, ...]
+
+# 3) Ingredient names: for the pantry
+normalize("pasta")       # -> "spaghetti"
+normalize("suho meso")   # -> "smoked beef"
+normalize("dragon fruit")  # -> None (unknown, tell Vivi to add it)
+```
+
+A real output example is in `docs/example_retrieve_output.json`.
+
+- **Pantry (Tommy):** store pantry items as a list of strings. Pass them through `normalize()` so they match recipe ingredient names.
+- **Chunking strategies:** `"section"` (one chunk per overview / ingredients / steps / substitutions) and `"fixed"` (128 tokens, 20 overlap). Both are built by `build_index.py`, so the same questions can be compared.
+
+## Coming next from Vivi
+
+- `match_pantry(recipe_id, pantry)` → `{"have": [...], "missing": [...]}`
+- `find_recipes_for_pantry(pantry, max_time, diet)` → recipes ranked by fewest missing ingredients
+- Chunking comparison (fixed vs section) on `data/eval_cases.json`
+
+## Git rules (keep it simple)
+
+1. `git pull` before you start working.
+2. Only change files in **your own folders**. For shared files (`requirements.txt`, `README.md`, `data/eval_cases.json`), tell the group first.
+3. Commit small, push often: `git add .` → `git commit -m "what you did"` → `git pull` → `git push`.
+4. Never commit `.venv/`, `chroma_db/`, `.env` or API keys (already in `.gitignore`). Put the Groq key in a `.env` file.
+
+## GenAI disclosure
+
+Log every use of AI tools in `docs/genai_log.md`: which tool, the prompt, what it produced, and what we checked or changed.
