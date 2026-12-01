@@ -1,0 +1,40 @@
+{
+  "id": "punjene_paprike",
+  "title": "Punjene Paprike (Stuffed Peppers in Tomato Sauce)",
+  "cuisine": "Bosnian",
+  "servings": 5,
+  "cooking_time_min": 100,
+  "calories_per_serving": 600,
+  "dietary_tags": ["high-protein"],
+  "allergens": ["gluten", "milk"],
+  "ingredients": [
+    {"name": "bell pepper", "quantity": 10, "unit": "piece"},
+    {"name": "minced beef", "quantity": 500, "unit": "g"},
+    {"name": "rice", "quantity": 100, "unit": "g"},
+    {"name": "onion", "quantity": 1, "unit": "piece"},
+    {"name": "garlic", "quantity": 2, "unit": "clove"},
+    {"name": "sweet paprika", "quantity": 1, "unit": "tsp"},
+    {"name": "parsley", "quantity": 10, "unit": "g"},
+    {"name": "salt", "quantity": 1.5, "unit": "tsp"},
+    {"name": "black pepper", "quantity": 0.5, "unit": "tsp"},
+    {"name": "vegetable oil", "quantity": 3, "unit": "tbsp"},
+    {"name": "flour", "quantity": 1, "unit": "tbsp"},
+    {"name": "tomato passata", "quantity": 500, "unit": "g"},
+    {"name": "water", "quantity": 500, "unit": "ml"},
+    {"name": "sour cream", "quantity": 200, "unit": "g"}
+  ],
+  "steps": [
+    "Cut the tops off the peppers, keep them as lids, and remove the seeds.",
+    "Fry the finely chopped onion in 1 tbsp oil for 5 minutes, add the minced garlic for 1 minute and let it cool.",
+    "Mix the minced beef with the onion, the rinsed raw rice, sweet paprika, chopped parsley, salt and black pepper.",
+    "Fill the peppers only three quarters full, because the rice swells, and close them with their lids.",
+    "Stand the peppers upright in a pot. In a pan heat the remaining oil, stir in the flour for 1 minute, then whisk in the tomato passata and the water and season with a pinch of salt.",
+    "Pour the sauce over the peppers, cover and simmer over low heat for 60 to 70 minutes until the peppers and rice are soft.",
+    "Serve hot with a spoon of sour cream."
+  ],
+  "substitutions": [
+    {"ingredient": "minced beef", "substitute": "mushrooms", "note": "Use 400 g chopped mushrooms and 50 g more rice for a vegetarian (posne) version."},
+    {"ingredient": "flour", "substitute": "no flour", "note": "Skip the roux and simmer uncovered for the last 15 minutes to thicken the sauce; makes the dish gluten-free."},
+    {"ingredient": "sour cream", "substitute": "plain yogurt", "note": "Use the same amount of thick plain yogurt."}
+  ]
+}

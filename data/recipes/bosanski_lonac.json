@@ -1,0 +1,36 @@
+{
+  "id": "bosanski_lonac",
+  "title": "Bosanski Lonac (Bosnian Pot Stew)",
+  "cuisine": "Bosnian",
+  "servings": 6,
+  "cooking_time_min": 180,
+  "calories_per_serving": 530,
+  "dietary_tags": ["gluten-free", "dairy-free", "high-protein"],
+  "allergens": [],
+  "ingredients": [
+    {"name": "stewing beef", "quantity": 500, "unit": "g"},
+    {"name": "lamb", "quantity": 500, "unit": "g"},
+    {"name": "potatoes", "quantity": 800, "unit": "g"},
+    {"name": "cabbage", "quantity": 500, "unit": "g"},
+    {"name": "carrot", "quantity": 3, "unit": "piece"},
+    {"name": "onion", "quantity": 2, "unit": "piece"},
+    {"name": "tomatoes", "quantity": 3, "unit": "piece"},
+    {"name": "garlic", "quantity": 8, "unit": "clove"},
+    {"name": "parsley", "quantity": 20, "unit": "g"},
+    {"name": "black pepper", "quantity": 1, "unit": "tsp"},
+    {"name": "salt", "quantity": 2, "unit": "tsp"},
+    {"name": "water", "quantity": 1, "unit": "l"}
+  ],
+  "steps": [
+    "Cut the beef and lamb into large pieces of 4 to 5 cm.",
+    "Cut the potatoes, cabbage, carrots, onions and tomatoes into large chunks.",
+    "Layer the meat and the vegetables in a large heavy pot (traditionally a clay pot), adding the whole garlic cloves, whole peppercorns, chopped parsley and salt between the layers.",
+    "Pour in the water.",
+    "Cover with a tight lid and cook over very low heat for 3 hours without stirring, until the meat is very tender.",
+    "Serve straight from the pot with bread."
+  ],
+  "substitutions": [
+    {"ingredient": "lamb", "substitute": "stewing beef", "note": "Use only beef (1 kg in total) for a milder taste."},
+    {"ingredient": "cabbage", "substitute": "green beans", "note": "Use about 400 g of green beans cut in half."}
+  ]
+}

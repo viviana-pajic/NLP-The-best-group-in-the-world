@@ -1,0 +1,35 @@
+{
+  "id": "pizza_margherita",
+  "title": "Pizza Margherita (Neapolitan Style)",
+  "cuisine": "Italian",
+  "servings": 4,
+  "cooking_time_min": 540,
+  "calories_per_serving": 970,
+  "dietary_tags": ["vegetarian"],
+  "allergens": ["gluten", "milk"],
+  "ingredients": [
+    {"name": "flour", "quantity": 600, "unit": "g"},
+    {"name": "water", "quantity": 390, "unit": "ml"},
+    {"name": "salt", "quantity": 15, "unit": "g"},
+    {"name": "yeast", "quantity": 2, "unit": "g"},
+    {"name": "canned tomatoes", "quantity": 400, "unit": "g"},
+    {"name": "mozzarella", "quantity": 400, "unit": "g"},
+    {"name": "parmesan", "quantity": 20, "unit": "g"},
+    {"name": "basil", "quantity": 10, "unit": "g"},
+    {"name": "olive oil", "quantity": 4, "unit": "tbsp"}
+  ],
+  "steps": [
+    "Dissolve the fresh yeast in the water, add a tenth of the flour, then the salt, then the rest of the flour little by little.",
+    "Knead for 15 to 20 minutes until smooth and elastic, cover and rest for 2 hours.",
+    "Divide the dough into 4 balls of about 250 g, cover and leave them to rise for at least 6 more hours (at least 8 hours in total).",
+    "Crush the peeled tomatoes by hand with a pinch of salt. Tear the mozzarella and let it drain.",
+    "Heat the oven to its highest temperature (250 to 280 °C) with a pizza stone or heavy tray inside for 45 minutes.",
+    "Stretch each ball by hand into a disc of about 30 cm, with a thicker rim. Do not use a rolling pin.",
+    "Spread the tomato, add mozzarella, a little grated cheese, basil leaves and a drizzle of olive oil, and bake for 6 to 8 minutes until the rim is puffed and spotted. (A wood-fired oven at about 430 °C needs only 60 to 90 seconds.)"
+  ],
+  "substitutions": [
+    {"ingredient": "mozzarella", "substitute": "buffalo mozzarella", "note": "Use mozzarella di bufala campana for Margherita 'extra'."},
+    {"ingredient": "flour", "substitute": "gluten-free pizza flour", "note": "Makes the pizza gluten-free; the dough needs less kneading."},
+    {"ingredient": "mozzarella", "substitute": "vegan mozzarella", "note": "Makes the pizza vegan when you also skip the grated cheese."}
+  ]
+}

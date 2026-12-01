@@ -1,18 +1,18 @@
 [
   {
     "text": "Substitutions for Bosnian Grah (Bean Stew with Smoked Beef):\n- Instead of white beans use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.\n- Instead of smoked beef use smoked sausage. Slice the sausage and add it for the last 30 minutes only.\n- Instead of smoked beef use smoked tofu. Add in the last 15 minutes; makes the dish vegan.",
-    "score": 0.438,
+    "score": 0.808,
     "recipe_id": "bosnian_grah",
     "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
     "section": "substitutions",
     "strategy": "section"
   },
   {
-    "text": "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
-    "score": 0.427,
+    "text": "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+    "score": 0.785,
     "recipe_id": "bosnian_grah",
     "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
-    "section": "overview",
+    "section": "ingredients",
     "strategy": "section"
   }
 ]

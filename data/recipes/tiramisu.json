@@ -1,0 +1,31 @@
+{
+  "id": "tiramisu",
+  "title": "Tiramisù (Treviso Original)",
+  "cuisine": "Italian",
+  "servings": 8,
+  "cooking_time_min": 270,
+  "calories_per_serving": 620,
+  "dietary_tags": ["vegetarian"],
+  "allergens": ["gluten", "eggs", "milk"],
+  "ingredients": [
+    {"name": "eggs", "quantity": 4, "unit": "piece"},
+    {"name": "sugar", "quantity": 150, "unit": "g"},
+    {"name": "mascarpone", "quantity": 500, "unit": "g"},
+    {"name": "savoiardi", "quantity": 500, "unit": "g"},
+    {"name": "espresso", "quantity": 300, "unit": "ml"},
+    {"name": "cocoa powder", "quantity": 2, "unit": "tbsp"}
+  ],
+  "steps": [
+    "Make the espresso and let it cool to room temperature.",
+    "Separate the eggs. Whisk the yolks with the sugar for 5 minutes until pale and fluffy.",
+    "Add the mascarpone and whisk briefly until smooth. Beat the egg whites to stiff peaks and gently fold them in.",
+    "Dip each savoiardi biscuit very quickly in the coffee and lay them side by side in a dish.",
+    "Cover with half of the cream, add a second layer of soaked biscuits and finish with the rest of the cream.",
+    "Chill for at least 4 hours and dust with cocoa powder just before serving. The original recipe has no alcohol and no cream."
+  ],
+  "substitutions": [
+    {"ingredient": "eggs", "substitute": "pasteurised eggs", "note": "Use pasteurised eggs, because the eggs are eaten raw (safer for pregnant women, children and the elderly)."},
+    {"ingredient": "savoiardi", "substitute": "gluten-free ladyfingers", "note": "Makes the dessert gluten-free."},
+    {"ingredient": "espresso", "substitute": "decaf espresso", "note": "Use decaffeinated coffee for children or in the evening."}
+  ]
+}

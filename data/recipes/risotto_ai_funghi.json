@@ -3,34 +3,36 @@
   "title": "Risotto ai Funghi (Mushroom Risotto)",
   "cuisine": "Italian",
   "servings": 4,
-  "cooking_time_min": 40,
+  "cooking_time_min": 45,
+  "calories_per_serving": 550,
   "dietary_tags": ["vegetarian", "gluten-free"],
   "allergens": ["milk", "celery"],
   "ingredients": [
     {"name": "arborio rice", "quantity": 320, "unit": "g"},
-    {"name": "mushrooms", "quantity": 400, "unit": "g"},
+    {"name": "dried porcini", "quantity": 20, "unit": "g"},
+    {"name": "mushrooms", "quantity": 300, "unit": "g"},
     {"name": "vegetable stock", "quantity": 1.2, "unit": "l"},
     {"name": "onion", "quantity": 1, "unit": "piece"},
-    {"name": "garlic", "quantity": 2, "unit": "clove"},
     {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
-    {"name": "butter", "quantity": 30, "unit": "g"},
+    {"name": "dry white wine", "quantity": 100, "unit": "ml"},
+    {"name": "butter", "quantity": 40, "unit": "g"},
     {"name": "parmesan", "quantity": 50, "unit": "g"},
     {"name": "parsley", "quantity": 10, "unit": "g"},
     {"name": "salt", "quantity": 1, "unit": "tsp"},
     {"name": "black pepper", "quantity": 0.5, "unit": "tsp"}
   ],
   "steps": [
-    "Heat the vegetable stock in a saucepan and keep it at a gentle simmer.",
-    "Heat the olive oil in a wide pan and fry the sliced mushrooms over high heat for 5 minutes until golden. Take them out and set aside.",
-    "In the same pan cook the finely chopped onion over medium heat for 4 minutes, then add the minced garlic for 1 minute.",
-    "Add the arborio rice and stir for 2 minutes until the grains are coated and slightly translucent.",
-    "Add the hot stock one ladle at a time, stirring often and waiting until each ladle is almost absorbed before adding the next. This takes about 18 to 20 minutes, until the rice is creamy and just tender.",
-    "Stir the mushrooms back in. Take the pan off the heat, stir in the butter and grated parmesan, and rest for 2 minutes.",
-    "Season with salt and pepper and serve topped with chopped parsley."
+    "Soak the dried porcini in 200 ml warm water for 20 minutes. Chop them and add the strained soaking water to the stock.",
+    "Heat the stock and keep it at a gentle simmer.",
+    "Heat the olive oil in a wide pan and fry the sliced mushrooms and chopped porcini over high heat for 5 minutes. Take them out.",
+    "In the same pan cook the finely chopped onion over medium heat for 4 minutes, add the arborio rice and stir for 2 minutes until the grains are translucent.",
+    "Pour in the white wine and stir until it has evaporated.",
+    "Add the hot stock one ladle at a time, stirring and waiting until each ladle is almost absorbed, for about 18 minutes until the rice is creamy and just tender. Stir the mushrooms back in.",
+    "Take the pan off the heat, stir in the cold butter and grated parmesan (mantecatura), rest for 2 minutes, season and serve with chopped parsley."
   ],
   "substitutions": [
-    {"ingredient": "arborio rice", "substitute": "carnaroli rice", "note": "Use the same amount; carnaroli is slightly more forgiving and stays creamy."},
+    {"ingredient": "arborio rice", "substitute": "carnaroli rice", "note": "Use the same amount; carnaroli stays creamy and is more forgiving."},
     {"ingredient": "parmesan", "substitute": "vegetarian hard cheese", "note": "Traditional Parmigiano Reggiano is made with animal rennet, so strict vegetarians should use a vegetarian hard cheese."},
-    {"ingredient": "butter", "substitute": "olive oil", "note": "Use 2 tbsp olive oil and skip the parmesan to make the dish dairy-free."}
+    {"ingredient": "dry white wine", "substitute": "vegetable stock", "note": "Use the same amount of stock and a squeeze of lemon at the end."}
   ]
 }

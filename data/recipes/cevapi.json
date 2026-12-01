@@ -1,0 +1,35 @@
+{
+  "id": "cevapi",
+  "title": "Sarajevski Ćevapi (Grilled Minced Meat in Somun)",
+  "cuisine": "Bosnian",
+  "servings": 4,
+  "cooking_time_min": 150,
+  "calories_per_serving": 1440,
+  "dietary_tags": ["high-protein"],
+  "allergens": ["gluten", "milk"],
+  "ingredients": [
+    {"name": "minced beef", "quantity": 700, "unit": "g"},
+    {"name": "minced lamb", "quantity": 300, "unit": "g"},
+    {"name": "salt", "quantity": 3, "unit": "tsp"},
+    {"name": "black pepper", "quantity": 0.5, "unit": "tsp"},
+    {"name": "baking soda", "quantity": 0.5, "unit": "tsp"},
+    {"name": "water", "quantity": 100, "unit": "ml"},
+    {"name": "somun", "quantity": 4, "unit": "piece"},
+    {"name": "onion", "quantity": 2, "unit": "piece"},
+    {"name": "kajmak", "quantity": 150, "unit": "g"}
+  ],
+  "steps": [
+    "Dissolve the baking soda in the cold water.",
+    "Mix the minced beef and lamb with the salt, black pepper and the soda water and knead for 10 minutes until sticky and smooth.",
+    "Cover and rest the meat in the fridge for at least 2 hours, ideally overnight.",
+    "With wet hands shape the meat into fingers about 6 cm long and 2 cm thick.",
+    "Grill the ćevapi on a very hot grill for 8 to 10 minutes, turning them, until browned on all sides and cooked through.",
+    "Cut the somun open and warm it on the grill, pressing it into the meat juices.",
+    "Serve 10 ćevapi in each somun with finely chopped raw onion and kajmak."
+  ],
+  "substitutions": [
+    {"ingredient": "minced lamb", "substitute": "minced beef", "note": "Use only beef (1 kg) for a milder taste."},
+    {"ingredient": "kajmak", "substitute": "ajvar", "note": "Serve with ajvar (roasted pepper relish) instead; makes the dish dairy-free."},
+    {"ingredient": "somun", "substitute": "gluten-free flatbread", "note": "Makes the dish gluten-free."}
+  ]
+}

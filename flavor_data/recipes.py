@@ -6,7 +6,7 @@ from .ingredients import load_ingredients
 
 RECIPE_DIR = Path(__file__).resolve().parent.parent / "data" / "recipes"
 
-REQUIRED_FIELDS = ["id", "title", "cuisine", "servings", "cooking_time_min",
+REQUIRED_FIELDS = ["id", "title", "cuisine", "servings", "cooking_time_min", "calories_per_serving",
                    "dietary_tags", "allergens", "ingredients", "steps", "substitutions"]
 DIETARY_TAGS = ["vegan", "vegetarian", "pescatarian", "gluten-free", "dairy-free",
                 "nut-free", "high-protein", "low-carb"]
@@ -23,7 +23,7 @@ def check_recipe(recipe: dict, file_name: str) -> list[str]:
 
     if file_name != recipe["id"] + ".json":
         problems.append(f"{file_name}: file name must be '{recipe['id']}.json'")
-    for field in ("servings", "cooking_time_min"):
+    for field in ("servings", "cooking_time_min", "calories_per_serving"):
         if not isinstance(recipe[field], (int, float)):
             problems.append(f"{file_name}: '{field}' must be a number, not \"{recipe[field]}\"")
     for tag in recipe["dietary_tags"]:
@@ -85,6 +85,7 @@ def recipe_sections(recipe: dict) -> dict[str, str]:
     return {
         "overview": f"{title}. {recipe['cuisine']} dish. Serves {recipe['servings']}. "
                     f"Cooking time: {_number(recipe['cooking_time_min'])} minutes. "
+                    f"About {_number(recipe['calories_per_serving'])} kcal per serving. "
                     f"Dietary: {tags}. Allergens: {allergens}.",
         "ingredients": f"Ingredients for {title} (serves {recipe['servings']}):\n" + "\n".join(
             f"- {_number(i['quantity'])} {i['unit']} {i['name']}" for i in recipe["ingredients"]),

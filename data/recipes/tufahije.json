@@ -1,0 +1,30 @@
+{
+  "id": "tufahije",
+  "title": "Tufahije (Walnut-Stuffed Poached Apples)",
+  "cuisine": "Bosnian",
+  "servings": 6,
+  "cooking_time_min": 120,
+  "calories_per_serving": 690,
+  "dietary_tags": ["vegetarian", "gluten-free"],
+  "allergens": ["nuts", "milk"],
+  "ingredients": [
+    {"name": "apples", "quantity": 6, "unit": "piece"},
+    {"name": "sugar", "quantity": 500, "unit": "g"},
+    {"name": "water", "quantity": 1, "unit": "l"},
+    {"name": "lemon", "quantity": 1, "unit": "piece"},
+    {"name": "walnuts", "quantity": 150, "unit": "g"},
+    {"name": "whipped cream", "quantity": 200, "unit": "ml"}
+  ],
+  "steps": [
+    "Bring the water, sugar and the juice of the lemon to the boil in a wide pot.",
+    "Peel the firm, slightly sour apples and remove the cores, leaving them whole.",
+    "Poach the apples in the simmering syrup for 10 to 15 minutes, turning them, until soft but still holding their shape. Lift them out and let them cool.",
+    "Mix the ground walnuts with 4 tbsp of the syrup and fill the apples with it.",
+    "Boil the remaining syrup for 10 minutes until slightly thick and pour some over the apples.",
+    "Chill for at least 1 hour and serve in glasses with syrup and whipped cream on top."
+  ],
+  "substitutions": [
+    {"ingredient": "walnuts", "substitute": "hazelnuts", "note": "Use the same amount of ground hazelnuts; still a tree-nut allergen."},
+    {"ingredient": "whipped cream", "substitute": "coconut whipped cream", "note": "Makes the dessert dairy-free and vegan."}
+  ]
+}

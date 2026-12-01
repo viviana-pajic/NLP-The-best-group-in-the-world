@@ -4,6 +4,7 @@
   "cuisine": "Bosnian",
   "servings": 4,
   "cooking_time_min": 110,
+  "calories_per_serving": 740,
   "dietary_tags": ["gluten-free", "dairy-free", "high-protein"],
   "allergens": [],
   "ingredients": [
@@ -17,7 +18,8 @@
     {"name": "tomato paste", "quantity": 1, "unit": "tbsp"},
     {"name": "bay leaf", "quantity": 2, "unit": "piece"},
     {"name": "salt", "quantity": 1, "unit": "tsp"},
-    {"name": "black pepper", "quantity": 0.5, "unit": "tsp"}
+    {"name": "black pepper", "quantity": 0.5, "unit": "tsp"},
+    {"name": "water", "quantity": 2, "unit": "l"}
   ],
   "steps": [
     "Soak the dried white beans in cold water overnight, then drain and rinse them.",

@@ -1,0 +1,39 @@
+{
+  "id": "sarma",
+  "title": "Sarma (Sour Cabbage Rolls with Meat and Rice)",
+  "cuisine": "Bosnian",
+  "servings": 6,
+  "cooking_time_min": 240,
+  "calories_per_serving": 650,
+  "dietary_tags": ["gluten-free", "dairy-free", "high-protein"],
+  "allergens": [],
+  "ingredients": [
+    {"name": "sour cabbage", "quantity": 1, "unit": "piece"},
+    {"name": "minced beef", "quantity": 700, "unit": "g"},
+    {"name": "rice", "quantity": 150, "unit": "g"},
+    {"name": "onion", "quantity": 2, "unit": "piece"},
+    {"name": "garlic", "quantity": 3, "unit": "clove"},
+    {"name": "smoked beef", "quantity": 300, "unit": "g"},
+    {"name": "vegetable oil", "quantity": 3, "unit": "tbsp"},
+    {"name": "sweet paprika", "quantity": 1, "unit": "tbsp"},
+    {"name": "tomato paste", "quantity": 2, "unit": "tbsp"},
+    {"name": "bay leaf", "quantity": 2, "unit": "piece"},
+    {"name": "salt", "quantity": 1, "unit": "tsp"},
+    {"name": "black pepper", "quantity": 1, "unit": "tsp"},
+    {"name": "water", "quantity": 2, "unit": "l"}
+  ],
+  "steps": [
+    "Separate the leaves of the sour cabbage head and cut away the thick part of each vein. If the leaves are very salty, rinse them in cold water.",
+    "Fry the finely chopped onion in the oil for 5 minutes, add the minced garlic for 1 minute and let it cool.",
+    "Mix the minced beef with the onion, the rinsed rice, 100 g of the smoked beef cut into small cubes, the sweet paprika, salt and black pepper.",
+    "Put 1 tablespoon of filling on each leaf, roll it up tightly and tuck the ends in.",
+    "Line a large pot with the chopped leftover cabbage, then layer the rolls tightly, putting the rest of the smoked beef in pieces and the bay leaves between the layers.",
+    "Stir the tomato paste into the water and pour it over the rolls until they are just covered. Put a plate on top so the rolls do not move.",
+    "Cover and simmer over very low heat for 3 hours. Sarma is even better reheated the next day."
+  ],
+  "substitutions": [
+    {"ingredient": "minced beef", "substitute": "mixed beef and lamb mince", "note": "Use half beef and half lamb for a richer taste."},
+    {"ingredient": "sour cabbage", "substitute": "fresh cabbage leaves", "note": "Blanch the leaves for 3 minutes in water with a splash of vinegar; the taste is milder than fermented cabbage."},
+    {"ingredient": "smoked beef", "substitute": "smoked beef ribs", "note": "Put the ribs between the layers for a deeper smoky broth."}
+  ]
+}

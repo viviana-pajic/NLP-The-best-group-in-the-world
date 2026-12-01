@@ -4,6 +4,7 @@
   "cuisine": "Italian",
   "servings": 2,
   "cooking_time_min": 17,
+  "calories_per_serving": 650,
   "dietary_tags": ["vegan", "vegetarian", "dairy-free"],
   "allergens": ["gluten"],
   "ingredients": [

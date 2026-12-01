@@ -57,6 +57,6 @@
     "user_input": "Scale it to 8 servings.",
     "expected_route": "mcp_tool",
     "expected_recipe_ids": ["bosnian_grah"],
-    "reference": "For 8 servings: 1000 g white beans, 600 g smoked beef, 4 onions, 2 carrots, 6 cloves garlic, 6 tbsp vegetable oil, 2 tbsp sweet paprika, 2 tbsp tomato paste, 4 bay leaves, 2 tsp salt and 1 tsp black pepper."
+    "reference": "For 8 servings: 1000 g white beans, 600 g smoked beef, 4 onions, 2 carrots, 6 cloves garlic, 6 tbsp vegetable oil, 2 tbsp sweet paprika, 2 tbsp tomato paste, 4 bay leaves, 2 tsp salt, 1 tsp black pepper and 4 l water."
   }
 ]

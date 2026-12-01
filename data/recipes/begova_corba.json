@@ -1,0 +1,41 @@
+{
+  "id": "begova_corba",
+  "title": "Begova Čorba (Bey's Chicken and Okra Soup)",
+  "cuisine": "Bosnian",
+  "servings": 6,
+  "cooking_time_min": 90,
+  "calories_per_serving": 430,
+  "dietary_tags": ["high-protein"],
+  "allergens": ["gluten", "eggs", "milk", "celery"],
+  "ingredients": [
+    {"name": "chicken", "quantity": 800, "unit": "g"},
+    {"name": "carrot", "quantity": 2, "unit": "piece"},
+    {"name": "celery root", "quantity": 100, "unit": "g"},
+    {"name": "parsley root", "quantity": 1, "unit": "piece"},
+    {"name": "dried okra", "quantity": 30, "unit": "g"},
+    {"name": "lemon", "quantity": 1, "unit": "piece"},
+    {"name": "butter", "quantity": 30, "unit": "g"},
+    {"name": "flour", "quantity": 2, "unit": "tbsp"},
+    {"name": "eggs", "quantity": 2, "unit": "piece"},
+    {"name": "sour cream", "quantity": 200, "unit": "g"},
+    {"name": "parsley", "quantity": 10, "unit": "g"},
+    {"name": "salt", "quantity": 2, "unit": "tsp"},
+    {"name": "black pepper", "quantity": 0.5, "unit": "tsp"},
+    {"name": "water", "quantity": 2, "unit": "l"}
+  ],
+  "steps": [
+    "Put the chicken thighs and drumsticks in a pot with the water, bring to the boil and skim the foam.",
+    "Add the whole carrots, celery root and parsley root and the salt and simmer for 45 minutes.",
+    "Meanwhile soak the dried okra for 20 minutes in warm water with the juice of half the lemon, then cook it in fresh salted water for 15 minutes and drain.",
+    "Take out the chicken and vegetables. Remove the skin and bones, shred the meat and dice the vegetables.",
+    "Melt the butter in a pan, stir in the flour for 2 minutes, whisk in two ladles of broth and stir this back into the soup.",
+    "Add the chicken, vegetables and okra and simmer for 10 minutes. Take the pot off the heat.",
+    "Whisk the 2 egg yolks with the sour cream and a ladle of hot soup, then stir it into the soup. Do not let it boil again.",
+    "Season with black pepper and the remaining lemon juice and serve sprinkled with chopped parsley."
+  ],
+  "substitutions": [
+    {"ingredient": "dried okra", "substitute": "fresh okra", "note": "Use 150 g fresh okra and add it for the last 15 minutes."},
+    {"ingredient": "flour", "substitute": "rice", "note": "Thicken with 50 g rice cooked in the soup instead of the roux; makes it gluten-free."},
+    {"ingredient": "sour cream", "substitute": "plain yogurt", "note": "Use the same amount of thick plain yogurt."}
+  ]
+}

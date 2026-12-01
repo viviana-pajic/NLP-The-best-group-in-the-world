@@ -1,0 +1,37 @@
+{
+  "id": "minestrone",
+  "title": "Minestrone (Italian Vegetable Soup)",
+  "cuisine": "Italian",
+  "servings": 4,
+  "cooking_time_min": 50,
+  "calories_per_serving": 460,
+  "dietary_tags": ["vegan", "vegetarian", "dairy-free"],
+  "allergens": ["gluten", "celery"],
+  "ingredients": [
+    {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+    {"name": "onion", "quantity": 1, "unit": "piece"},
+    {"name": "carrot", "quantity": 2, "unit": "piece"},
+    {"name": "celery", "quantity": 2, "unit": "piece"},
+    {"name": "garlic", "quantity": 2, "unit": "clove"},
+    {"name": "zucchini", "quantity": 1, "unit": "piece"},
+    {"name": "potatoes", "quantity": 200, "unit": "g"},
+    {"name": "canned tomatoes", "quantity": 400, "unit": "g"},
+    {"name": "vegetable stock", "quantity": 1.2, "unit": "l"},
+    {"name": "white beans", "quantity": 240, "unit": "g"},
+    {"name": "ditalini", "quantity": 80, "unit": "g"},
+    {"name": "salt", "quantity": 1, "unit": "tsp"},
+    {"name": "black pepper", "quantity": 0.5, "unit": "tsp"}
+  ],
+  "steps": [
+    "Heat the olive oil in a large pot and cook the chopped onion, diced carrots and diced celery stalks over medium heat for 8 minutes.",
+    "Add the minced garlic, the diced zucchini and the diced potatoes and cook for 3 minutes.",
+    "Add the canned tomatoes and the vegetable stock, bring to the boil and simmer for 20 minutes.",
+    "Add the drained canned white beans and the ditalini and simmer for another 10 minutes until the pasta is cooked.",
+    "Season with salt and black pepper and serve hot."
+  ],
+  "substitutions": [
+    {"ingredient": "ditalini", "substitute": "rice", "note": "Use the same amount of rice and simmer for 15 minutes; makes the soup gluten-free."},
+    {"ingredient": "white beans", "substitute": "chickpeas", "note": "Use the same amount of drained canned chickpeas."},
+    {"ingredient": "zucchini", "substitute": "green beans", "note": "Use about 150 g, cut into short pieces."}
+  ]
+}

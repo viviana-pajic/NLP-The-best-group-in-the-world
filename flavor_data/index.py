@@ -39,6 +39,7 @@ def recipe_metadata(recipe: dict) -> dict:
         "title": recipe["title"],
         "cuisine": recipe["cuisine"],
         "cooking_time_min": recipe["cooking_time_min"],
+        "calories_per_serving": recipe["calories_per_serving"],
     }
     for tag in DIETARY_TAGS:
         metadata["is_" + tag.replace("-", "_")] = 1 if tag in recipe["dietary_tags"] else 0

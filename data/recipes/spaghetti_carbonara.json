@@ -1,0 +1,31 @@
+{
+  "id": "spaghetti_carbonara",
+  "title": "Spaghetti alla Carbonara",
+  "cuisine": "Italian",
+  "servings": 2,
+  "cooking_time_min": 20,
+  "calories_per_serving": 840,
+  "dietary_tags": [],
+  "allergens": ["gluten", "eggs", "milk"],
+  "ingredients": [
+    {"name": "spaghetti", "quantity": 200, "unit": "g"},
+    {"name": "guanciale", "quantity": 80, "unit": "g"},
+    {"name": "eggs", "quantity": 3, "unit": "piece"},
+    {"name": "pecorino romano", "quantity": 50, "unit": "g"},
+    {"name": "black pepper", "quantity": 1, "unit": "tsp"},
+    {"name": "salt", "quantity": 1, "unit": "tbsp"}
+  ],
+  "steps": [
+    "Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of the pasta water.",
+    "Meanwhile cut the guanciale into strips and fry it in a dry pan over medium heat for 5 to 6 minutes until crisp. Turn off the heat.",
+    "Whisk 1 whole egg and 2 egg yolks with the finely grated pecorino and plenty of freshly ground black pepper.",
+    "Add the drained spaghetti to the pan with the guanciale and toss. Take the pan off the heat.",
+    "Pour in the egg mixture and a splash of pasta water and stir quickly for 1 minute until creamy. No cream is used: the sauce is only egg, cheese and pasta water.",
+    "Serve immediately with extra pecorino and black pepper."
+  ],
+  "substitutions": [
+    {"ingredient": "guanciale", "substitute": "pancetta", "note": "Use the same amount; the taste is slightly milder."},
+    {"ingredient": "pecorino romano", "substitute": "parmesan", "note": "Use the same amount; the sauce is less salty."},
+    {"ingredient": "spaghetti", "substitute": "rigatoni", "note": "Rigatoni is the other traditional Roman pasta shape for carbonara."}
+  ]
+}

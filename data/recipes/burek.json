@@ -1,0 +1,33 @@
+{
+  "id": "burek",
+  "title": "Burek (Bosnian Meat Pie)",
+  "cuisine": "Bosnian",
+  "servings": 6,
+  "cooking_time_min": 75,
+  "calories_per_serving": 790,
+  "dietary_tags": ["high-protein"],
+  "allergens": ["gluten", "milk"],
+  "ingredients": [
+    {"name": "yufka", "quantity": 500, "unit": "g"},
+    {"name": "minced beef", "quantity": 600, "unit": "g"},
+    {"name": "onion", "quantity": 2, "unit": "piece"},
+    {"name": "salt", "quantity": 1.5, "unit": "tsp"},
+    {"name": "black pepper", "quantity": 1, "unit": "tsp"},
+    {"name": "vegetable oil", "quantity": 150, "unit": "ml"},
+    {"name": "plain yogurt", "quantity": 500, "unit": "ml"}
+  ],
+  "steps": [
+    "Preheat the oven to 200 °C and oil a large round baking tin.",
+    "Mix the raw minced beef with the very finely chopped onions, salt, black pepper and 2 tbsp of the oil.",
+    "Lay one yufka sheet on the table, brush it with oil, spread a line of filling along the long edge and roll it up into a long roll.",
+    "Coil the roll in the tin starting from the centre, and repeat with the remaining sheets and filling.",
+    "Brush the top with the remaining oil and bake for 45 to 50 minutes until golden and crisp.",
+    "Sprinkle with a little water, cover with a clean towel and rest for 10 minutes.",
+    "Cut into pieces and serve warm with cold plain yogurt."
+  ],
+  "substitutions": [
+    {"ingredient": "minced beef", "substitute": "potatoes", "note": "Use 1 kg finely diced potatoes; the pie is then called krompiruša and is vegetarian."},
+    {"ingredient": "yufka", "substitute": "filo pastry", "note": "Use store-bought filo; brush every second sheet with oil."},
+    {"ingredient": "plain yogurt", "substitute": "kefir", "note": "Serve with kefir to drink instead of yogurt."}
+  ]
+}
