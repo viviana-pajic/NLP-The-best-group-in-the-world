@@ -37,6 +37,8 @@ requirements.txt      all Python packages (add yours here)
 
 `agent/`, `mcp_server/`, `evaluation/` and `app/` are created by their owners.
 
+Tommy's 15 Argentinian recipes are in `data/recipes/`, with sources and estimates in `docs/argentinian_recipe_sources.json`. His six evaluation cases are in `data/eval_cases.json`.
+
 ## Setup (once)
 
 Python 3.11 or 3.12.

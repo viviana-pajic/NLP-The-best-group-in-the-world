@@ -58,5 +58,65 @@
     "expected_route": "mcp_tool",
     "expected_recipe_ids": ["bosnian_grah"],
     "reference": "For 8 servings: 1000 g white beans, 600 g smoked beef, 4 onions, 2 carrots, 6 cloves garlic, 6 tbsp vegetable oil, 2 tbsp sweet paprika, 2 tbsp tomato paste, 4 bay leaves, 2 tsp salt, 1 tsp black pepper and 4 l water."
+  },
+  {
+    "id": "tommy-01",
+    "author": "Tommy",
+    "category": "conversion",
+    "history": [],
+    "user_input": "Convert 300 g to kilograms.",
+    "expected_route": "mcp_tool",
+    "expected_recipe_ids": [],
+    "reference": "300 g = 0.3 kg."
+  },
+  {
+    "id": "tommy-02",
+    "author": "Tommy",
+    "category": "conversion",
+    "history": [],
+    "user_input": "Convert 50 mL to liters.",
+    "expected_route": "mcp_tool",
+    "expected_recipe_ids": [],
+    "reference": "50 mL = 0.05 L."
+  },
+  {
+    "id": "tommy-03",
+    "author": "Tommy",
+    "category": "conversion",
+    "history": [],
+    "user_input": "Scale Ensalada Criolla from 4 to 8 portions. How many tomatoes and how much olive oil do I need?",
+    "expected_route": "mcp_tool",
+    "expected_recipe_ids": ["ensalada_criolla"],
+    "reference": "For 8 portions, use 4 tomatoes and 60 ml olive oil."
+  },
+  {
+    "id": "tommy-04",
+    "author": "Tommy",
+    "category": "conversion",
+    "history": [],
+    "user_input": "Scale Tomatican Cuyano to 2 portions. How much onion and how many eggs do I need?",
+    "expected_route": "mcp_tool",
+    "expected_recipe_ids": ["tomatican_cuyano"],
+    "reference": "For 2 portions, use 250 g onion and 1 egg."
+  },
+  {
+    "id": "tommy-05",
+    "author": "Tommy",
+    "category": "retrieval_then_tool",
+    "history": ["What ingredients are used in Chipa (Cassava Cheese Buns)?"],
+    "user_input": "Scale that to 40 buns. How much cassava starch and milk do I need?",
+    "expected_route": "mcp_tool",
+    "expected_recipe_ids": ["chipa"],
+    "reference": "For 40 buns, use 600 g cassava starch and 100 ml milk."
+  },
+  {
+    "id": "tommy-06",
+    "author": "Tommy",
+    "category": "conversational",
+    "history": [],
+    "user_input": "Thanks, that was helpful!",
+    "expected_route": "conversation",
+    "expected_recipe_ids": [],
+    "reference": "A brief acknowledgment such as 'You're welcome!' is sufficient."
   }
 ]
