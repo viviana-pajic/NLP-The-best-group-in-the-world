@@ -1,0 +1,85 @@
+{
+  "id": "locro_argentino",
+  "title": "Locro Argentino (White Corn, Bean and Beef Stew)",
+  "cuisine": "Argentinian",
+  "servings": 12,
+  "cooking_time_min": 860,
+  "calories_per_serving": 730,
+  "dietary_tags": [
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "dried white corn",
+      "quantity": 1500,
+      "unit": "g"
+    },
+    {
+      "name": "winter squash",
+      "quantity": 1000,
+      "unit": "g"
+    },
+    {
+      "name": "stewing beef",
+      "quantity": 1000,
+      "unit": "g"
+    },
+    {
+      "name": "white beans",
+      "quantity": 250,
+      "unit": "g"
+    },
+    {
+      "name": "scallion",
+      "quantity": 250,
+      "unit": "g"
+    },
+    {
+      "name": "bell pepper",
+      "quantity": 250,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 5000,
+      "unit": "ml"
+    },
+    {
+      "name": "ground cumin",
+      "quantity": 1,
+      "unit": "tsp"
+    },
+    {
+      "name": "sweet paprika",
+      "quantity": 1,
+      "unit": "tbsp"
+    },
+    {
+      "name": "chili flakes",
+      "quantity": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 2,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Soak the dried corn and the white beans separately for 12 hours in additional water, then drain them.",
+    "Simmer the soaked corn in the listed fresh water for about 1 hour.",
+    "Add diced beef, beans, scallions, peppers, half the diced squash and the seasonings.",
+    "Simmer the stew for 30 minutes.",
+    "Stir in the remaining squash.",
+    "Simmer for another 30 minutes, until the beans and meat are tender."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "winter squash",
+      "substitute": "butternut squash",
+      "note": "Use the same weight of peeled butternut squash."
+    }
+  ]
+}

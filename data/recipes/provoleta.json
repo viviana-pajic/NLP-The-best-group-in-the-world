@@ -1,0 +1,50 @@
+{
+  "id": "provoleta",
+  "title": "Provoleta (Griddled Provolone)",
+  "cuisine": "Argentinian",
+  "servings": 4,
+  "cooking_time_min": 20,
+  "calories_per_serving": 380,
+  "dietary_tags": [
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "provolone",
+      "quantity": 400,
+      "unit": "g"
+    },
+    {
+      "name": "dried oregano",
+      "quantity": 1,
+      "unit": "tsp"
+    },
+    {
+      "name": "olive oil",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "name": "chili flakes",
+      "quantity": 1,
+      "unit": "pinch"
+    }
+  ],
+  "steps": [
+    "Cut a firm wheel of provolone into four slices about 2 cm thick.",
+    "Oil the cheese lightly and sprinkle over the oregano and chili.",
+    "Heat a cast-iron pan over medium-high heat.",
+    "Sear the slices for 4 to 5 minutes per side, until golden with a soft center.",
+    "Serve the hot cheese straight away."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "chili flakes",
+      "substitute": "sweet paprika",
+      "note": "Use a small pinch for a milder finish."
+    }
+  ]
+}

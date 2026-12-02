@@ -1,0 +1,71 @@
+{
+  "id": "flan_de_dulce_de_leche",
+  "title": "Flan de Dulce de Leche (Caramel Custard)",
+  "cuisine": "Argentinian",
+  "servings": 6,
+  "cooking_time_min": 315,
+  "calories_per_serving": 520,
+  "dietary_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk",
+    "eggs"
+  ],
+  "ingredients": [
+    {
+      "name": "milk",
+      "quantity": 500,
+      "unit": "ml"
+    },
+    {
+      "name": "dulce de leche",
+      "quantity": 400,
+      "unit": "g"
+    },
+    {
+      "name": "vanilla extract",
+      "quantity": 5,
+      "unit": "ml"
+    },
+    {
+      "name": "eggs",
+      "quantity": 3,
+      "unit": "piece"
+    },
+    {
+      "name": "egg yolk",
+      "quantity": 6,
+      "unit": "piece"
+    },
+    {
+      "name": "sugar",
+      "quantity": 260,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 25,
+      "unit": "ml"
+    }
+  ],
+  "steps": [
+    "Heat 60 g of the sugar with the water in a small pot until it makes an amber caramel.",
+    "Pour the hot caramel into a flan mold and let it set.",
+    "Warm the milk and stir in the dulce de leche until dissolved.",
+    "Take the milk off the heat and add the vanilla.",
+    "Gently mix the eggs, yolks and remaining 200 g sugar.",
+    "Gradually whisk the warm milk into the egg mixture without whipping in air.",
+    "Pour the custard into the caramel-lined mold.",
+    "Bake the mold in a hot water bath at 170 C for about 45 minutes, until the custard is set.",
+    "Cool, refrigerate for at least 3 hours and then unmold."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "vanilla extract",
+      "substitute": "vanilla bean paste",
+      "note": "Use the same small amount to flavor the custard."
+    }
+  ]
+}

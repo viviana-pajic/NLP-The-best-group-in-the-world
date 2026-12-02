@@ -1,0 +1,1037 @@
+{
+  "method": "Steps are adapted into short English instructions. Recorded time includes required rest, chilling or soaking. Notes identify material estimates, variants, and source-backed versus adapted substitutions.",
+  "nutrition_reference": "https://fdc.nal.usda.gov/",
+  "nutrition_method": "Representative food composition values and generic proxies listed below. Convert each quantity to estimated grams, multiply by approximate kcal per 100 g, sum the ingredients, divide by the number of servings and round to the nearest 10. Values are rough dataset estimates rather than brand-specific nutrition facts. In accordance with the repository convention, all listed frying oil is counted. Some regional ingredients use a generic proxy.",
+  "allergen_method": "Tags describe the chosen ingredient list and product assumptions. Use the actual ingredient labels to check additional allergens and cross-contact. The substitution may change the tags.",
+  "recipes": [
+    {
+      "recipe_id": "ensalada_criolla",
+      "title": "Ensalada Criolla (Argentinian Chopped Salad)",
+      "source_url": "https://www.paulinacocina.net/salsa-criolla-argentina/21716",
+      "servings": 4,
+      "total_minutes": 10,
+      "notes": "Uses the immediately served ensalada variation on the page, with one red and one green pepper. Four side portions, 10 minutes and the dressing quantities are estimates. Wine vinegar is offered in the source.",
+      "calorie_estimate": {
+        "batch_kcal": 411.6,
+        "kcal_per_serving_unrounded": 102.9,
+        "rounded_kcal_per_serving": 100,
+        "inputs": [
+          {
+            "ingredient": "tomatoes",
+            "estimated_grams": 240,
+            "approx_kcal_per_100g": 18,
+            "estimated_kcal": 43.2
+          },
+          {
+            "ingredient": "onion",
+            "estimated_grams": 150,
+            "approx_kcal_per_100g": 40,
+            "estimated_kcal": 60.0
+          },
+          {
+            "ingredient": "bell pepper",
+            "estimated_grams": 240,
+            "approx_kcal_per_100g": 26,
+            "estimated_kcal": 62.4
+          },
+          {
+            "ingredient": "apple cider vinegar",
+            "estimated_grams": 15.15,
+            "approx_kcal_per_100g": 21,
+            "estimated_kcal": 3.1815
+          },
+          {
+            "ingredient": "olive oil",
+            "estimated_grams": 27.3,
+            "approx_kcal_per_100g": 884,
+            "estimated_kcal": 241.332
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 3.0,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "black pepper",
+            "estimated_grams": 0.575,
+            "approx_kcal_per_100g": 251,
+            "estimated_kcal": 1.4432
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "provoleta",
+      "title": "Provoleta (Griddled Provolone)",
+      "source_url": "https://andrejthechef.com/recipes/provoleta-a-la-parrilla",
+      "servings": 4,
+      "total_minutes": 20,
+      "notes": "Four servings and 20 minutes from the recipe card. Included the optional chili and omitted bread. Choose plain provolone labeled without wheat or egg-derived lysozyme for these dataset tags. No vegetarian claim is made because rennet varies. The paprika swap is a culinary adaptation. Corroboration: https://especias51.com.ar/receta/provoleta-a-la-parrilla.",
+      "calorie_estimate": {
+        "batch_kcal": 1527.8,
+        "kcal_per_serving_unrounded": 381.9,
+        "rounded_kcal_per_serving": 380,
+        "inputs": [
+          {
+            "ingredient": "provolone",
+            "estimated_grams": 400,
+            "approx_kcal_per_100g": 351,
+            "estimated_kcal": 1404.0
+          },
+          {
+            "ingredient": "dried oregano",
+            "estimated_grams": 1,
+            "approx_kcal_per_100g": 265,
+            "estimated_kcal": 2.65
+          },
+          {
+            "ingredient": "olive oil",
+            "estimated_grams": 13.65,
+            "approx_kcal_per_100g": 884,
+            "estimated_kcal": 120.666
+          },
+          {
+            "ingredient": "chili flakes",
+            "estimated_grams": 0.15,
+            "approx_kcal_per_100g": 318,
+            "estimated_kcal": 0.477
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "humita_en_olla",
+      "title": "Humita en Olla (Creamy Corn Stew)",
+      "source_url": "https://cocinerosargentinos.com/recetas/guisos-y-sopas/humita-en-olla-4",
+      "servings": 4,
+      "total_minutes": 35,
+      "notes": "The page header says four servings and a note says 'Para 2'. Four is the chosen dataset yield for eight ears, estimated at 800 g kernels. Milk is optional in the source and included at 100 ml here. Water, seasoning and total time are estimates. The mozzarella swap is a culinary adaptation.",
+      "calorie_estimate": {
+        "batch_kcal": 1712.0,
+        "kcal_per_serving_unrounded": 428.0,
+        "rounded_kcal_per_serving": 430,
+        "inputs": [
+          {
+            "ingredient": "onion",
+            "estimated_grams": 150,
+            "approx_kcal_per_100g": 40,
+            "estimated_kcal": 60.0
+          },
+          {
+            "ingredient": "scallion",
+            "estimated_grams": 30,
+            "approx_kcal_per_100g": 32,
+            "estimated_kcal": 9.6
+          },
+          {
+            "ingredient": "bell pepper",
+            "estimated_grams": 120,
+            "approx_kcal_per_100g": 26,
+            "estimated_kcal": 31.2
+          },
+          {
+            "ingredient": "sweet corn kernels",
+            "estimated_grams": 800,
+            "approx_kcal_per_100g": 86,
+            "estimated_kcal": 688.0
+          },
+          {
+            "ingredient": "milk",
+            "estimated_grams": 103.0,
+            "approx_kcal_per_100g": 61,
+            "estimated_kcal": 62.83
+          },
+          {
+            "ingredient": "cremoso cheese",
+            "estimated_grams": 200,
+            "approx_kcal_per_100g": 290,
+            "estimated_kcal": 580.0
+          },
+          {
+            "ingredient": "cornstarch",
+            "estimated_grams": 8,
+            "approx_kcal_per_100g": 381,
+            "estimated_kcal": 30.48
+          },
+          {
+            "ingredient": "dried oregano",
+            "estimated_grams": 1,
+            "approx_kcal_per_100g": 265,
+            "estimated_kcal": 2.65
+          },
+          {
+            "ingredient": "chili flakes",
+            "estimated_grams": 0.9,
+            "approx_kcal_per_100g": 318,
+            "estimated_kcal": 2.862
+          },
+          {
+            "ingredient": "ground cinnamon",
+            "estimated_grams": 0.65,
+            "approx_kcal_per_100g": 247,
+            "estimated_kcal": 1.6055
+          },
+          {
+            "ingredient": "olive oil",
+            "estimated_grams": 27.3,
+            "approx_kcal_per_100g": 884,
+            "estimated_kcal": 241.332
+          },
+          {
+            "ingredient": "water",
+            "estimated_grams": 30,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 3.0,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "black pepper",
+            "estimated_grams": 0.575,
+            "approx_kcal_per_100g": 251,
+            "estimated_kcal": 1.4432
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "milanesa_napolitana",
+      "title": "Milanesa Napolitana (Tomato and Cheese Beef Cutlets)",
+      "source_url": "https://especias51.com.ar/receta/milanesa-napolitana",
+      "servings": 4,
+      "total_minutes": 28,
+      "notes": "Four servings, with cooked breaded beef cutlets as a prepared ingredient. The dataset estimates 28 minutes for sauce, assembly and gratin, starting with fully cooked cutlets. Used the middle of the cheese range, estimated four ham slices at 80 g and interpreted a hot oven as 220 C. Calorie baseline for the breaded cutlet is a generic estimate. Check the prepared cutlet and ham labels for other allergens. Cheese swap comes from https://www.cocinerosargentinos.com/recetas/carne/milanesas-a-la-napolitana.",
+      "calorie_estimate": {
+        "batch_kcal": 2457.4,
+        "kcal_per_serving_unrounded": 614.3,
+        "rounded_kcal_per_serving": 610,
+        "inputs": [
+          {
+            "ingredient": "cooked breaded beef cutlet",
+            "estimated_grams": 660,
+            "approx_kcal_per_100g": 250,
+            "estimated_kcal": 1650.0
+          },
+          {
+            "ingredient": "canned tomatoes",
+            "estimated_grams": 250,
+            "approx_kcal_per_100g": 21,
+            "estimated_kcal": 52.5
+          },
+          {
+            "ingredient": "cooked ham",
+            "estimated_grams": 80,
+            "approx_kcal_per_100g": 145,
+            "estimated_kcal": 116.0
+          },
+          {
+            "ingredient": "mozzarella",
+            "estimated_grams": 225,
+            "approx_kcal_per_100g": 280,
+            "estimated_kcal": 630.0
+          },
+          {
+            "ingredient": "garlic powder",
+            "estimated_grams": 1.5,
+            "approx_kcal_per_100g": 331,
+            "estimated_kcal": 4.965
+          },
+          {
+            "ingredient": "dried oregano",
+            "estimated_grams": 1,
+            "approx_kcal_per_100g": 265,
+            "estimated_kcal": 2.65
+          },
+          {
+            "ingredient": "black pepper",
+            "estimated_grams": 0.5,
+            "approx_kcal_per_100g": 251,
+            "estimated_kcal": 1.255
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 0.4,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "empanadas_saltenas",
+      "title": "Empanadas Saltenas (Salta Beef and Potato Turnovers)",
+      "source_url": "https://cocinerosargentinos.com/recetas/carne/empanadas-saltenas-4",
+      "servings": 8,
+      "total_minutes": 120,
+      "notes": "Kept the publisher's large batch and set eight estimated meal portions for this dataset. Water, scallion, oil and salt amounts and the baked finish temperature, time and overall duration are estimates. Beef rump is a lean cut option. The source supports baking as a variation.",
+      "calorie_estimate": {
+        "batch_kcal": 5538.7,
+        "kcal_per_serving_unrounded": 692.3,
+        "rounded_kcal_per_serving": 690,
+        "inputs": [
+          {
+            "ingredient": "flour",
+            "estimated_grams": 500,
+            "approx_kcal_per_100g": 364,
+            "estimated_kcal": 1820.0
+          },
+          {
+            "ingredient": "beef tallow",
+            "estimated_grams": 125,
+            "approx_kcal_per_100g": 902,
+            "estimated_kcal": 1127.5
+          },
+          {
+            "ingredient": "water",
+            "estimated_grams": 600,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "stewing beef",
+            "estimated_grams": 1000,
+            "approx_kcal_per_100g": 190,
+            "estimated_kcal": 1900.0
+          },
+          {
+            "ingredient": "onion",
+            "estimated_grams": 300,
+            "approx_kcal_per_100g": 40,
+            "estimated_kcal": 120.0
+          },
+          {
+            "ingredient": "bell pepper",
+            "estimated_grams": 120,
+            "approx_kcal_per_100g": 26,
+            "estimated_kcal": 31.2
+          },
+          {
+            "ingredient": "potatoes",
+            "estimated_grams": 150,
+            "approx_kcal_per_100g": 77,
+            "estimated_kcal": 115.5
+          },
+          {
+            "ingredient": "scallion",
+            "estimated_grams": 30,
+            "approx_kcal_per_100g": 32,
+            "estimated_kcal": 9.6
+          },
+          {
+            "ingredient": "eggs",
+            "estimated_grams": 150,
+            "approx_kcal_per_100g": 143,
+            "estimated_kcal": 214.5
+          },
+          {
+            "ingredient": "ground cumin",
+            "estimated_grams": 6.3,
+            "approx_kcal_per_100g": 375,
+            "estimated_kcal": 23.625
+          },
+          {
+            "ingredient": "chili flakes",
+            "estimated_grams": 5.4,
+            "approx_kcal_per_100g": 318,
+            "estimated_kcal": 17.172
+          },
+          {
+            "ingredient": "sweet paprika",
+            "estimated_grams": 13.8,
+            "approx_kcal_per_100g": 282,
+            "estimated_kcal": 38.916
+          },
+          {
+            "ingredient": "vegetable oil",
+            "estimated_grams": 13.65,
+            "approx_kcal_per_100g": 884,
+            "estimated_kcal": 120.666
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 8,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "locro_argentino",
+      "title": "Locro Argentino (White Corn, Bean and Beef Stew)",
+      "source_url": "https://alimentosargentinos.magyp.gob.ar/HomeAlimentos/seguridad-alimentaria-y-nutricion/pdf/DAA_Recetario_de_Legumbres.pdf#page=49",
+      "servings": 12,
+      "total_minutes": 860,
+      "notes": "Source reports 10 to 12 portions, a 12-hour soak and approximately two hours on the stove. Set 12 as the scaling baseline, included about 20 minutes to prep, and chose the beef option. Water is an initial pot estimate and seasonings are estimated. Optional pork additions were omitted. The squash swap is a culinary adaptation.",
+      "calorie_estimate": {
+        "batch_kcal": 8722.7,
+        "kcal_per_serving_unrounded": 726.9,
+        "rounded_kcal_per_serving": 730,
+        "inputs": [
+          {
+            "ingredient": "dried white corn",
+            "estimated_grams": 1500,
+            "approx_kcal_per_100g": 365,
+            "estimated_kcal": 5475.0
+          },
+          {
+            "ingredient": "winter squash",
+            "estimated_grams": 1000,
+            "approx_kcal_per_100g": 34,
+            "estimated_kcal": 340.0
+          },
+          {
+            "ingredient": "stewing beef",
+            "estimated_grams": 1000,
+            "approx_kcal_per_100g": 190,
+            "estimated_kcal": 1900.0
+          },
+          {
+            "ingredient": "white beans",
+            "estimated_grams": 250,
+            "approx_kcal_per_100g": 333,
+            "estimated_kcal": 832.5
+          },
+          {
+            "ingredient": "scallion",
+            "estimated_grams": 250,
+            "approx_kcal_per_100g": 32,
+            "estimated_kcal": 80.0
+          },
+          {
+            "ingredient": "bell pepper",
+            "estimated_grams": 250,
+            "approx_kcal_per_100g": 26,
+            "estimated_kcal": 65.0
+          },
+          {
+            "ingredient": "water",
+            "estimated_grams": 5000,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "ground cumin",
+            "estimated_grams": 2.1,
+            "approx_kcal_per_100g": 375,
+            "estimated_kcal": 7.875
+          },
+          {
+            "ingredient": "sweet paprika",
+            "estimated_grams": 6.9,
+            "approx_kcal_per_100g": 282,
+            "estimated_kcal": 19.458
+          },
+          {
+            "ingredient": "chili flakes",
+            "estimated_grams": 0.9,
+            "approx_kcal_per_100g": 318,
+            "estimated_kcal": 2.862
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 12,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "guiso_de_lentejas",
+      "title": "Guiso de Lentejas (Argentinian Lentil Stew)",
+      "source_url": "https://www.granopampa.com/post/guiso-de-lentejas-casero-vegetariano-f%C3%A1cil",
+      "servings": 4,
+      "total_minutes": 60,
+      "notes": "Source gives four servings, 60 minutes and water or stock. One cup of dry lentils is treated as about 190 g and three cups of liquid as 750 ml. Water keeps the base free of stock ingredients. Tomato swap comes from the source; converted cup to approximate grams.",
+      "calorie_estimate": {
+        "batch_kcal": 1148.9,
+        "kcal_per_serving_unrounded": 287.2,
+        "rounded_kcal_per_serving": 290,
+        "inputs": [
+          {
+            "ingredient": "dried lentils",
+            "estimated_grams": 190,
+            "approx_kcal_per_100g": 352,
+            "estimated_kcal": 668.8
+          },
+          {
+            "ingredient": "onion",
+            "estimated_grams": 150,
+            "approx_kcal_per_100g": 40,
+            "estimated_kcal": 60.0
+          },
+          {
+            "ingredient": "bell pepper",
+            "estimated_grams": 60.0,
+            "approx_kcal_per_100g": 26,
+            "estimated_kcal": 15.6
+          },
+          {
+            "ingredient": "carrot",
+            "estimated_grams": 60,
+            "approx_kcal_per_100g": 41,
+            "estimated_kcal": 24.6
+          },
+          {
+            "ingredient": "potatoes",
+            "estimated_grams": 150,
+            "approx_kcal_per_100g": 77,
+            "estimated_kcal": 115.5
+          },
+          {
+            "ingredient": "tomatoes",
+            "estimated_grams": 120,
+            "approx_kcal_per_100g": 18,
+            "estimated_kcal": 21.6
+          },
+          {
+            "ingredient": "vegetable oil",
+            "estimated_grams": 27.3,
+            "approx_kcal_per_100g": 884,
+            "estimated_kcal": 241.332
+          },
+          {
+            "ingredient": "water",
+            "estimated_grams": 750,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 3.0,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "black pepper",
+            "estimated_grams": 0.575,
+            "approx_kcal_per_100g": 251,
+            "estimated_kcal": 1.4432
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "pastel_de_papa",
+      "title": "Pastel de Papa (Argentinian Beef and Potato Bake)",
+      "source_url": "https://cocinerosargentinos.com/recetas/economicas/pastel-de-papa-1",
+      "servings": 4,
+      "total_minutes": 55,
+      "notes": "Source gives four portions and uses prepared mashed potato. Cheese amounts, the baking time and temperature, seasonings and total time are dataset estimates. Prepared mash is assumed dairy-containing for the energy estimate. Cheese swap is a culinary adaptation.",
+      "calorie_estimate": {
+        "batch_kcal": 3618.6,
+        "kcal_per_serving_unrounded": 904.6,
+        "rounded_kcal_per_serving": 900,
+        "inputs": [
+          {
+            "ingredient": "minced beef",
+            "estimated_grams": 1000,
+            "approx_kcal_per_100g": 215,
+            "estimated_kcal": 2150.0
+          },
+          {
+            "ingredient": "mashed potatoes",
+            "estimated_grams": 500,
+            "approx_kcal_per_100g": 113,
+            "estimated_kcal": 565.0
+          },
+          {
+            "ingredient": "tomato passata",
+            "estimated_grams": 206.0,
+            "approx_kcal_per_100g": 29,
+            "estimated_kcal": 59.74
+          },
+          {
+            "ingredient": "onion",
+            "estimated_grams": 150,
+            "approx_kcal_per_100g": 40,
+            "estimated_kcal": 60.0
+          },
+          {
+            "ingredient": "bell pepper",
+            "estimated_grams": 120,
+            "approx_kcal_per_100g": 26,
+            "estimated_kcal": 31.2
+          },
+          {
+            "ingredient": "garlic",
+            "estimated_grams": 8,
+            "approx_kcal_per_100g": 149,
+            "estimated_kcal": 11.92
+          },
+          {
+            "ingredient": "eggs",
+            "estimated_grams": 100,
+            "approx_kcal_per_100g": 143,
+            "estimated_kcal": 143.0
+          },
+          {
+            "ingredient": "scallion",
+            "estimated_grams": 15,
+            "approx_kcal_per_100g": 32,
+            "estimated_kcal": 4.8
+          },
+          {
+            "ingredient": "cremoso cheese",
+            "estimated_grams": 100,
+            "approx_kcal_per_100g": 290,
+            "estimated_kcal": 290.0
+          },
+          {
+            "ingredient": "parmesan",
+            "estimated_grams": 40,
+            "approx_kcal_per_100g": 431,
+            "estimated_kcal": 172.4
+          },
+          {
+            "ingredient": "vegetable oil",
+            "estimated_grams": 13.65,
+            "approx_kcal_per_100g": 884,
+            "estimated_kcal": 120.666
+          },
+          {
+            "ingredient": "dried oregano",
+            "estimated_grams": 1,
+            "approx_kcal_per_100g": 265,
+            "estimated_kcal": 2.65
+          },
+          {
+            "ingredient": "chili flakes",
+            "estimated_grams": 0.9,
+            "approx_kcal_per_100g": 318,
+            "estimated_kcal": 2.862
+          },
+          {
+            "ingredient": "nutmeg",
+            "estimated_grams": 0.55,
+            "approx_kcal_per_100g": 525,
+            "estimated_kcal": 2.8875
+          },
+          {
+            "ingredient": "black pepper",
+            "estimated_grams": 0.575,
+            "approx_kcal_per_100g": 251,
+            "estimated_kcal": 1.4432
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 6,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "tomatican_cuyano",
+      "title": "Tomatican Cuyano (Tomato and Egg Skillet)",
+      "source_url": "https://www.guiadecocinafacil.com/recetas/tomatican-cuyano-n1548",
+      "servings": 4,
+      "total_minutes": 25,
+      "notes": "The recipe lists four portions and 25 minutes. Its ingredient list says one teaspoon breadcrumbs while the directions say one tablespoon; used the listed teaspoon. Oil and seasonings are estimated. Assumes dairy-free plain wheat breadcrumbs. The breadcrumb swap is a culinary adaptation. Another Cuyo version: https://cocinerosargentinos.com/recetas/vegetariano/tomatican-1.",
+      "calorie_estimate": {
+        "batch_kcal": 563.8,
+        "kcal_per_serving_unrounded": 140.9,
+        "rounded_kcal_per_serving": 140,
+        "inputs": [
+          {
+            "ingredient": "tomatoes",
+            "estimated_grams": 500,
+            "approx_kcal_per_100g": 18,
+            "estimated_kcal": 90.0
+          },
+          {
+            "ingredient": "onion",
+            "estimated_grams": 500,
+            "approx_kcal_per_100g": 40,
+            "estimated_kcal": 200.0
+          },
+          {
+            "ingredient": "eggs",
+            "estimated_grams": 100,
+            "approx_kcal_per_100g": 143,
+            "estimated_kcal": 143.0
+          },
+          {
+            "ingredient": "breadcrumbs",
+            "estimated_grams": 2.2,
+            "approx_kcal_per_100g": 395,
+            "estimated_kcal": 8.69
+          },
+          {
+            "ingredient": "olive oil",
+            "estimated_grams": 13.65,
+            "approx_kcal_per_100g": 884,
+            "estimated_kcal": 120.666
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 3.0,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "black pepper",
+            "estimated_grams": 0.575,
+            "approx_kcal_per_100g": 251,
+            "estimated_kcal": 1.4432
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "flan_de_dulce_de_leche",
+      "title": "Flan de Dulce de Leche (Caramel Custard)",
+      "source_url": "https://www.laserenisima.com.ar/recetaslaserenisima/receta.php?receta=93-flan-de-dulce-de-leche",
+      "servings": 6,
+      "total_minutes": 315,
+      "notes": "Six servings, a 45-minute 170 C water-bath bake and 200 g custard sugar are from the source. It calls for extra caramel sugar without an amount. The extra 60 g sugar, 25 ml water, cooling and chilling allowance are dataset estimates. Vanilla substitution is a culinary adaptation.",
+      "calorie_estimate": {
+        "batch_kcal": 3137.0,
+        "kcal_per_serving_unrounded": 522.8,
+        "rounded_kcal_per_serving": 520,
+        "inputs": [
+          {
+            "ingredient": "milk",
+            "estimated_grams": 515.0,
+            "approx_kcal_per_100g": 61,
+            "estimated_kcal": 314.15
+          },
+          {
+            "ingredient": "dulce de leche",
+            "estimated_grams": 400,
+            "approx_kcal_per_100g": 315,
+            "estimated_kcal": 1260.0
+          },
+          {
+            "ingredient": "vanilla extract",
+            "estimated_grams": 4.75,
+            "approx_kcal_per_100g": 288,
+            "estimated_kcal": 13.68
+          },
+          {
+            "ingredient": "eggs",
+            "estimated_grams": 150,
+            "approx_kcal_per_100g": 143,
+            "estimated_kcal": 214.5
+          },
+          {
+            "ingredient": "egg yolk",
+            "estimated_grams": 102,
+            "approx_kcal_per_100g": 322,
+            "estimated_kcal": 328.44
+          },
+          {
+            "ingredient": "sugar",
+            "estimated_grams": 260,
+            "approx_kcal_per_100g": 387,
+            "estimated_kcal": 1006.2
+          },
+          {
+            "ingredient": "water",
+            "estimated_grams": 25,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "chipa",
+      "title": "Chipa (Cassava Cheese Buns)",
+      "source_url": "https://cuk-it.com/recetas/chipa/",
+      "servings": 20,
+      "total_minutes": 30,
+      "notes": "The recipe yields 20 buns and bakes for 15 minutes at 200 C. One serving is one bun. Total time is estimated at 30 minutes. Extra milk instead of juice is from the source. The style is associated with northeast Argentina and shared with Paraguay. Calorie estimates use generic cheese proxies.",
+      "calorie_estimate": {
+        "batch_kcal": 2360.3,
+        "kcal_per_serving_unrounded": 118.0,
+        "rounded_kcal_per_serving": 120,
+        "inputs": [
+          {
+            "ingredient": "cassava starch",
+            "estimated_grams": 300,
+            "approx_kcal_per_100g": 358,
+            "estimated_kcal": 1074.0
+          },
+          {
+            "ingredient": "butter",
+            "estimated_grams": 50,
+            "approx_kcal_per_100g": 717,
+            "estimated_kcal": 358.5
+          },
+          {
+            "ingredient": "milk",
+            "estimated_grams": 51.5,
+            "approx_kcal_per_100g": 61,
+            "estimated_kcal": 31.415
+          },
+          {
+            "ingredient": "orange juice",
+            "estimated_grams": 52.0,
+            "approx_kcal_per_100g": 45,
+            "estimated_kcal": 23.4
+          },
+          {
+            "ingredient": "eggs",
+            "estimated_grams": 100,
+            "approx_kcal_per_100g": 143,
+            "estimated_kcal": 143.0
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 6,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "sardo cheese",
+            "estimated_grams": 50,
+            "approx_kcal_per_100g": 392,
+            "estimated_kcal": 196.0
+          },
+          {
+            "ingredient": "pategras cheese",
+            "estimated_grams": 150,
+            "approx_kcal_per_100g": 356,
+            "estimated_kcal": 534.0
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "alfajores_de_maicena",
+      "title": "Alfajores de Maicena (Dulce de Leche Sandwich Cookies)",
+      "source_url": "https://especias51.com.ar/receta/alfajores-de-maicena",
+      "servings": 24,
+      "total_minutes": 60,
+      "notes": "Twenty-four filled cookies, one per serving. The publisher's overview gives 50 minutes; this dataset allows 60 minutes to include chilling and cooling. Optional baking soda and lemon zest were omitted. Vanilla swap is a culinary adaptation.",
+      "calorie_estimate": {
+        "batch_kcal": 5720.0,
+        "kcal_per_serving_unrounded": 238.3,
+        "rounded_kcal_per_serving": 240,
+        "inputs": [
+          {
+            "ingredient": "flour",
+            "estimated_grams": 200,
+            "approx_kcal_per_100g": 364,
+            "estimated_kcal": 728.0
+          },
+          {
+            "ingredient": "cornstarch",
+            "estimated_grams": 300,
+            "approx_kcal_per_100g": 381,
+            "estimated_kcal": 1143.0
+          },
+          {
+            "ingredient": "baking powder",
+            "estimated_grams": 10,
+            "approx_kcal_per_100g": 53,
+            "estimated_kcal": 5.3
+          },
+          {
+            "ingredient": "butter",
+            "estimated_grams": 150,
+            "approx_kcal_per_100g": 717,
+            "estimated_kcal": 1075.5
+          },
+          {
+            "ingredient": "powdered sugar",
+            "estimated_grams": 120,
+            "approx_kcal_per_100g": 389,
+            "estimated_kcal": 466.8
+          },
+          {
+            "ingredient": "egg yolk",
+            "estimated_grams": 51,
+            "approx_kcal_per_100g": 322,
+            "estimated_kcal": 164.22
+          },
+          {
+            "ingredient": "eggs",
+            "estimated_grams": 50,
+            "approx_kcal_per_100g": 143,
+            "estimated_kcal": 71.5
+          },
+          {
+            "ingredient": "vanilla extract",
+            "estimated_grams": 4.75,
+            "approx_kcal_per_100g": 288,
+            "estimated_kcal": 13.68
+          },
+          {
+            "ingredient": "dulce de leche",
+            "estimated_grams": 400,
+            "approx_kcal_per_100g": 315,
+            "estimated_kcal": 1260.0
+          },
+          {
+            "ingredient": "shredded coconut",
+            "estimated_grams": 120,
+            "approx_kcal_per_100g": 660,
+            "estimated_kcal": 792.0
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "faina",
+      "title": "Faina (Buenos Aires Chickpea Flatbread)",
+      "source_url": "https://cuadernoderecetas.com.ar/faina",
+      "servings": 8,
+      "total_minutes": 150,
+      "notes": "One serving is one of eight slices. The 150-minute total includes the two-hour rest and 15 to 20 minutes in the oven. Black pepper is estimated; optional nutmeg omitted. Sunflower oil option corroborated by https://ornelarecetas.com.ar/recetas/faina/. Buenos Aires pizza accompaniment with Ligurian roots.",
+      "calorie_estimate": {
+        "batch_kcal": 1452.7,
+        "kcal_per_serving_unrounded": 181.6,
+        "rounded_kcal_per_serving": 180,
+        "inputs": [
+          {
+            "ingredient": "chickpea flour",
+            "estimated_grams": 250,
+            "approx_kcal_per_100g": 387,
+            "estimated_kcal": 967.5
+          },
+          {
+            "ingredient": "water",
+            "estimated_grams": 750,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "olive oil",
+            "estimated_grams": 54.6,
+            "approx_kcal_per_100g": 884,
+            "estimated_kcal": 482.664
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 6,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "black pepper",
+            "estimated_grams": 1,
+            "approx_kcal_per_100g": 251,
+            "estimated_kcal": 2.51
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "panqueques_con_dulce_de_leche",
+      "title": "Panqueques con Dulce de Leche (Caramel Crepes)",
+      "source_url": "https://cuk-it.com/recetas/panqueques-con-dulce-de-leche/",
+      "servings": 6,
+      "total_minutes": 18,
+      "notes": "Source gives six crepes and less than one minute per side. One serving is one crepe. Eighteen minutes overall and 120 g filling are dataset estimates, with 20 g filling per crepe. Vanilla swap is a culinary adaptation.",
+      "calorie_estimate": {
+        "batch_kcal": 987.7,
+        "kcal_per_serving_unrounded": 164.6,
+        "rounded_kcal_per_serving": 160,
+        "inputs": [
+          {
+            "ingredient": "flour",
+            "estimated_grams": 60,
+            "approx_kcal_per_100g": 364,
+            "estimated_kcal": 218.4
+          },
+          {
+            "ingredient": "milk",
+            "estimated_grams": 128.75,
+            "approx_kcal_per_100g": 61,
+            "estimated_kcal": 78.5375
+          },
+          {
+            "ingredient": "eggs",
+            "estimated_grams": 50,
+            "approx_kcal_per_100g": 143,
+            "estimated_kcal": 71.5
+          },
+          {
+            "ingredient": "sugar",
+            "estimated_grams": 12.5,
+            "approx_kcal_per_100g": 387,
+            "estimated_kcal": 48.375
+          },
+          {
+            "ingredient": "vanilla extract",
+            "estimated_grams": 4.75,
+            "approx_kcal_per_100g": 288,
+            "estimated_kcal": 13.68
+          },
+          {
+            "ingredient": "butter",
+            "estimated_grams": 25,
+            "approx_kcal_per_100g": 717,
+            "estimated_kcal": 179.25
+          },
+          {
+            "ingredient": "dulce de leche",
+            "estimated_grams": 120,
+            "approx_kcal_per_100g": 315,
+            "estimated_kcal": 378.0
+          }
+        ]
+      }
+    },
+    {
+      "recipe_id": "tortas_fritas",
+      "title": "Tortas Fritas (Argentinian Fried Dough)",
+      "source_url": "https://cuk-it.com/recetas/tortas-fritas-criollas/",
+      "servings": 25,
+      "total_minutes": 55,
+      "notes": "Twenty-five rounds and a 15-minute rest from the source. One serving is one round. The frying oil differs by pan size; 500 ml is a dataset allowance, not the absorbed amount. The repo calorie convention counts the full listed oil. Oil temperature and total time are estimates. Dough-fat swap is from the source. The shared ingredient dictionary uses yeast for fresh and dry yeast; this recipe requires the fresh form, as stated in the steps.",
+      "calorie_estimate": {
+        "batch_kcal": 6308.9,
+        "kcal_per_serving_unrounded": 252.4,
+        "rounded_kcal_per_serving": 250,
+        "inputs": [
+          {
+            "ingredient": "flour",
+            "estimated_grams": 500,
+            "approx_kcal_per_100g": 364,
+            "estimated_kcal": 1820.0
+          },
+          {
+            "ingredient": "water",
+            "estimated_grams": 250,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "pork lard",
+            "estimated_grams": 50,
+            "approx_kcal_per_100g": 902,
+            "estimated_kcal": 451.0
+          },
+          {
+            "ingredient": "yeast",
+            "estimated_grams": 15,
+            "approx_kcal_per_100g": 105,
+            "estimated_kcal": 15.75
+          },
+          {
+            "ingredient": "salt",
+            "estimated_grams": 10,
+            "approx_kcal_per_100g": 0,
+            "estimated_kcal": 0.0
+          },
+          {
+            "ingredient": "vegetable oil",
+            "estimated_grams": 455.0,
+            "approx_kcal_per_100g": 884,
+            "estimated_kcal": 4022.2
+          }
+        ]
+      }
+    }
+  ]
+}

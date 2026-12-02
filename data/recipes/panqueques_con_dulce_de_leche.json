@@ -1,0 +1,68 @@
+{
+  "id": "panqueques_con_dulce_de_leche",
+  "title": "Panqueques con Dulce de Leche (Caramel Crepes)",
+  "cuisine": "Argentinian",
+  "servings": 6,
+  "cooking_time_min": 18,
+  "calories_per_serving": 160,
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "allergens": [
+    "gluten",
+    "milk",
+    "eggs"
+  ],
+  "ingredients": [
+    {
+      "name": "flour",
+      "quantity": 60,
+      "unit": "g"
+    },
+    {
+      "name": "milk",
+      "quantity": 125,
+      "unit": "ml"
+    },
+    {
+      "name": "eggs",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "sugar",
+      "quantity": 1,
+      "unit": "tbsp"
+    },
+    {
+      "name": "vanilla extract",
+      "quantity": 5,
+      "unit": "ml"
+    },
+    {
+      "name": "butter",
+      "quantity": 25,
+      "unit": "g"
+    },
+    {
+      "name": "dulce de leche",
+      "quantity": 120,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Whisk the milk, egg, sugar and vanilla.",
+    "Whisk in the flour to make a thin batter.",
+    "Brown the butter lightly, then whisk it into the batter.",
+    "Cook a thin layer of batter in a hot pan for under a minute per side.",
+    "Repeat to make six crepes.",
+    "Spread each crepe with dulce de leche and roll it up."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "vanilla extract",
+      "substitute": "vanilla bean paste",
+      "note": "Use the same small amount."
+    }
+  ]
+}

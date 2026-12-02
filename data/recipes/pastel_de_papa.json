@@ -1,0 +1,112 @@
+{
+  "id": "pastel_de_papa",
+  "title": "Pastel de Papa (Argentinian Beef and Potato Bake)",
+  "cuisine": "Argentinian",
+  "servings": 4,
+  "cooking_time_min": 55,
+  "calories_per_serving": 900,
+  "dietary_tags": [],
+  "allergens": [
+    "milk",
+    "eggs"
+  ],
+  "ingredients": [
+    {
+      "name": "minced beef",
+      "quantity": 1000,
+      "unit": "g"
+    },
+    {
+      "name": "mashed potatoes",
+      "quantity": 500,
+      "unit": "g"
+    },
+    {
+      "name": "tomato passata",
+      "quantity": 200,
+      "unit": "ml"
+    },
+    {
+      "name": "onion",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "bell pepper",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "garlic",
+      "quantity": 2,
+      "unit": "clove"
+    },
+    {
+      "name": "eggs",
+      "quantity": 2,
+      "unit": "piece"
+    },
+    {
+      "name": "scallion",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "cremoso cheese",
+      "quantity": 100,
+      "unit": "g"
+    },
+    {
+      "name": "parmesan",
+      "quantity": 40,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "name": "dried oregano",
+      "quantity": 1,
+      "unit": "tsp"
+    },
+    {
+      "name": "chili flakes",
+      "quantity": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "name": "nutmeg",
+      "quantity": 0.25,
+      "unit": "tsp"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.25,
+      "unit": "tsp"
+    },
+    {
+      "name": "salt",
+      "quantity": 1,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Soften the diced onion, pepper and minced garlic in oil.",
+    "Brown the beef in the same pan.",
+    "Stir in the tomato passata, oregano, chili, half the salt and pepper; reduce until the filling is thick.",
+    "Combine the mash with the eggs, chopped scallion, nutmeg and remaining salt.",
+    "Line a baking dish with half the mash.",
+    "Add the beef filling and diced cremoso cheese.",
+    "Cover with the remaining mash and scatter Parmesan over the top.",
+    "Bake at 200 C for 25 to 30 minutes, until hot throughout and browned on top."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "cremoso cheese",
+      "substitute": "mozzarella",
+      "note": "Use a soft mozzarella in the same amount. It still contains milk."
+    }
+  ]
+}

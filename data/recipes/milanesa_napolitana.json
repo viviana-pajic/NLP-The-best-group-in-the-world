@@ -1,0 +1,69 @@
+{
+  "id": "milanesa_napolitana",
+  "title": "Milanesa Napolitana (Tomato and Cheese Beef Cutlets)",
+  "cuisine": "Argentinian",
+  "servings": 4,
+  "cooking_time_min": 28,
+  "calories_per_serving": 610,
+  "dietary_tags": [],
+  "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "cooked breaded beef cutlet",
+      "quantity": 660,
+      "unit": "g"
+    },
+    {
+      "name": "canned tomatoes",
+      "quantity": 250,
+      "unit": "g"
+    },
+    {
+      "name": "cooked ham",
+      "quantity": 80,
+      "unit": "g"
+    },
+    {
+      "name": "mozzarella",
+      "quantity": 225,
+      "unit": "g"
+    },
+    {
+      "name": "garlic powder",
+      "quantity": 1.5,
+      "unit": "g"
+    },
+    {
+      "name": "dried oregano",
+      "quantity": 1,
+      "unit": "g"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.5,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 1,
+      "unit": "pinch"
+    }
+  ],
+  "steps": [
+    "Simmer the crushed tomatoes with garlic powder, pepper and salt for 10 to 15 minutes, until the sauce thickens.",
+    "Place the fully cooked breaded cutlets on a baking tray.",
+    "Top each cutlet with sauce, ham, mozzarella and oregano.",
+    "Bake at about 220 C for up to 8 minutes, until the cheese melts and begins to brown."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "mozzarella",
+      "substitute": "cremoso cheese",
+      "note": "Use the same weight of a mild melting cheese. It still contains milk."
+    }
+  ]
+}

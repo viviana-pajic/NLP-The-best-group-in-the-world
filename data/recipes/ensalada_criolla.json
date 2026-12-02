@@ -1,0 +1,64 @@
+{
+  "id": "ensalada_criolla",
+  "title": "Ensalada Criolla (Argentinian Chopped Salad)",
+  "cuisine": "Argentinian",
+  "servings": 4,
+  "cooking_time_min": 10,
+  "calories_per_serving": 100,
+  "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "tomatoes",
+      "quantity": 2,
+      "unit": "piece"
+    },
+    {
+      "name": "onion",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "bell pepper",
+      "quantity": 2,
+      "unit": "piece"
+    },
+    {
+      "name": "apple cider vinegar",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "name": "olive oil",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "name": "salt",
+      "quantity": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.25,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Dice the tomatoes, onion and peppers into roughly equal pieces.",
+    "Toss the vegetables with vinegar, oil, salt and pepper.",
+    "Serve immediately."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "apple cider vinegar",
+      "substitute": "wine vinegar",
+      "note": "Use the same volume for a similar tart dressing."
+    }
+  ]
+}

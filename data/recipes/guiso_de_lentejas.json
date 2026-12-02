@@ -1,0 +1,81 @@
+{
+  "id": "guiso_de_lentejas",
+  "title": "Guiso de Lentejas (Argentinian Lentil Stew)",
+  "cuisine": "Argentinian",
+  "servings": 4,
+  "cooking_time_min": 60,
+  "calories_per_serving": 290,
+  "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "dried lentils",
+      "quantity": 190,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "bell pepper",
+      "quantity": 0.5,
+      "unit": "piece"
+    },
+    {
+      "name": "carrot",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "potatoes",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "tomatoes",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "name": "water",
+      "quantity": 750,
+      "unit": "ml"
+    },
+    {
+      "name": "salt",
+      "quantity": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.25,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Rinse the lentils and parboil them until they begin to soften, using part of the water.",
+    "Soften the diced onion, pepper and carrot in the oil.",
+    "Add the chopped tomato, diced potato, lentils and remaining water.",
+    "Season and simmer for 30 to 45 minutes, until the lentils and potato are tender.",
+    "Mash a few potato pieces into the broth to thicken it if desired."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "tomatoes",
+      "substitute": "canned tomatoes",
+      "note": "Use about 125 g crushed tomatoes for one fresh tomato."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "chipa",
+  "title": "Chipa (Cassava Cheese Buns)",
+  "cuisine": "Argentinian",
+  "servings": 20,
+  "cooking_time_min": 30,
+  "calories_per_serving": 120,
+  "dietary_tags": [
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk",
+    "eggs"
+  ],
+  "ingredients": [
+    {
+      "name": "cassava starch",
+      "quantity": 300,
+      "unit": "g"
+    },
+    {
+      "name": "butter",
+      "quantity": 50,
+      "unit": "g"
+    },
+    {
+      "name": "milk",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "name": "orange juice",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "name": "eggs",
+      "quantity": 2,
+      "unit": "piece"
+    },
+    {
+      "name": "salt",
+      "quantity": 1,
+      "unit": "tsp"
+    },
+    {
+      "name": "sardo cheese",
+      "quantity": 50,
+      "unit": "g"
+    },
+    {
+      "name": "pategras cheese",
+      "quantity": 150,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Mix the starch, salt, milk, orange juice and eggs.",
+    "Knead in softened butter and the grated cheeses to make a cohesive dough.",
+    "Divide the dough into 20 pieces and roll them into balls.",
+    "Space the balls on a baking tray.",
+    "Bake at 200 C for 15 minutes until lightly golden."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "orange juice",
+      "substitute": "milk",
+      "note": "Replace the orange juice with the same volume of milk."
+    }
+  ]
+}

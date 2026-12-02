@@ -1,0 +1,105 @@
+{
+  "id": "empanadas_saltenas",
+  "title": "Empanadas Saltenas (Salta Beef and Potato Turnovers)",
+  "cuisine": "Argentinian",
+  "servings": 8,
+  "cooking_time_min": 120,
+  "calories_per_serving": 690,
+  "dietary_tags": [],
+  "allergens": [
+    "gluten",
+    "eggs"
+  ],
+  "ingredients": [
+    {
+      "name": "flour",
+      "quantity": 500,
+      "unit": "g"
+    },
+    {
+      "name": "beef tallow",
+      "quantity": 125,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 600,
+      "unit": "ml"
+    },
+    {
+      "name": "stewing beef",
+      "quantity": 1000,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 2,
+      "unit": "piece"
+    },
+    {
+      "name": "bell pepper",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "potatoes",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "scallion",
+      "quantity": 2,
+      "unit": "piece"
+    },
+    {
+      "name": "eggs",
+      "quantity": 3,
+      "unit": "piece"
+    },
+    {
+      "name": "ground cumin",
+      "quantity": 1,
+      "unit": "tbsp"
+    },
+    {
+      "name": "chili flakes",
+      "quantity": 1,
+      "unit": "tbsp"
+    },
+    {
+      "name": "sweet paprika",
+      "quantity": 2,
+      "unit": "tbsp"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "name": "salt",
+      "quantity": 8,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Mix the flour with melted tallow, 200 ml warm water and part of the salt, and knead until smooth.",
+    "Cover the dough and rest it for 30 minutes.",
+    "Boil the eggs until hard, then cool, peel and chop them.",
+    "Soften the diced onions and pepper in the oil.",
+    "Stir in the finely diced beef, paprika and chili.",
+    "Add up to 400 ml water and simmer the filling for about 30 minutes.",
+    "Cook the diced potato in the filling until tender.",
+    "Season the filling with cumin and the remaining salt, then cool it before assembly.",
+    "Roll out the dough and cut it into rounds.",
+    "Add filling to the rounds and scatter over the diced egg and scallion.",
+    "Seal the edges and bake at about 220 C for 15 to 20 minutes, until the pastry is golden."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "stewing beef",
+      "substitute": "lean beef rump",
+      "note": "Dice it finely by hand for the same style of filling."
+    }
+  ]
+}

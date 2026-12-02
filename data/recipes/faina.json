@@ -1,0 +1,57 @@
+{
+  "id": "faina",
+  "title": "Faina (Buenos Aires Chickpea Flatbread)",
+  "cuisine": "Argentinian",
+  "servings": 8,
+  "cooking_time_min": 150,
+  "calories_per_serving": 180,
+  "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "chickpea flour",
+      "quantity": 250,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 750,
+      "unit": "ml"
+    },
+    {
+      "name": "olive oil",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "name": "salt",
+      "quantity": 1,
+      "unit": "tsp"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 1,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Whisk the chickpea flour into the water with salt, pepper and half the oil.",
+    "Chill the batter for at least 2 hours.",
+    "Heat a shallow metal pan in a 240 C oven.",
+    "Coat the hot pan with the remaining oil.",
+    "Whisk the batter again and pour it into the pan in a thin layer.",
+    "Bake for 15 to 20 minutes, until the center sets and the surface browns."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "olive oil",
+      "substitute": "vegetable oil",
+      "note": "Use the same volume of sunflower oil for a more neutral flavor."
+    }
+  ]
+}

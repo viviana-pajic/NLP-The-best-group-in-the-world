@@ -1,0 +1,66 @@
+{
+  "id": "tomatican_cuyano",
+  "title": "Tomatican Cuyano (Tomato and Egg Skillet)",
+  "cuisine": "Argentinian",
+  "servings": 4,
+  "cooking_time_min": 25,
+  "calories_per_serving": 140,
+  "dietary_tags": [
+    "vegetarian",
+    "dairy-free"
+  ],
+  "allergens": [
+    "eggs",
+    "gluten"
+  ],
+  "ingredients": [
+    {
+      "name": "tomatoes",
+      "quantity": 500,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 500,
+      "unit": "g"
+    },
+    {
+      "name": "eggs",
+      "quantity": 2,
+      "unit": "piece"
+    },
+    {
+      "name": "breadcrumbs",
+      "quantity": 1,
+      "unit": "tsp"
+    },
+    {
+      "name": "olive oil",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "name": "salt",
+      "quantity": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.25,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Soften diced onion in olive oil until translucent.",
+    "Add chopped peeled tomatoes, season and simmer for 2 minutes.",
+    "Stir in the beaten eggs and cook gently for around 5 minutes, until set.",
+    "Stir in the breadcrumbs to thicken the mixture."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "breadcrumbs",
+      "substitute": "plain gluten-free breadcrumbs",
+      "note": "Use an equal measure to thicken the skillet. Check the product label for gluten and dairy."
+    }
+  ]
+}

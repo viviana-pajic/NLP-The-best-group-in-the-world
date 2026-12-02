@@ -1,0 +1,62 @@
+{
+  "id": "tortas_fritas",
+  "title": "Tortas Fritas (Argentinian Fried Dough)",
+  "cuisine": "Argentinian",
+  "servings": 25,
+  "cooking_time_min": 55,
+  "calories_per_serving": 250,
+  "dietary_tags": [
+    "dairy-free"
+  ],
+  "allergens": [
+    "gluten"
+  ],
+  "ingredients": [
+    {
+      "name": "flour",
+      "quantity": 500,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 250,
+      "unit": "ml"
+    },
+    {
+      "name": "pork lard",
+      "quantity": 50,
+      "unit": "g"
+    },
+    {
+      "name": "yeast",
+      "quantity": 15,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 10,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 500,
+      "unit": "ml"
+    }
+  ],
+  "steps": [
+    "Dissolve fresh yeast in the lukewarm water.",
+    "Combine the flour, salt, melted and cooled lard, and yeast mixture.",
+    "Knead the dough until smooth.",
+    "Divide it into 25 balls and rest them for 15 minutes.",
+    "Flatten each ball and make a small opening in the center.",
+    "Fry batches at roughly 175 C until both sides are golden.",
+    "Drain the fried rounds on paper."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "pork lard",
+      "substitute": "vegetable oil",
+      "note": "Use an equal weight of neutral oil in the dough, separate from the oil used for frying."
+    }
+  ]
+}

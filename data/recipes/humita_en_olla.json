@@ -1,0 +1,102 @@
+{
+  "id": "humita_en_olla",
+  "title": "Humita en Olla (Creamy Corn Stew)",
+  "cuisine": "Argentinian",
+  "servings": 4,
+  "cooking_time_min": 35,
+  "calories_per_serving": 430,
+  "dietary_tags": [
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "onion",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "scallion",
+      "quantity": 2,
+      "unit": "piece"
+    },
+    {
+      "name": "bell pepper",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "name": "sweet corn kernels",
+      "quantity": 800,
+      "unit": "g"
+    },
+    {
+      "name": "milk",
+      "quantity": 100,
+      "unit": "ml"
+    },
+    {
+      "name": "cremoso cheese",
+      "quantity": 200,
+      "unit": "g"
+    },
+    {
+      "name": "cornstarch",
+      "quantity": 1,
+      "unit": "tbsp"
+    },
+    {
+      "name": "dried oregano",
+      "quantity": 1,
+      "unit": "tsp"
+    },
+    {
+      "name": "chili flakes",
+      "quantity": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "name": "ground cinnamon",
+      "quantity": 0.25,
+      "unit": "tsp"
+    },
+    {
+      "name": "olive oil",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "name": "water",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "name": "salt",
+      "quantity": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.25,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Soften the diced onion, pepper and sliced scallion whites in olive oil for 5 to 10 minutes.",
+    "Grate or pulse the raw corn, keeping any liquid it releases.",
+    "Stir the corn, milk, oregano, chili, cinnamon, salt and pepper into the vegetables.",
+    "Simmer gently for about 10 minutes, stirring regularly.",
+    "Mix the cornstarch with the cold water and add it to the pot.",
+    "Cook for another 2 minutes.",
+    "Take the pot off the heat and fold in diced cremoso cheese and the scallion greens."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "cremoso cheese",
+      "substitute": "mozzarella",
+      "note": "Choose a mild, soft mozzarella and melt it in off the heat. It still contains milk."
+    }
+  ]
+}
