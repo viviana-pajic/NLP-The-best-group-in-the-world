@@ -10,3 +10,4 @@
 | 2026-12-04 | Vivi | Claude | Pantry matching (flavor_data/pantry.py, try_pantry.py) and chunking experiment (compare_chunking.py) | Tested on the 30-recipe corpus: pantry ranking checked by hand, edge cases (aliases, empty pantry, filters), experiment re-run with the real embedding model |
 | 2026-12-04 | Tommy | Codex | Map recipe ingredients to allergen flags and check chipa and risotto | Checked coverage for all 98 ingredients in the corpus. Verified the expected milk and egg flags for chipa and the stock and wine label checks for risotto. |
 | 2026-12-04 | Tommy | Codex | Expose scale_recipe through a local FastMCP server | Verified tool discovery and the chipa result for 40 buns over local HTTP using both the Python client and CLI. |
+| 2026-12-04 | Tommy | Codex | Add convert_units to the local FastMCP server | Verified both metric conversion cases through the CLI, checked invalid inputs, and reran the chipa scaling check. |
