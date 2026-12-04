@@ -10,7 +10,7 @@ from .routing import GROQ_MODEL, IntentRouter, create_groq_router, route_offline
 async def main(router: IntentRouter = route_offline) -> None:
     graph = build_graph(router=router)
     config = {"configurable": {"thread_id": "recipe-demo"}}
-    print("Ask about a recipe, then ask to scale it. Press Enter on a blank line to quit.")
+    print("Ask about a recipe, then ask for steps or to scale it. Press Enter on a blank line to quit.")
 
     while True:
         try:

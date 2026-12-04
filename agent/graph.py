@@ -1,4 +1,4 @@
-"""Connect local recipe retrieval and scaling in a two-turn workflow."""
+"""Connect recipe search, preparation steps, and scaling in a conversation."""
 
 import re
 from math import isfinite
@@ -10,8 +10,9 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from flavor_data import get_recipe, load_recipes, retrieve
+from flavor_data.recipes import recipe_sections
 
-from .routing import IntentRouter, Route, route_offline
+from .routing import IntentRouter, RecipeAction, Route, route_offline
 
 DEFAULT_MCP_URL = "http://127.0.0.1:8000/mcp"
 SERVING_COUNT_QUESTION = re.compile(r"\bhow many\s+(?:people|servings?|portions?|buns?)\b", re.IGNORECASE)
@@ -25,6 +26,7 @@ class RecipeState(TypedDict, total=False):
     selected_recipe_title: str | None
     selected_recipe_servings: int | float | None
     route: Route
+    action: RecipeAction
     target_servings: float | None
     requested_recipe: str | None
     retrieved_chunks: list[dict]
@@ -59,6 +61,18 @@ def has_explicit_recipe_name(name: str | None, question: str) -> bool:
         and not GENERIC_RECIPE_NAME.fullmatch(key)
         and f" {key} " in f" {recipe_name_key(question)} "
     )
+
+
+def resolve_recipe_reference(state: RecipeState) -> tuple[str | None, str | None]:
+    question = state["question"]
+    mentioned = find_mentioned_recipes(question)
+    if len(mentioned) > 1:
+        return None, "Which recipe do you mean?"
+    if mentioned:
+        return mentioned[0]["id"], None
+    if has_explicit_recipe_name(state.get("requested_recipe"), question):
+        return None, "I couldn't match that recipe by name. Try finding it first."
+    return state.get("selected_recipe_id"), None
 
 
 def format_ingredients(recipe: dict) -> str:
@@ -118,13 +132,50 @@ def retrieve_recipe(state: RecipeState) -> RecipeState:
     return update
 
 
+def show_recipe_steps(state: RecipeState) -> RecipeState:
+    update: RecipeState = {
+        "route": "retrieval",
+        "retrieved_chunks": [],
+        "tool_arguments": None,
+        "tool_result": None,
+    }
+    recipe_id, clarification = resolve_recipe_reference(state)
+    if recipe_id is None:
+        update["answer"] = clarification or "Which recipe would you like to make?"
+        return update
+
+    recipe = get_recipe(recipe_id)
+    original_servings = recipe["servings"]
+    servings = original_servings
+    if recipe_id == state.get("selected_recipe_id"):
+        servings = state.get("selected_recipe_servings", original_servings)
+    update["selected_recipe_id"] = recipe_id
+    update["selected_recipe_title"] = recipe["title"]
+    update["selected_recipe_servings"] = servings
+
+    if not recipe["steps"]:
+        update["answer"] = f"There are no preparation steps saved for {recipe['title']}."
+        return update
+
+    steps = recipe_sections(recipe)["steps"]
+    if servings is not None and servings != original_servings:
+        steps = (
+            f"These are the original directions for {original_servings:g} servings. "
+            f"For your {servings:g}-serving batch, follow the scaled ingredient quantities "
+            f"and yield wherever they differ from these directions.\n\n"
+            f"{steps}"
+        )
+    update["answer"] = steps
+    return update
+
+
 def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_offline):
     """Build one graph and reuse it across turns to keep thread memory."""
 
     async def plan_request(state: RecipeState) -> RecipeState:
         decision = await router(state["question"], state.get("selected_recipe_title"))
         return {
-            "route": decision.route,
+            "action": decision.route,
             "target_servings": decision.target_servings,
             "requested_recipe": decision.recipe_name,
         }
@@ -136,20 +187,9 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
             "tool_arguments": None,
             "tool_result": None,
         }
-        question = state["question"]
-        mentioned = find_mentioned_recipes(question)
-        if len(mentioned) > 1:
-            update["answer"] = "Which recipe do you want to scale?"
-            return update
-        if mentioned:
-            recipe_id = mentioned[0]["id"]
-        elif has_explicit_recipe_name(state["requested_recipe"], question):
-            update["answer"] = "I couldn't match that recipe by name. Try finding it first."
-            return update
-        else:
-            recipe_id = state.get("selected_recipe_id")
+        recipe_id, clarification = resolve_recipe_reference(state)
         if recipe_id is None:
-            update["answer"] = "Ask for a recipe first, then tell me how many servings you want."
+            update["answer"] = clarification or "Ask for a recipe first, then tell me how many servings you want."
             return update
 
         count = state["target_servings"]
@@ -179,13 +219,19 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
     graph = StateGraph(RecipeState)
     graph.add_node("plan_request", plan_request)
     graph.add_node("retrieve_recipe", retrieve_recipe)
+    graph.add_node("show_recipe_steps", show_recipe_steps)
     graph.add_node("scale_selected_recipe", scale_selected_recipe)
     graph.add_edge(START, "plan_request")
     graph.add_conditional_edges(
         "plan_request",
-        lambda state: state["route"],
-        {"retrieval": "retrieve_recipe", "mcp_tool": "scale_selected_recipe"},
+        lambda state: state["action"],
+        {
+            "retrieval": "retrieve_recipe",
+            "recipe_steps": "show_recipe_steps",
+            "mcp_tool": "scale_selected_recipe",
+        },
     )
     graph.add_edge("retrieve_recipe", END)
+    graph.add_edge("show_recipe_steps", END)
     graph.add_edge("scale_selected_recipe", END)
     return graph.compile(checkpointer=InMemorySaver())

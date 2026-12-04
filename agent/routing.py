@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, StrictFloat
 GROQ_MODEL = "openai/gpt-oss-20b"
 PROJECT_ENV = Path(__file__).resolve().parents[1] / ".env"
 Route = Literal["retrieval", "mcp_tool"]
+RecipeAction = Literal["retrieval", "recipe_steps", "mcp_tool"]
 
 SCALE_REQUEST = re.compile(
     r"^\s*scale\s+(?:that|it|(?:this|the)\s+recipe)\s+to\s+"
@@ -22,17 +23,26 @@ SCALE_REQUEST = re.compile(
     re.IGNORECASE,
 )
 
+STEPS_REQUEST = re.compile(
+    r"^\s*(?:how (?:do|can|should) (?:i|we) (?:make|prepare|cook|bake)|"
+    r"what are the steps(?: to (?:make|prepare|cook|bake))?|"
+    r"(?:could you )?(?:show|give) me (?:the )?(?:steps|instructions)(?: for)?)"
+    r"(?:\s+(?P<recipe>(?!please\b)[^?.!,]+?))?(?:,?\s+please)?\s*[?.!]?\s*$",
+    re.IGNORECASE,
+)
+
 ROUTING_PROMPT = """Classify a cooking request for a recipe app.
-Use retrieval for finding a recipe or asking about its existing ingredients,
-steps, or serving count. Use mcp_tool for a request to change a recipe's yield,
+Use retrieval for finding a recipe or asking about its ingredients or serving count.
+Use recipe_steps for instructions about making the dish, such as "How do I make it?"
+or "What are the steps to prepare it?" Use mcp_tool for a request to change the yield,
 including phrases such as 'what if I need forty buns?' after discussing a recipe.
 
 For mcp_tool, target_servings is the requested final number of servings or pieces.
 Read number words such as 'forty' as numbers. Use null for a missing or ambiguous
 count, a multiplier alone, or a weight or volume in place of a serving count.
-If the request explicitly names a recipe to scale, copy its name from the question
-into recipe_name. Use null when the user refers to the selected recipe implicitly
-with words like 'it' or 'that'. Use null for both fields on retrieval.
+If a recipe_steps or mcp_tool request explicitly names a recipe, copy its name from
+the question into recipe_name. Use null for references to the selected recipe such
+as 'it' or 'that'. Use null for target_servings on recipe_steps and for both fields on retrieval.
 The selected recipe title is context for understanding the request. Copy recipe_name
 from the question itself, never from that title. For example, with chipá selected:
 - "Could you adjust that recipe so it makes forty buns?" means mcp_tool, 40, null.
@@ -43,7 +53,7 @@ from the question itself, never from that title. For example, with chipá select
 class RouteDecision(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    route: Route
+    route: RecipeAction
     target_servings: StrictFloat | None
     recipe_name: str | None
 
@@ -52,12 +62,17 @@ IntentRouter = Callable[[str, str | None], Awaitable[RouteDecision]]
 
 
 async def route_offline(question: str, _selected_title: str | None) -> RouteDecision:
-    match = SCALE_REQUEST.match(question)
-    return RouteDecision(
-        route="mcp_tool" if re.match(r"^\s*scale\b", question, re.IGNORECASE) else "retrieval",
-        target_servings=float(match["count"]) if match else None,
-        recipe_name=None,
-    )
+    if re.match(r"^\s*scale\b", question, re.IGNORECASE):
+        match = SCALE_REQUEST.match(question)
+        return RouteDecision(
+            route="mcp_tool",
+            target_servings=float(match["count"]) if match else None,
+            recipe_name=None,
+        )
+    steps = STEPS_REQUEST.match(question.strip().strip('"“”'))
+    if steps:
+        return RouteDecision(route="recipe_steps", target_servings=None, recipe_name=steps["recipe"])
+    return RouteDecision(route="retrieval", target_servings=None, recipe_name=None)
 
 
 def create_groq_router() -> IntentRouter:
