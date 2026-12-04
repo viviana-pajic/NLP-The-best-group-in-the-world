@@ -1,0 +1,21 @@
+setup,case,question,rank_of_correct_recipe,context_tokens,retrieved
+fixed-64 (245 chunks),vivi-01,Which allergens are in the mushroom risotto?,1,160,risotto_ai_funghi [chunk 1] 0.874 | risotto_ai_funghi [chunk 0] 0.773 | risotto_ai_funghi [chunk 8] 0.758
+fixed-64 (245 chunks),vivi-02,"How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",1,157,spaghetti_aglio_olio [chunk 0] 0.862 | spaghetti_aglio_olio [chunk 2] 0.854 | spaghetti_aglio_olio [chunk 3] 0.825
+fixed-64 (245 chunks),vivi-03,Is the Bosnian grah suitable for vegetarians?,1,159,bosnian_grah [chunk 1] 0.81 | bosnian_grah [chunk 0] 0.799 | bosnian_grah [chunk 7] 0.771
+fixed-64 (245 chunks),vivi-04,Can I make grah with canned beans instead of dried ones?,1,159,bosnian_grah [chunk 7] 0.825 | bosnian_grah [chunk 1] 0.783 | bosnian_grah [chunk 0] 0.763
+fixed-64 (245 chunks),vivi-05,How can I make spaghetti aglio e olio gluten-free?,1,155,spaghetti_aglio_olio [chunk 5] 0.921 | spaghetti_aglio_olio [chunk 1] 0.893 | spaghetti_aglio_olio [chunk 0] 0.861
+fixed-128 (122 chunks),vivi-01,Which allergens are in the mushroom risotto?,1,279,risotto_ai_funghi [chunk 0] 0.773 | risotto_ai_funghi [chunk 1] 0.773 | risotto_ai_funghi [chunk 4] 0.753
+fixed-128 (122 chunks),vivi-02,"How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",1,346,spaghetti_aglio_olio [chunk 0] 0.867 | spaghetti_aglio_olio [chunk 1] 0.866 | minestrone [chunk 2] 0.795
+fixed-128 (122 chunks),vivi-03,Is the Bosnian grah suitable for vegetarians?,1,233,bosnian_grah [chunk 0] 0.8 | bosnian_grah [chunk 1] 0.755 | tufahije [chunk 0] 0.743
+fixed-128 (122 chunks),vivi-04,Can I make grah with canned beans instead of dried ones?,1,298,bosnian_grah [chunk 3] 0.785 | bosnian_grah [chunk 1] 0.776 | bosnian_grah [chunk 0] 0.76
+fixed-128 (122 chunks),vivi-05,How can I make spaghetti aglio e olio gluten-free?,1,341,spaghetti_aglio_olio [chunk 0] 0.872 | spaghetti_aglio_olio [chunk 1] 0.826 | humita_en_olla [chunk 1] 0.78
+fixed-256 (60 chunks),vivi-01,Which allergens are in the mushroom risotto?,1,678,risotto_ai_funghi [chunk 0] 0.784 | risotto_ai_funghi [chunk 1] 0.701 | lasagne_alla_bolognese [chunk 0] 0.681
+fixed-256 (60 chunks),vivi-02,"How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",1,578,spaghetti_aglio_olio [chunk 0] 0.875 | minestrone [chunk 1] 0.763 | spaghetti_carbonara [chunk 0] 0.761
+fixed-256 (60 chunks),vivi-03,Is the Bosnian grah suitable for vegetarians?,1,702,bosnian_grah [chunk 0] 0.779 | burek [chunk 0] 0.717 | tufahije [chunk 0] 0.716
+fixed-256 (60 chunks),vivi-04,Can I make grah with canned beans instead of dried ones?,1,495,bosnian_grah [chunk 0] 0.776 | bosnian_grah [chunk 1] 0.764 | begova_corba [chunk 2] 0.727
+fixed-256 (60 chunks),vivi-05,How can I make spaghetti aglio e olio gluten-free?,1,400,spaghetti_aglio_olio [chunk 0] 0.9 | minestrone [chunk 1] 0.753 | begova_corba [chunk 2] 0.751
+section (120 chunks),vivi-01,Which allergens are in the mushroom risotto?,1,262,risotto_ai_funghi [ingredients] 0.774 | risotto_ai_funghi [overview] 0.773 | risotto_ai_funghi [substitutions] 0.753
+section (120 chunks),vivi-02,"How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",1,214,spaghetti_aglio_olio [steps] 0.893 | spaghetti_aglio_olio [overview] 0.862 | spaghetti_aglio_olio [ingredients] 0.851
+section (120 chunks),vivi-03,Is the Bosnian grah suitable for vegetarians?,1,259,bosnian_grah [overview] 0.8 | bosnian_grah [ingredients] 0.767 | bosnian_grah [substitutions] 0.743
+section (120 chunks),vivi-04,Can I make grah with canned beans instead of dried ones?,1,388,bosnian_grah [substitutions] 0.819 | bosnian_grah [ingredients] 0.784 | bosnian_grah [steps] 0.768
+section (120 chunks),vivi-05,How can I make spaghetti aglio e olio gluten-free?,1,158,spaghetti_aglio_olio [substitutions] 0.896 | spaghetti_aglio_olio [ingredients] 0.873 | spaghetti_aglio_olio [overview] 0.861
