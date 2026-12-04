@@ -2,3 +2,4 @@ llama-index-core>=0.14,<0.15
 llama-index-vector-stores-chroma
 llama-index-embeddings-huggingface
 chromadb>=1.0
+fastmcp>=4,<5
