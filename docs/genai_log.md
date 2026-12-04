@@ -12,3 +12,4 @@
 | 2026-12-04 | Tommy | Codex | Expose scale_recipe through a local FastMCP server | Verified tool discovery and the chipa result for 40 buns over local HTTP using both the Python client and CLI. |
 | 2026-12-04 | Tommy | Codex | Add convert_units to the local FastMCP server | Verified both metric conversion cases through the CLI, checked invalid inputs, and reran the chipa scaling check. |
 | 2026-12-04 | Tommy | Codex | Connect recipe search and FastMCP scaling with a LangGraph conversation | Tested chipá for 40 buns over local HTTP, replayed tommy-05, and verified the follow-up in a fresh conversation. |
+| 2026-12-04 | Tommy | Codex | Add Groq routing for recipe search and scaling | Verified the request schema with simulated Groq responses and the local search and MCP server. Replayed the live Grah and chipá examples with simulated decisions to verify that follow-ups keep the selected recipe. |

@@ -4,3 +4,5 @@ llama-index-embeddings-huggingface
 chromadb>=1.0
 fastmcp>=4,<5
 langgraph>=1,<2
+langchain-groq>=1.2,<2
+python-dotenv>=1,<2
