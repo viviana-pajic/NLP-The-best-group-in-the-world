@@ -10,7 +10,7 @@ from .routing import GROQ_MODEL, IntentRouter, create_groq_router, route_offline
 async def main(router: IntentRouter = route_offline) -> None:
     graph = build_graph(router=router)
     config = {"configurable": {"thread_id": "recipe-demo"}}
-    print("Ask about a recipe, then ask for steps or to scale it. Press Enter on a blank line to quit.")
+    print("Ask about a recipe, show its steps, scale it, or convert an amount. Press Enter on a blank line to quit.")
 
     while True:
         try:
@@ -23,7 +23,8 @@ async def main(router: IntentRouter = route_offline) -> None:
         result = await graph.ainvoke({"question": question}, config)
         print(f"Route: {result['route']} | Recipe: {result.get('selected_recipe_id')}")
         if result["tool_arguments"] is not None:
-            print(f"scale_recipe arguments: {result['tool_arguments']}")
+            tool = "convert_units" if result["action"] == "convert_units" else "scale_recipe"
+            print(f"{tool} arguments: {result['tool_arguments']}")
         print(result["answer"])
         print()
 

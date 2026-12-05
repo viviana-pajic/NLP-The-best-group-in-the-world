@@ -1,4 +1,4 @@
-"""Connect recipe search, preparation steps, and scaling in a conversation."""
+"""Connect recipe search, preparation, scaling, and conversions in a conversation."""
 
 import re
 from math import isfinite
@@ -9,8 +9,9 @@ from fastmcp import Client
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
-from flavor_data import get_recipe, load_recipes, retrieve
+from flavor_data import get_recipe, load_recipes, normalize as normalize_ingredient, retrieve
 from flavor_data.recipes import recipe_sections
+from mcp_server.conversions import UNITS
 
 from .routing import IntentRouter, RecipeAction, Route, route_offline
 
@@ -25,10 +26,12 @@ class RecipeState(TypedDict, total=False):
     selected_recipe_id: str | None
     selected_recipe_title: str | None
     selected_recipe_servings: int | float | None
+    selected_recipe_ingredients: list[dict]
     route: Route
     action: RecipeAction
     target_servings: float | None
     requested_recipe: str | None
+    conversion: dict | None
     retrieved_chunks: list[dict]
     tool_arguments: dict | None
     tool_result: dict | None
@@ -115,6 +118,7 @@ def retrieve_recipe(state: RecipeState) -> RecipeState:
             update["selected_recipe_id"] = None
             update["selected_recipe_title"] = None
             update["selected_recipe_servings"] = None
+            update["selected_recipe_ingredients"] = []
             update["answer"] = "I couldn't find a recipe. Try asking for it by name."
             return update
         recipe = get_recipe(hits[0]["recipe_id"])
@@ -122,6 +126,7 @@ def retrieve_recipe(state: RecipeState) -> RecipeState:
     update["selected_recipe_id"] = recipe["id"]
     update["selected_recipe_title"] = recipe["title"]
     update["selected_recipe_servings"] = recipe["servings"]
+    update["selected_recipe_ingredients"] = recipe["ingredients"]
     if asks_servings:
         update["answer"] = f"{recipe['title']} makes {recipe['servings']:g} servings."
     else:
@@ -149,6 +154,8 @@ def show_recipe_steps(state: RecipeState) -> RecipeState:
     servings = original_servings
     if recipe_id == state.get("selected_recipe_id"):
         servings = state.get("selected_recipe_servings", original_servings)
+    if recipe_id != state.get("selected_recipe_id") or "selected_recipe_ingredients" not in state:
+        update["selected_recipe_ingredients"] = recipe["ingredients"]
     update["selected_recipe_id"] = recipe_id
     update["selected_recipe_title"] = recipe["title"]
     update["selected_recipe_servings"] = servings
@@ -178,6 +185,7 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
             "action": decision.route,
             "target_servings": decision.target_servings,
             "requested_recipe": decision.recipe_name,
+            "conversion": decision.conversion.model_dump() if decision.conversion else None,
         }
 
     async def scale_selected_recipe(state: RecipeState) -> RecipeState:
@@ -208,6 +216,7 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
         update["selected_recipe_id"] = recipe["recipe_id"]
         update["selected_recipe_title"] = recipe["title"]
         update["selected_recipe_servings"] = recipe["servings"]
+        update["selected_recipe_ingredients"] = recipe["ingredients"]
         update["tool_arguments"] = arguments
         update["tool_result"] = recipe
         update["answer"] = (
@@ -216,11 +225,75 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
         )
         return update
 
+    async def convert_amount(state: RecipeState) -> RecipeState:
+        update: RecipeState = {
+            "route": "mcp_tool",
+            "retrieved_chunks": [],
+            "tool_arguments": None,
+            "tool_result": None,
+        }
+        request = state.get("conversion")
+        if not request or not request["to_unit"]:
+            update["answer"] = "Which unit should I convert to? I can use g, kg, ml, or l."
+            return update
+
+        amount, source, target = request["amount"], request["from_unit"], request["to_unit"]
+        ingredient_name = request["ingredient_name"]
+        if ingredient_name:
+            recipe_id, clarification = resolve_recipe_reference(state)
+            selected_id = state.get("selected_recipe_id")
+            if recipe_id is None or recipe_id != selected_id:
+                update["answer"] = clarification or "Look up the recipe first so I can use its ingredient amounts."
+                return update
+
+            name = ingredient_name.strip().lower().removeprefix("of ").removeprefix("the ")
+            canonical_name = normalize_ingredient(name)
+            matches = [
+                item for item in state.get("selected_recipe_ingredients", []) if item["name"] == canonical_name
+            ]
+            if not matches:
+                update["answer"] = f"I couldn't find {ingredient_name} in the current recipe's ingredients."
+                return update
+            if len(matches) > 1:
+                update["answer"] = f"The recipe lists {ingredient_name} more than once. Which amount should I convert?"
+                return update
+            ingredient = matches[0]
+            ingredient_name = ingredient["name"]
+            amount, source = ingredient["quantity"], ingredient["unit"]
+
+        if amount is None or not isfinite(amount) or amount < 0:
+            update["answer"] = "Give a non-negative amount to convert or name an ingredient in the current recipe."
+            return update
+        if source not in UNITS or target not in UNITS:
+            update["answer"] = "I can convert grams and kilograms, or millilitres and litres."
+            return update
+        if UNITS[source][0] != UNITS[target][0]:
+            update["answer"] = f"I can't convert {source} to {target}. Choose a unit of the same kind."
+            return update
+
+        arguments = {"amount": amount, "from_unit": source, "to_unit": target}
+        async with Client(mcp_url, timeout=30) as client:
+            response = await client.call_tool("convert_units", arguments)
+        result = response.structured_content
+        if result is None:
+            raise RuntimeError("The convert_units tool returned no structured result.")
+
+        converted = f"{result['converted_amount']:g} {result['to_unit']}"
+        if ingredient_name:
+            servings = state["selected_recipe_servings"]
+            update["answer"] = f"For {servings:g} servings, you need {converted} of {ingredient_name}."
+        else:
+            update["answer"] = f"{amount:g} {source} = {converted}."
+        update["tool_arguments"] = arguments
+        update["tool_result"] = result
+        return update
+
     graph = StateGraph(RecipeState)
     graph.add_node("plan_request", plan_request)
     graph.add_node("retrieve_recipe", retrieve_recipe)
     graph.add_node("show_recipe_steps", show_recipe_steps)
     graph.add_node("scale_selected_recipe", scale_selected_recipe)
+    graph.add_node("convert_amount", convert_amount)
     graph.add_edge(START, "plan_request")
     graph.add_conditional_edges(
         "plan_request",
@@ -229,9 +302,11 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
             "retrieval": "retrieve_recipe",
             "recipe_steps": "show_recipe_steps",
             "mcp_tool": "scale_selected_recipe",
+            "convert_units": "convert_amount",
         },
     )
     graph.add_edge("retrieve_recipe", END)
     graph.add_edge("show_recipe_steps", END)
     graph.add_edge("scale_selected_recipe", END)
+    graph.add_edge("convert_amount", END)
     return graph.compile(checkpointer=InMemorySaver())
