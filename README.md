@@ -32,6 +32,10 @@ app/                  Streamlit UI                                            [M
 docs/                 formats, example outputs, report material
 build_index.py        check recipes + build the vector store
 try_retrieval.py      ask a question, see the retrieved chunks
+try_pantry.py         pantry-to-dinner example
+compare_chunking.py   experiment: fixed-size vs section chunks          -> results/
+compare_rerank.py     experiment: with vs without the reranker          -> results/
+results/              experiment results (CSV) for the report
 requirements.txt      all Python packages (add yours here)
 ```
 
@@ -61,12 +65,13 @@ python try_retrieval.py
 Run your scripts from the repository root, so `import flavor_data` works.
 
 ```python
-from flavor_data import retrieve, get_recipe, normalize
+from flavor_data import retrieve, get_recipe, normalize, match_pantry, find_recipes_for_pantry
 
 # 1) Retrieval: for the agent's "retrieve" route, the UI chunk panel and Ragas
 hits = retrieve("Can I make grah with canned beans?", strategy="section", top_k=4)
 # optional filters: diet=["vegetarian"], max_time=30
-# each hit: {"text", "score", "recipe_id", "title", "section", "strategy"}
+# optional: rerank=True -> a cross-encoder re-orders the top 10 vector hits (more precise, slower)
+# each hit: {"text", "score", "recipe_id", "title", "section", "strategy", "reranked"}
 
 contexts = [h["text"] for h in hits]          # -> Ragas retrieved_contexts / LLM prompt
 
@@ -79,18 +84,31 @@ recipe["ingredients"]                          # [{"name": "white beans", "quant
 normalize("pasta")       # -> "spaghetti"
 normalize("suho meso")   # -> "smoked beef"
 normalize("dragon fruit")  # -> None (unknown, tell Vivi to add it)
+
+# 4) Pantry-to-dinner: "What can I cook in 25 minutes with what I have?"
+pantry = ["pasta", "garlic", "olive oil", "chili flakes"]
+find_recipes_for_pantry(pantry, question="quick dinner", max_time=25, top_n=3)
+# -> best first (fewest missing ingredients, then quickest):
+# [{"recipe_id", "title", "cooking_time_min", "have": [...], "missing": [...], "unknown_pantry_items": [...]}, ...]
+match_pantry("spaghetti_aglio_olio", pantry)   # one recipe vs the pantry, same dict
 ```
 
 A real output example is in `docs/example_retrieve_output.json`.
 
-- **Pantry (Tommy):** store pantry items as a list of strings. Pass them through `normalize()` so they match recipe ingredient names.
+- **Pantry (Tommy):** the MCP pantry only needs a list of strings (any alias works). Pass it to `find_recipes_for_pantry()` / `match_pantry()`. Salt, black pepper and water count as always available, and eggs also cover egg yolks. The ranking is plain Python, so show `have` / `missing` as returned instead of letting the LLM guess them.
+- **Reranker:** `retrieve(..., rerank=True)` uses the cross-encoder `cross-encoder/ms-marco-MiniLM-L-6-v2` (downloaded once, ~90 MB; we first tried `BAAI/bge-reranker-base`, but its 1.1 GB download failed on my laptop). The default stays `rerank=False`, so existing calls are unchanged.
 - **Chunking strategies:** `"section"` (one chunk per overview / ingredients / steps / substitutions) and `"fixed"` (128 tokens, 20 overlap). Both are built by `build_index.py`, so the same questions can be compared.
 
-## Coming next from Vivi
+## Retrieval experiments (Vivi)
 
-- `match_pantry(recipe_id, pantry)` → `{"have": [...], "missing": [...]}`
-- `find_recipes_for_pantry(pantry, max_time, diet)` → recipes ranked by fewest missing ingredients
-- Chunking comparison (fixed vs section) on `data/eval_cases.json`
+Both use the `retrieval` questions in `data/eval_cases.json`, need no LLM, and save CSV files in `results/`. Run them again when new eval cases are added.
+
+```bash
+python compare_chunking.py --show-misses   # fixed-64 / 128 / 256 vs section chunks
+python compare_rerank.py --show-top        # vector search alone vs + reranker (also time per question)
+```
+
+They report hit@1 (top chunk from the right recipe), MRR, the average context tokens sent to the LLM, and for the reranker the search time per question. The Ragas comparison is done with the same questions by running the Ragas script with `strategy="fixed"` / `"section"` and `rerank=False` / `True`.
 
 ## Git rules (keep it simple)
 

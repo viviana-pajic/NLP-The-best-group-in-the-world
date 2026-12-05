@@ -7,12 +7,19 @@ can be compared later on the same evaluation questions:
               tokens with FIXED_OVERLAP tokens of overlap (baseline).
   "section" - one chunk per recipe section: overview, ingredients,
               steps, substitutions (structure-aware chunking).
+
+Optional re-ranking (retrieve(..., rerank=True)): the vector search first
+finds RERANK_CANDIDATES chunks (fast bi-encoder), then a cross-encoder reads
+the question and each candidate together and re-orders them (slower, more
+precise). Only the best top_k are returned.
 """
+from functools import lru_cache
 from pathlib import Path
 
 import chromadb
 from llama_index.core import StorageContext, VectorStoreIndex
 from llama_index.core.node_parser import SentenceSplitter
+from llama_index.core.postprocessor import SentenceTransformerRerank
 from llama_index.core.schema import TextNode
 from llama_index.core.vector_stores import FilterOperator, MetadataFilter, MetadataFilters
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
@@ -25,10 +32,18 @@ EMBED_MODEL = "BAAI/bge-small-en-v1.5"   # small, free, runs locally
 STRATEGIES = ["fixed", "section"]
 FIXED_CHUNK_SIZE = 128   # our recipes are ~300 tokens, so 128 splits them into a few chunks
 FIXED_OVERLAP = 20
+RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"   # cross-encoder, free, runs locally (~90 MB, downloaded once)
+RERANK_CANDIDATES = 10                    # how many vector-search hits the reranker re-orders
 
 
 def get_embed_model():
     return HuggingFaceEmbedding(model_name=EMBED_MODEL)
+
+
+@lru_cache(maxsize=1)  # load the reranker model only once
+def get_reranker():
+    # top_n is set high on purpose: retrieve() keeps the best top_k itself
+    return SentenceTransformerRerank(model=RERANK_MODEL, top_n=100)
 
 
 def recipe_metadata(recipe: dict) -> dict:
@@ -89,14 +104,17 @@ _loaded = {}
 
 
 def retrieve(question: str, strategy: str = "section", top_k: int = 4,
-             diet: list[str] | None = None, max_time: int | None = None) -> list[dict]:
+             diet: list[str] | None = None, max_time: int | None = None,
+             rerank: bool = False) -> list[dict]:
     """Find the chunks most similar to the question.
 
     diet      e.g. ["vegan"]  -> only recipes with all these tags
     max_time  e.g. 30         -> only recipes with cooking_time_min <= 30
+    rerank    True -> re-order the vector-search candidates with the cross-encoder
 
     Returns a list (best first) of:
-      {"text", "score", "recipe_id", "title", "section", "strategy"}
+      {"text", "score", "recipe_id", "title", "section", "strategy", "reranked"}
+    "score" is the cosine similarity, or the reranker's relevance score (0-1) when rerank=True.
     """
     if strategy not in _loaded:
         store = ChromaVectorStore(chroma_collection=_chroma_collection(strategy))
@@ -107,15 +125,20 @@ def retrieve(question: str, strategy: str = "section", top_k: int = 4,
         filters.append(MetadataFilter(key="cooking_time_min", value=max_time, operator=FilterOperator.LTE))
 
     retriever = _loaded[strategy].as_retriever(
-        similarity_top_k=top_k, filters=MetadataFilters(filters=filters) if filters else None)
+        similarity_top_k=max(top_k, RERANK_CANDIDATES) if rerank else top_k,
+        filters=MetadataFilters(filters=filters) if filters else None)
+    hits = retriever.retrieve(question)
+    if rerank and hits:
+        hits = get_reranker().postprocess_nodes(hits, query_str=question)
     return [
         {
             "text": hit.node.get_content(),
-            "score": round(hit.score, 3),
+            "score": round(float(hit.score), 3),
             "recipe_id": hit.node.metadata["recipe_id"],
             "title": hit.node.metadata["title"],
             "section": hit.node.metadata["section"],
             "strategy": strategy,
+            "reranked": rerank,
         }
-        for hit in retriever.retrieve(question)
+        for hit in hits[:top_k]
     ]
