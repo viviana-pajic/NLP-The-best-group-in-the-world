@@ -2,18 +2,24 @@
 
 import re
 from math import isfinite
-from typing import TypedDict
+from typing import Literal, TypedDict
 from unicodedata import combining, normalize
 
+from chromadb.errors import ChromaError
 from fastmcp import Client
+from fastmcp.exceptions import FastMCPError
+from groq import APIError
+from langchain_core.exceptions import OutputParserException
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
+from pydantic import ValidationError
 
 from flavor_data import get_recipe, load_recipes, normalize as normalize_ingredient, retrieve
 from flavor_data.recipes import recipe_sections
 from mcp_server.conversions import UNITS
 
-from .routing import IntentRouter, RecipeAction, Route, route_offline
+from .dialogue import ConversationIntent, local_intent, serving_count_reply
+from .routing import EXPLICIT_AMOUNT, UNIT_ALIASES, IntentRouter, RecipeAction, Route, route_offline
 
 DEFAULT_MCP_URL = "http://127.0.0.1:8000/mcp"
 SERVING_COUNT_QUESTION = re.compile(r"\bhow many\s+(?:people|servings?|portions?|buns?)\b", re.IGNORECASE)
@@ -21,8 +27,35 @@ RECIPE_REFERENCE = re.compile(r"\b(?:this|that|it)\b", re.IGNORECASE)
 GENERIC_RECIPE_NAME = re.compile(r"(?:(?:this|that|the) )?(?:recipe|dish|batch)|this|that|it|buns?|people|portions?|servings?")
 
 
+MissingDetail = Literal["recipe", "servings", "ingredient", "from_unit", "to_unit"]
+CHOICES = {"first": 0, "second": 1, "third": 2}
+NEW_REQUEST = re.compile(
+    r"^(?:(?:actually|please)\s+)?(?:can|could|would|how|what|which|find|search|show|give|"
+    r"scale|make|prepare|convert|tell|i|we|thanks|thank you|hello|hi|hey)\b"
+)
+CURRENT_BATCH = re.compile(r"\b(?:now|current|scaled|this batch)\b", re.IGNORECASE)
+
+
+class PendingRequest(TypedDict):
+    detail: MissingDetail
+    prompt: str
+    question: str
+    action: RecipeAction
+    recipe_id: str | None
+    target_servings: float | None
+    conversion: dict | None
+    choices: list[str]
+
+
 class RecipeState(TypedDict, total=False):
     question: str
+    request_question: str
+    resolved_recipe_id: str | None
+    pending_request: PendingRequest | None
+    conversation_intent: ConversationIntent | None
+    conversation_message: str | None
+    last_answer: str | None
+    last_source: str | None
     selected_recipe_id: str | None
     selected_recipe_title: str | None
     selected_recipe_servings: int | float | None
@@ -43,15 +76,17 @@ def recipe_name_key(text: str) -> str:
     return " ".join(re.findall(r"[^\W_]+", unaccented.casefold()))
 
 
+def recipe_names(recipe: dict) -> set[str]:
+    names = [recipe["id"], recipe["title"], *re.split(r"[()]", recipe["title"])]
+    return {recipe_name_key(name) for name in names} - {""}
+
+
 def find_mentioned_recipes(question: str) -> list[dict]:
     question_words = f" {recipe_name_key(question)} "
-    matches = []
-    for recipe in load_recipes():
-        names = [recipe["id"], recipe["title"], *re.split(r"[()]", recipe["title"])]
-        keys = {recipe_name_key(name) for name in names} - {""}
-        if any(f" {key} " in question_words for key in keys):
-            matches.append(recipe)
-    return matches
+    return [
+        recipe for recipe in load_recipes()
+        if any(f" {name} " in question_words for name in recipe_names(recipe))
+    ]
 
 
 def has_explicit_recipe_name(name: str | None, question: str) -> bool:
@@ -67,6 +102,8 @@ def has_explicit_recipe_name(name: str | None, question: str) -> bool:
 
 
 def resolve_recipe_reference(state: RecipeState) -> tuple[str | None, str | None]:
+    if recipe_id := state.get("resolved_recipe_id"):
+        return recipe_id, None
     question = state["question"]
     mentioned = find_mentioned_recipes(question)
     if len(mentioned) > 1:
@@ -78,6 +115,102 @@ def resolve_recipe_reference(state: RecipeState) -> tuple[str | None, str | None
     return state.get("selected_recipe_id"), None
 
 
+def reply(route: Route, answer: str = "") -> RecipeState:
+    return {"route": route, "answer": answer, "retrieved_chunks": [], "tool_arguments": None, "tool_result": None}
+
+
+def clarify(
+    state: RecipeState,
+    detail: MissingDetail,
+    answer: str,
+    *,
+    recipe_id: str | None = None,
+    choices: list[str] | None = None,
+) -> RecipeState:
+    update = reply("conversation", answer)
+    update["pending_request"] = {
+        "detail": detail,
+        "prompt": answer,
+        "question": state.get("request_question", state["question"]),
+        "action": state["action"],
+        "recipe_id": recipe_id,
+        "target_servings": state.get("target_servings"),
+        "conversion": state.get("conversion"),
+        "choices": choices or [],
+    }
+    return update
+
+
+def ask_for_recipe(state: RecipeState, answer: str) -> RecipeState:
+    choices = find_mentioned_recipes(state["question"])
+    if len(choices) > 1:
+        names = [f"{number}. {recipe['title']}" for number, recipe in enumerate(choices, start=1)]
+        answer = "\n".join(["Which recipe do you mean?", *names])
+    return clarify(state, "recipe", answer, choices=[recipe["id"] for recipe in choices])
+
+
+def choice_index(question: str) -> int | None:
+    key = recipe_name_key(question).removeprefix("use ").removeprefix("the ").removesuffix(" one")
+    if key in CHOICES:
+        return CHOICES[key]
+    if re.fullmatch(r"[1-9]", key):
+        return int(key) - 1
+    return None
+
+
+def resume_request(state: RecipeState, pending: PendingRequest) -> RecipeState | None:
+    question = state["question"]
+    detail = pending["detail"]
+    resumed: RecipeState = {
+        "action": pending["action"],
+        "request_question": pending["question"],
+        "resolved_recipe_id": pending["recipe_id"],
+        "target_servings": pending["target_servings"],
+        "requested_recipe": None,
+        "conversion": pending["conversion"],
+        "pending_request": None,
+    }
+    if detail == "recipe":
+        choices = pending["choices"]
+        key = recipe_name_key(question).removesuffix(" please")
+        index = choice_index(question)
+        if choices and index is not None and index < len(choices):
+            resumed["resolved_recipe_id"] = choices[index]
+            return resumed
+        matches = [recipe for recipe in load_recipes() if key in recipe_names(recipe)]
+        if len(matches) != 1 or choices and matches[0]["id"] not in choices:
+            return None
+        resumed["resolved_recipe_id"] = matches[0]["id"]
+    elif detail == "servings":
+        count = serving_count_reply(question)
+        if count is None:
+            return None
+        resumed["target_servings"] = count
+    else:
+        conversion = dict(pending["conversion"] or {})
+        text = question.strip().rstrip(".!?").strip().lower()
+        if detail == "ingredient":
+            amount = EXPLICIT_AMOUNT.fullmatch(text)
+            if amount:
+                conversion.update(
+                    ingredient_name=None,
+                    amount=float(amount["amount"]),
+                    from_unit=UNIT_ALIASES.get(amount["unit"] or ""),
+                )
+            else:
+                name = normalize_ingredient(text.removeprefix("the "))
+                if name is None:
+                    return None
+                conversion.update(ingredient_name=name, amount=None, from_unit=None)
+        else:
+            unit = UNIT_ALIASES.get(text.removeprefix("in ").removeprefix("to "))
+            if unit is None:
+                return None
+            conversion[detail] = unit
+        resumed["conversion"] = conversion
+    return resumed
+
+
 def format_ingredients(recipe: dict) -> str:
     return "\n".join(
         f"- {item['quantity']:g} {item['unit']} {item['name']}"
@@ -86,42 +219,43 @@ def format_ingredients(recipe: dict) -> str:
 
 
 def retrieve_recipe(state: RecipeState) -> RecipeState:
-    question = state["question"]
-    update: RecipeState = {
-        "route": "retrieval",
-        "retrieved_chunks": [],
-        "tool_arguments": None,
-        "tool_result": None,
-    }
+    question = state.get("request_question", state["question"])
+    update = reply("retrieval")
     asks_servings = bool(SERVING_COUNT_QUESTION.search(question))
     recipe = None
-    if asks_servings:
+    if recipe_id := state.get("resolved_recipe_id"):
+        recipe = get_recipe(recipe_id)
+    elif asks_servings:
         mentioned = find_mentioned_recipes(question)
         if len(mentioned) > 1:
-            update["answer"] = "Which recipe's serving count do you want?"
-            return update
+            return ask_for_recipe(state, "Which recipe's serving count do you want?")
         if mentioned:
             recipe = mentioned[0]
+            current_servings = state.get("selected_recipe_servings")
+            if (
+                recipe["id"] == state.get("selected_recipe_id")
+                and current_servings is not None
+                and CURRENT_BATCH.search(question)
+            ):
+                update["answer"] = f"{recipe['title']} makes {current_servings:g} servings."
+                return update
         elif RECIPE_REFERENCE.search(question):
             title = state.get("selected_recipe_title")
             servings = state.get("selected_recipe_servings")
             if title is None or servings is None:
-                update["answer"] = "Ask for a recipe first, then I can tell you how many servings it makes."
-            else:
-                update["answer"] = f"{title} makes {servings:g} servings."
+                return ask_for_recipe(state, "Which recipe's serving count do you want?")
+            update["answer"] = f"{title} makes {servings:g} servings."
             return update
 
     if recipe is None:
-        hits = retrieve(question, strategy="section", top_k=4)
+        try:
+            hits = retrieve(question, strategy="section", top_k=4)
+            if not hits:
+                return reply("conversation", "I couldn't find that information in the recipe collection. Try naming the recipe.")
+            recipe = get_recipe(hits[0]["recipe_id"])
+        except (ChromaError, RuntimeError, OSError, KeyError):
+            return reply("conversation", "Recipe search is unavailable right now. Try your request again.")
         update["retrieved_chunks"] = hits
-        if not hits:
-            update["selected_recipe_id"] = None
-            update["selected_recipe_title"] = None
-            update["selected_recipe_servings"] = None
-            update["selected_recipe_ingredients"] = []
-            update["answer"] = "I couldn't find a recipe. Try asking for it by name."
-            return update
-        recipe = get_recipe(hits[0]["recipe_id"])
 
     update["selected_recipe_id"] = recipe["id"]
     update["selected_recipe_title"] = recipe["title"]
@@ -138,16 +272,10 @@ def retrieve_recipe(state: RecipeState) -> RecipeState:
 
 
 def show_recipe_steps(state: RecipeState) -> RecipeState:
-    update: RecipeState = {
-        "route": "retrieval",
-        "retrieved_chunks": [],
-        "tool_arguments": None,
-        "tool_result": None,
-    }
+    update = reply("retrieval")
     recipe_id, clarification = resolve_recipe_reference(state)
     if recipe_id is None:
-        update["answer"] = clarification or "Which recipe would you like to make?"
-        return update
+        return ask_for_recipe(state, clarification or "Which recipe would you like to make?")
 
     recipe = get_recipe(recipe_id)
     original_servings = recipe["servings"]
@@ -161,8 +289,7 @@ def show_recipe_steps(state: RecipeState) -> RecipeState:
     update["selected_recipe_servings"] = servings
 
     if not recipe["steps"]:
-        update["answer"] = f"There are no preparation steps saved for {recipe['title']}."
-        return update
+        return reply("conversation", f"There are no preparation steps saved for {recipe['title']}.")
 
     steps = recipe_sections(recipe)["steps"]
     if servings is not None and servings != original_servings:
@@ -176,42 +303,133 @@ def show_recipe_steps(state: RecipeState) -> RecipeState:
     return update
 
 
+HELP_REPLY = "I can help you find recipes, show the steps, scale a batch, and convert metric units."
+CONVERSATION_REPLIES = {
+    "thanks": "You're welcome!",
+    "greeting": "Hi! " + HELP_REPLY,
+    "farewell": "See you next time!",
+    "help": HELP_REPLY + " Try asking what goes into chipá.",
+    "feedback": "Which recipe or detail should I correct?",
+    "off_topic": "I can help with cooking and recipes. " + HELP_REPLY,
+}
+
+
+def reply_to_conversation(state: RecipeState) -> RecipeState:
+    if message := state.get("conversation_message"):
+        return reply("conversation", message)
+
+    intent = state.get("conversation_intent") or "off_topic"
+    if intent == "current_recipe":
+        title = state.get("selected_recipe_title")
+        servings = state.get("selected_recipe_servings")
+        if title is not None and servings is not None:
+            return reply("conversation", f"You selected {title} for {servings:g} servings.")
+        return reply("conversation", "Ask about a recipe first and I'll remember it here.")
+    if intent == "repeat":
+        return reply("conversation", state.get("last_answer") or "There's no earlier recipe answer to repeat yet.")
+    if intent == "source":
+        return reply("conversation", state.get("last_source") or "There's no earlier recipe source to show yet.")
+    if intent == "cancel":
+        update = reply("conversation", "I cancelled the pending request." if state.get("pending_request") else "There is no pending request.")
+        update["pending_request"] = None
+        return update
+    if intent == "reset":
+        return {
+            **reply("conversation", "Let's start fresh. Which recipe would you like to find?"),
+            "selected_recipe_id": None,
+            "selected_recipe_title": None,
+            "selected_recipe_servings": None,
+            "selected_recipe_ingredients": [],
+            "pending_request": None,
+            "last_answer": None,
+            "last_source": None,
+        }
+    update = reply("conversation", CONVERSATION_REPLIES[intent])
+    if intent == "feedback":
+        update["pending_request"] = None
+    return update
+
+
+def remember_answer(state: RecipeState) -> RecipeState:
+    if state["route"] == "conversation":
+        return {}
+    action = state["action"]
+    title = state.get("selected_recipe_title")
+    if action == "convert_units":
+        source = "The FastMCP convert_units tool converted that amount."
+        if state["conversion"].get("ingredient_name") and title:
+            source += f" It used the active batch for {title}."
+    elif action == "mcp_tool":
+        source = f"The FastMCP scale_recipe tool scaled the saved recipe for {title}."
+    else:
+        source = f"The answer used the saved recipe for {title}."
+    return {"last_answer": state["answer"], "last_source": source}
+
+
 def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_offline):
     """Build one graph and reuse it across turns to keep thread memory."""
 
     async def plan_request(state: RecipeState) -> RecipeState:
-        decision = await router(state["question"], state.get("selected_recipe_title"))
+        question = state["question"]
+        plan: RecipeState = {
+            "request_question": question,
+            "resolved_recipe_id": None,
+            "target_servings": None,
+            "requested_recipe": None,
+            "conversion": None,
+            "conversation_intent": None,
+            "conversation_message": None,
+        }
+        if intent := local_intent(question):
+            return {**plan, "action": "conversation", "conversation_intent": intent}
+
+        if pending := state.get("pending_request"):
+            if resumed := resume_request(state, pending):
+                return {**plan, **resumed}
+            words = recipe_name_key(question)
+            if len(words.split()) <= 5 and not NEW_REQUEST.match(words) and not find_mentioned_recipes(question):
+                return {**plan, "action": "conversation", "conversation_message": pending["prompt"]}
+        if re.fullmatch(r"(?:use )?(?:the )?(?:first|second|third)(?: one)?", recipe_name_key(question)):
+            return {**plan, "action": "conversation", "conversation_message": "Which recipe do you mean? You can give its name."}
+
+        try:
+            decision = await router(question, state.get("selected_recipe_title"))
+        except (APIError, OutputParserException, ValidationError, TimeoutError):
+            return {**plan, "action": "conversation", "conversation_message": "I couldn't interpret the request right now. Try asking again."}
+
         return {
+            **plan,
             "action": decision.route,
             "target_servings": decision.target_servings,
             "requested_recipe": decision.recipe_name,
             "conversion": decision.conversion.model_dump() if decision.conversion else None,
+            "conversation_intent": decision.conversation_intent,
+            "pending_request": state.get("pending_request") if decision.route == "conversation" else None,
         }
 
+    async def call_recipe_tool(name: str, arguments: dict) -> dict | None:
+        try:
+            async with Client(mcp_url, timeout=30) as client:
+                response = await client.call_tool(name, arguments)
+            return response.structured_content
+        except (FastMCPError, RuntimeError, OSError):
+            return None
+
     async def scale_selected_recipe(state: RecipeState) -> RecipeState:
-        update: RecipeState = {
-            "route": "mcp_tool",
-            "retrieved_chunks": [],
-            "tool_arguments": None,
-            "tool_result": None,
-        }
+        update = reply("mcp_tool")
         recipe_id, clarification = resolve_recipe_reference(state)
         if recipe_id is None:
-            update["answer"] = clarification or "Ask for a recipe first, then tell me how many servings you want."
-            return update
+            return ask_for_recipe(state, clarification or "Which recipe would you like to scale?")
 
         count = state["target_servings"]
         if count is None or not isfinite(count) or count <= 0:
-            update["answer"] = "Give a positive serving count, for example 'Scale that to 40 buns.'"
-            return update
+            return clarify(state, "servings", "How many servings should I scale it to?", recipe_id=recipe_id)
 
         target = int(count) if count.is_integer() else count
         arguments = {"recipe_id": recipe_id, "target_servings": target}
-        async with Client(mcp_url, timeout=30) as client:
-            response = await client.call_tool("scale_recipe", arguments)
-        recipe = response.structured_content
+        recipe = await call_recipe_tool("scale_recipe", arguments)
         if recipe is None:
-            raise RuntimeError("The scale_recipe tool returned no structured result.")
+            return reply("conversation", "The scaling tool couldn't complete the request. Try asking again.")
 
         update["selected_recipe_id"] = recipe["recipe_id"]
         update["selected_recipe_title"] = recipe["title"]
@@ -226,61 +444,61 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
         return update
 
     async def convert_amount(state: RecipeState) -> RecipeState:
-        update: RecipeState = {
-            "route": "mcp_tool",
-            "retrieved_chunks": [],
-            "tool_arguments": None,
-            "tool_result": None,
-        }
-        request = state.get("conversion")
-        if not request or not request["to_unit"]:
-            update["answer"] = "Which unit should I convert to? I can use g, kg, ml, or l."
-            return update
-
+        update = reply("mcp_tool")
+        request = dict.fromkeys(("ingredient_name", "amount", "from_unit", "to_unit"))
+        request.update(state.get("conversion") or {})
         amount, source, target = request["amount"], request["from_unit"], request["to_unit"]
         ingredient_name = request["ingredient_name"]
+        recipe = None
+        recipe_id = None
         if ingredient_name:
             recipe_id, clarification = resolve_recipe_reference(state)
-            selected_id = state.get("selected_recipe_id")
-            if recipe_id is None or recipe_id != selected_id:
-                update["answer"] = clarification or "Look up the recipe first so I can use its ingredient amounts."
-                return update
+            if recipe_id is None:
+                return ask_for_recipe(state, clarification or "Which recipe's ingredients are you converting?")
 
+            if recipe_id == state.get("selected_recipe_id"):
+                ingredients = state.get("selected_recipe_ingredients", [])
+            else:
+                recipe = get_recipe(recipe_id)
+                ingredients = recipe["ingredients"]
             name = ingredient_name.strip().lower().removeprefix("of ").removeprefix("the ")
             canonical_name = normalize_ingredient(name)
-            matches = [
-                item for item in state.get("selected_recipe_ingredients", []) if item["name"] == canonical_name
-            ]
+            matches = [item for item in ingredients if item["name"] == canonical_name]
             if not matches:
-                update["answer"] = f"I couldn't find {ingredient_name} in the current recipe's ingredients."
-                return update
+                message = f"I couldn't find {ingredient_name} in that recipe. Which ingredient should I convert?"
+                return clarify(state, "ingredient", message, recipe_id=recipe_id)
             if len(matches) > 1:
-                update["answer"] = f"The recipe lists {ingredient_name} more than once. Which amount should I convert?"
-                return update
+                return clarify(state, "ingredient", "That ingredient is listed more than once. Give the amount and its unit.", recipe_id=recipe_id)
             ingredient = matches[0]
             ingredient_name = ingredient["name"]
             amount, source = ingredient["quantity"], ingredient["unit"]
 
         if amount is None or not isfinite(amount) or amount < 0:
-            update["answer"] = "Give a non-negative amount to convert or name an ingredient in the current recipe."
-            return update
+            return clarify(state, "ingredient", "Which ingredient or non-negative amount should I convert?", recipe_id=recipe_id)
+        if source is None:
+            return clarify(state, "from_unit", "What unit is the amount in? I can use g, kg, ml, or l.")
+        if target is None:
+            return clarify(state, "to_unit", "Which unit should I convert to? I can use g, kg, ml, or l.", recipe_id=recipe_id)
         if source not in UNITS or target not in UNITS:
-            update["answer"] = "I can convert grams and kilograms, or millilitres and litres."
-            return update
+            return reply("conversation", "I can convert grams and kilograms, or millilitres and litres.")
         if UNITS[source][0] != UNITS[target][0]:
-            update["answer"] = f"I can't convert {source} to {target}. Choose a unit of the same kind."
-            return update
+            units = "g or kg" if UNITS[source][0] == "mass" else "ml or l"
+            message = f"I can't convert {source} to {target}. Choose {units} for this amount."
+            return clarify(state, "to_unit", message, recipe_id=recipe_id)
 
         arguments = {"amount": amount, "from_unit": source, "to_unit": target}
-        async with Client(mcp_url, timeout=30) as client:
-            response = await client.call_tool("convert_units", arguments)
-        result = response.structured_content
+        result = await call_recipe_tool("convert_units", arguments)
         if result is None:
-            raise RuntimeError("The convert_units tool returned no structured result.")
+            return reply("conversation", "The unit conversion tool couldn't complete the request. Try asking again.")
 
         converted = f"{result['converted_amount']:g} {result['to_unit']}"
+        if recipe is not None:
+            update["selected_recipe_id"] = recipe["id"]
+            update["selected_recipe_title"] = recipe["title"]
+            update["selected_recipe_servings"] = recipe["servings"]
+            update["selected_recipe_ingredients"] = recipe["ingredients"]
         if ingredient_name:
-            servings = state["selected_recipe_servings"]
+            servings = recipe["servings"] if recipe is not None else state["selected_recipe_servings"]
             update["answer"] = f"For {servings:g} servings, you need {converted} of {ingredient_name}."
         else:
             update["answer"] = f"{amount:g} {source} = {converted}."
@@ -294,6 +512,8 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
     graph.add_node("show_recipe_steps", show_recipe_steps)
     graph.add_node("scale_selected_recipe", scale_selected_recipe)
     graph.add_node("convert_amount", convert_amount)
+    graph.add_node("reply_to_conversation", reply_to_conversation)
+    graph.add_node("remember_answer", remember_answer)
     graph.add_edge(START, "plan_request")
     graph.add_conditional_edges(
         "plan_request",
@@ -303,10 +523,13 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
             "recipe_steps": "show_recipe_steps",
             "mcp_tool": "scale_selected_recipe",
             "convert_units": "convert_amount",
+            "conversation": "reply_to_conversation",
         },
     )
-    graph.add_edge("retrieve_recipe", END)
-    graph.add_edge("show_recipe_steps", END)
-    graph.add_edge("scale_selected_recipe", END)
-    graph.add_edge("convert_amount", END)
+    graph.add_edge("retrieve_recipe", "remember_answer")
+    graph.add_edge("show_recipe_steps", "remember_answer")
+    graph.add_edge("scale_selected_recipe", "remember_answer")
+    graph.add_edge("convert_amount", "remember_answer")
+    graph.add_edge("reply_to_conversation", END)
+    graph.add_edge("remember_answer", END)
     return graph.compile(checkpointer=InMemorySaver())

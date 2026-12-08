@@ -110,6 +110,24 @@ python compare_rerank.py --show-top        # vector search alone vs + reranker (
 
 They report hit@1 (top chunk from the right recipe), MRR, the average context tokens sent to the LLM, and for the reranker the search time per question. The Ragas comparison is done with the same questions by running the Ragas script with `strategy="fixed"` / `"section"` and `rerank=False` / `True`.
 
+## Conversation routes (Tommy)
+
+Run the demo with `python -m agent.demo --groq`. Groq’s `openai/gpt-oss-20b` is the submission baseline.
+
+| When you say… | What Flavor Chef does |
+|---|---|
+| “Hi”, “Thanks, that was helpful!”, “Bye”, or “What can you do?” | Replies locally without sending the message to Groq, recipe search or FastMCP. |
+| “Which recipe did we pick?” | Shows the selected recipe and the current batch size. |
+| “Show me that again” or “Where did that come from?” | Repeats the last recipe answer or names the recipe or tool it came from. |
+| “Scale it”, “Convert the flour”, or “The first one” | Asks for any missing recipe, serving count, ingredient, unit or choice. A short reply can continue the pending request. |
+| “Actually, make 30” or “That’s the wrong recipe” | Scales the selected recipe to the new count or asks what to correct. |
+| “Never mind” or “Start over” | Cancels the pending request or clears the selected recipe, pending request and saved reply. |
+| “Convert the milk to kilograms” | Explains which units work for that amount and asks for a compatible unit. |
+| An unrelated request such as “Who won the match?” | Points back to recipes and cooking tasks. |
+| Recipe search or a tool cannot supply an answer | Explains the problem and keeps the selected batch available. |
+
+A greeting or thank-you followed by a recipe request still runs the requested action. Try “Thanks, scale that to 40 buns.”
+
 ## Git rules (keep it simple)
 
 1. `git pull` before you start working.
