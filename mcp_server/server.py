@@ -3,6 +3,8 @@
 from fastmcp import FastMCP
 from pydantic import StrictFloat
 
+from flavor_data import find_recipes_for_pantry
+
 from .conversions import convert_units as convert_amount
 from .scaling import scale_recipe
 
@@ -14,6 +16,16 @@ mcp.tool(scale_recipe)
 def convert_units(amount: StrictFloat, from_unit: str, to_unit: str) -> dict:
     """Convert a non-negative amount between g and kg or between ml and l."""
     return convert_amount(amount, from_unit, to_unit)
+
+
+@mcp.tool
+def suggest_pantry_recipes(
+    pantry: list[str],
+    question: str = "What can I cook for dinner?",
+    max_time: int | None = None,
+) -> dict:
+    """Find recipes that fit the time limit, ranked by missing pantry ingredients."""
+    return {"recipes": find_recipes_for_pantry(pantry, question, max_time=max_time)}
 
 
 if __name__ == "__main__":

@@ -20,6 +20,14 @@ from mcp_server.conversions import UNITS
 
 from .answering import RecipeAnswerer
 from .dialogue import ConversationIntent, local_intent, serving_count_reply
+from .pantry import (
+    PANTRY_INTRO,
+    PANTRY_QUESTION,
+    TIME_LIMIT,
+    format_pantry_matches,
+    ingredients_in_request,
+    pantry_items,
+)
 from .routing import EXPLICIT_AMOUNT, UNIT_ALIASES, IntentRouter, RecipeAction, Route, route_offline
 
 DEFAULT_MCP_URL = "http://127.0.0.1:8000/mcp"
@@ -33,7 +41,7 @@ INGREDIENT_LIST_QUESTION = re.compile(
 GENERIC_RECIPE_NAME = re.compile(r"(?:(?:this|that|the) )?(?:recipe|dish|batch)|this|that|it|buns?|people|portions?|servings?")
 
 
-MissingDetail = Literal["recipe", "servings", "ingredient", "from_unit", "to_unit"]
+MissingDetail = Literal["recipe", "servings", "ingredient", "from_unit", "to_unit", "pantry"]
 CHOICES = {"first": 0, "second": 1, "third": 2}
 NEW_REQUEST = re.compile(
     r"^(?:(?:actually|please)\s+)?(?:can|could|would|how|what|which|find|search|show|give|"
@@ -58,6 +66,7 @@ class RecipeState(TypedDict, total=False):
     request_question: str
     resolved_recipe_id: str | None
     pending_request: PendingRequest | None
+    pantry_items: list[str]
     conversation_intent: ConversationIntent | None
     conversation_message: str | None
     last_answer: str | None
@@ -192,6 +201,14 @@ def resume_request(state: RecipeState, pending: PendingRequest) -> RecipeState |
         if count is None:
             return None
         resumed["target_servings"] = count
+    elif detail == "pantry":
+        explicit_list = PANTRY_INTRO.match(question.strip())
+        if NEW_REQUEST.match(recipe_name_key(question)) and not explicit_list:
+            return None
+        items = pantry_items(question)
+        if not items or (not explicit_list and not any(normalize_ingredient(item) for item in items)):
+            return None
+        resumed["pantry_items"] = items
     else:
         conversion = dict(pending["conversion"] or {})
         text = question.strip().rstrip(".!?").strip().lower()
@@ -314,7 +331,7 @@ def show_recipe_steps(state: RecipeState) -> RecipeState:
     return update
 
 
-HELP_REPLY = "I can help you find recipes, show the steps, scale a batch, and convert metric units."
+HELP_REPLY = "I can find recipes based on what you have, show the steps, scale a batch, and convert metric units."
 CONVERSATION_REPLIES = {
     "thanks": "You're welcome!",
     "greeting": "Hi! " + HELP_REPLY,
@@ -370,6 +387,8 @@ def remember_answer(state: RecipeState) -> RecipeState:
         source = "The FastMCP convert_units tool converted that amount."
         if state["conversion"].get("ingredient_name") and title:
             source += f" It used the active batch for {title}."
+    elif action == "pantry":
+        source = "The FastMCP suggest_pantry_recipes tool ranked recipes by missing ingredients."
     elif action == "mcp_tool":
         source = f"The FastMCP scale_recipe tool scaled the saved recipe for {title}."
     else:
@@ -390,6 +409,7 @@ def build_graph(
         plan: RecipeState = {
             "request_question": question,
             "resolved_recipe_id": None,
+            "pantry_items": [],
             "target_servings": None,
             "requested_recipe": None,
             "conversion": None,
@@ -403,10 +423,15 @@ def build_graph(
             if resumed := resume_request(state, pending):
                 return {**plan, **resumed}
             words = recipe_name_key(question)
-            if len(words.split()) <= 5 and not NEW_REQUEST.match(words) and not find_mentioned_recipes(question):
+            if not NEW_REQUEST.match(words) and (
+                pending["detail"] == "pantry" or len(words.split()) <= 5 and not find_mentioned_recipes(question)
+            ):
                 return {**plan, "action": "conversation", "conversation_message": pending["prompt"]}
         if re.fullmatch(r"(?:use )?(?:the )?(?:first|second|third)(?: one)?", recipe_name_key(question)):
             return {**plan, "action": "conversation", "conversation_message": "Which recipe do you mean? You can give its name."}
+
+        if PANTRY_QUESTION.search(question):
+            return {**plan, "action": "pantry", "pending_request": None}
 
         try:
             decision = await router(question, state.get("selected_recipe_title"))
@@ -460,6 +485,22 @@ def build_graph(
             return response.structured_content
         except (FastMCPError, RuntimeError, OSError):
             return None
+
+    async def suggest_pantry_recipes(state: RecipeState) -> RecipeState:
+        question = state["request_question"]
+        pantry = state["pantry_items"] or ingredients_in_request(question)
+        if not pantry:
+            return clarify(state, "pantry", "What ingredients do you have? You can list them, separated by commas.")
+
+        limit = TIME_LIMIT.search(question)
+        max_time = int(limit[1]) if limit else None
+        arguments = {"pantry": pantry, "question": question, "max_time": max_time}
+        result = await call_recipe_tool("suggest_pantry_recipes", arguments)
+        if result is None:
+            return reply("conversation", "The pantry tool couldn't search right now. Try asking again.")
+
+        answer = format_pantry_matches(result["recipes"], max_time)
+        return {**reply("mcp_tool", answer), "tool_arguments": arguments, "tool_result": result}
 
     async def scale_selected_recipe(state: RecipeState) -> RecipeState:
         update = reply("mcp_tool")
@@ -558,6 +599,7 @@ def build_graph(
     graph.add_node("answer_retrieval", answer_retrieval)
     graph.add_node("show_recipe_steps", show_recipe_steps)
     graph.add_node("scale_selected_recipe", scale_selected_recipe)
+    graph.add_node("suggest_pantry_recipes", suggest_pantry_recipes)
     graph.add_node("convert_amount", convert_amount)
     graph.add_node("reply_to_conversation", reply_to_conversation)
     graph.add_node("remember_answer", remember_answer)
@@ -570,6 +612,7 @@ def build_graph(
             "recipe_steps": "show_recipe_steps",
             "mcp_tool": "scale_selected_recipe",
             "convert_units": "convert_amount",
+            "pantry": "suggest_pantry_recipes",
             "conversation": "reply_to_conversation",
         },
     )
@@ -578,6 +621,7 @@ def build_graph(
     graph.add_edge("show_recipe_steps", "remember_answer")
     graph.add_edge("scale_selected_recipe", "remember_answer")
     graph.add_edge("convert_amount", "remember_answer")
+    graph.add_edge("suggest_pantry_recipes", "remember_answer")
     graph.add_edge("reply_to_conversation", END)
     graph.add_edge("remember_answer", END)
     return graph.compile(checkpointer=InMemorySaver())

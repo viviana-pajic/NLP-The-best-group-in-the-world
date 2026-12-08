@@ -14,7 +14,7 @@ from .telemetry import run_turn
 async def main(router: IntentRouter = route_offline, *, answerer: RecipeAnswerer | None = None) -> None:
     graph = build_graph(router=router, answerer=answerer)
     config: RunnableConfig = {"configurable": {"thread_id": "recipe-demo"}}
-    print("Ask about a recipe, show its steps, scale it, or convert an amount. Press Enter on a blank line to quit.")
+    print("Ask what you can cook, look up a recipe, scale it, or convert an amount. Press Enter on a blank line to quit.")
 
     while True:
         try:
@@ -27,7 +27,8 @@ async def main(router: IntentRouter = route_offline, *, answerer: RecipeAnswerer
         result = await run_turn(graph, question, config)
         print(f"Route: {result['route']} | Recipe: {result.get('selected_recipe_id')}")
         if result["tool_arguments"] is not None:
-            tool = "convert_units" if result["action"] == "convert_units" else "scale_recipe"
+            action = result["action"]
+            tool = {"pantry": "suggest_pantry_recipes", "mcp_tool": "scale_recipe"}.get(action, action)
             print(f"{tool} arguments: {result['tool_arguments']}")
         print(result["answer"])
         telemetry = result["telemetry"]

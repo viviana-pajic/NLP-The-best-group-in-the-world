@@ -2,7 +2,7 @@
 
 NLP & LLM Challenge, 3APPAI Deep Learning, Thomas More 2026–2027.
 
-A pantry-to-dinner assistant: *"What can I cook in 25 minutes with what I have?"* → *"Scale the first one to four and tell me what I need to buy."*
+A pantry-to-dinner assistant: *"What can I cook in 25 minutes with pasta, garlic, olive oil and chili flakes?"*
 It is built with LlamaIndex + Chroma (RAG), LangGraph (agent), FastMCP (tools), Groq (LLM), Ragas (evaluation) and Streamlit (UI).
 
 **Deadline: Friday 11 December, 17:00.** One ZIP per team with the PDF report, runnable Python files and a slide deck.
@@ -95,7 +95,7 @@ match_pantry("spaghetti_aglio_olio", pantry)   # one recipe vs the pantry, same 
 
 A real output example is in `docs/example_retrieve_output.json`.
 
-- **Pantry (Tommy):** the MCP pantry only needs a list of strings (any alias works). Pass it to `find_recipes_for_pantry()` / `match_pantry()`. Salt, black pepper and water count as always available, and eggs also cover egg yolks. The ranking is plain Python, so show `have` / `missing` as returned instead of letting the LLM guess them.
+- **Pantry (Tommy):** the agent sends the ingredient list and time limit to FastMCP’s `suggest_pantry_recipes()`, which calls `find_recipes_for_pantry()`. Ingredient aliases work. Salt, black pepper and water count as always available, and eggs also cover egg yolks. The ranking is plain Python, so show `have` / `missing` as returned instead of letting the LLM guess them.
 - **Reranker:** `retrieve(..., rerank=True)` uses the cross-encoder `cross-encoder/ms-marco-MiniLM-L-6-v2` (downloaded once, ~90 MB; we first tried `BAAI/bge-reranker-base`, but its 1.1 GB download failed on my laptop). The default stays `rerank=False`, so existing calls are unchanged.
 - **Chunking strategies:** `"section"` (one chunk per overview / ingredients / steps / substitutions) and `"fixed"` (128 tokens, 20 overlap). Both are built by `build_index.py`, so the same questions can be compared.
 
@@ -117,6 +117,7 @@ Run the demo with `python -m agent.demo --groq`. Groq’s `openai/gpt-oss-20b` i
 | When you say… | What Flavor Chef does |
 |---|---|
 | “Hi”, “Thanks, that was helpful!”, “Bye”, or “What can you do?” | Replies locally without sending the message to Groq, recipe search or FastMCP. |
+| “What can I cook in 25 minutes with what I have?” | Asks what you have, then uses FastMCP to rank recipes within the time limit by fewest missing ingredients. Shows what you have and what you still need. |
 | “Which recipe did we pick?” | Shows the selected recipe and the current batch size. |
 | “Show me that again” or “Where did that come from?” | Repeats the last recipe answer or names the recipe or tool it came from. |
 | “Scale it”, “Convert the flour”, or “The first one” | Asks for any missing recipe, serving count, ingredient, unit or choice. A short reply can continue the pending request. |

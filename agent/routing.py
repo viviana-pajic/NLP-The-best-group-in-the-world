@@ -16,7 +16,7 @@ from .dialogue import ConversationIntent, local_intent, serving_count_reply
 GROQ_MODEL = "openai/gpt-oss-20b"
 PROJECT_ENV = Path(__file__).resolve().parents[1] / ".env"
 Route = Literal["retrieval", "mcp_tool", "conversation"]
-RecipeAction = Literal["retrieval", "recipe_steps", "mcp_tool", "convert_units", "conversation"]
+RecipeAction = Literal["retrieval", "recipe_steps", "mcp_tool", "convert_units", "pantry", "conversation"]
 MetricUnit = Literal["g", "kg", "ml", "l"]
 
 UNIT_ALIASES: dict[str, MetricUnit] = {
@@ -65,7 +65,7 @@ SOCIAL_PREFIX = re.compile(
 )
 
 ROUTING_PROMPT = """Classify a cooking request for a recipe app.
-If a message asks for a recipe, its steps, scaling, or a conversion, route that
+If a message asks for a recipe, its steps, scaling, a conversion, or pantry suggestions, route that
 request even if the message also includes a greeting, thanks, or feedback.
 Use conversation for these intents, and set conversation_intent accordingly:
 - thanks: "Thanks, that was helpful!"
@@ -85,6 +85,9 @@ Use retrieval for finding a recipe and for questions about ingredients, serving 
 allergens, dietary suitability, or substitutions. For example, "Which allergens are in
 the mushroom risotto?" and "Can I make grah with canned beans instead of dried ones?"
 are retrieval requests.
+Use pantry to suggest meals based on ingredients the user already has. For example,
+"What can I cook in 25 minutes with what I have?" is a pantry request. Use null
+for target_servings, recipe_name, and conversion on pantry.
 Use recipe_steps when the user asks to see the saved cooking steps, such as "How do I
 make it?" or "What are the steps to prepare it?" Use mcp_tool to change the yield,
 including phrases such as 'what if I need forty buns?' after discussing a recipe.
