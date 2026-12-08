@@ -81,9 +81,12 @@ Use conversation for these intents, and set conversation_intent accordingly:
 - off_topic: a request clearly outside the scope of cooking or recipes.
 Set target_servings, recipe_name, and conversion to null on conversation.
 Set conversation_intent to null on other routes.
-Use retrieval for finding a recipe or asking about its ingredients or serving count.
-Use recipe_steps for instructions about making the dish, such as "How do I make it?"
-or "What are the steps to prepare it?" Use mcp_tool for a request to change the yield,
+Use retrieval for finding a recipe and for questions about ingredients, serving count,
+allergens, dietary suitability, or substitutions. For example, "Which allergens are in
+the mushroom risotto?" and "Can I make grah with canned beans instead of dried ones?"
+are retrieval requests.
+Use recipe_steps when the user asks to see the saved cooking steps, such as "How do I
+make it?" or "What are the steps to prepare it?" Use mcp_tool to change the yield,
 including phrases such as 'what if I need forty buns?' after discussing a recipe.
 Use convert_units to express an amount in a different unit. A request for an
 ingredient in kilograms changes its display unit and leaves the batch size as is.
@@ -207,14 +210,14 @@ async def route_offline(question: str, selected_title: str | None) -> RouteDecis
     return RouteDecision(route="retrieval", target_servings=None, recipe_name=None, conversion=None)
 
 
-def create_groq_router() -> IntentRouter:
+def create_groq_model() -> ChatGroq:
     api_key = getenv("GROQ_API_KEY", "").strip()
     if not api_key:
         api_key = (dotenv_values(PROJECT_ENV).get("GROQ_API_KEY") or "").strip()
     if not api_key:
         raise ValueError("Set GROQ_API_KEY in your terminal or the project .env file to use --groq.")
 
-    classifier = ChatGroq(
+    return ChatGroq(
         api_key=api_key,
         model=GROQ_MODEL,
         temperature=0,
@@ -222,7 +225,13 @@ def create_groq_router() -> IntentRouter:
         model_kwargs={"include_reasoning": False},
         timeout=20,
         max_retries=1,
-    ).with_structured_output(RouteDecision, method="json_schema", strict=True)
+    )
+
+
+def create_groq_router(model: ChatGroq | None = None) -> IntentRouter:
+    if model is None:
+        model = create_groq_model()
+    classifier = model.with_structured_output(RouteDecision, method="json_schema", strict=True)
 
     async def route_with_groq(question: str, selected_title: str | None) -> RouteDecision:
         messages = [

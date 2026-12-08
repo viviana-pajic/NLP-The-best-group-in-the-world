@@ -3,12 +3,13 @@
 import argparse
 import asyncio
 
+from .answering import RecipeAnswerer, create_groq_answerer
 from .graph import build_graph
-from .routing import GROQ_MODEL, IntentRouter, create_groq_router, route_offline
+from .routing import GROQ_MODEL, IntentRouter, create_groq_model, create_groq_router, route_offline
 
 
-async def main(router: IntentRouter = route_offline) -> None:
-    graph = build_graph(router=router)
+async def main(router: IntentRouter = route_offline, *, answerer: RecipeAnswerer | None = None) -> None:
+    graph = build_graph(router=router, answerer=answerer)
     config = {"configurable": {"thread_id": "recipe-demo"}}
     print("Ask about a recipe, show its steps, scale it, or convert an amount. Press Enter on a blank line to quit.")
 
@@ -31,11 +32,13 @@ async def main(router: IntentRouter = route_offline) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--groq", action="store_true", help="Use Groq to interpret recipe requests.")
+    parser.add_argument("--groq", action="store_true", help="Use GPT-OSS 20B on Groq for routing and recipe answers.")
     options = parser.parse_args()
     try:
-        router = create_groq_router() if options.groq else route_offline
+        model = create_groq_model() if options.groq else None
     except ValueError as exc:
         parser.error(str(exc))
     print(f"Router: {GROQ_MODEL} (Groq)" if options.groq else "Router: local rule")
-    asyncio.run(main(router))
+    router = create_groq_router(model) if model is not None else route_offline
+    answerer = create_groq_answerer(model) if model is not None else None
+    asyncio.run(main(router, answerer=answerer))

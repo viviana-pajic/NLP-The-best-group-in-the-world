@@ -18,12 +18,18 @@ from flavor_data import get_recipe, load_recipes, normalize as normalize_ingredi
 from flavor_data.recipes import recipe_sections
 from mcp_server.conversions import UNITS
 
+from .answering import RecipeAnswerer
 from .dialogue import ConversationIntent, local_intent, serving_count_reply
 from .routing import EXPLICIT_AMOUNT, UNIT_ALIASES, IntentRouter, RecipeAction, Route, route_offline
 
 DEFAULT_MCP_URL = "http://127.0.0.1:8000/mcp"
 SERVING_COUNT_QUESTION = re.compile(r"\bhow many\s+(?:people|servings?|portions?|buns?)\b", re.IGNORECASE)
 RECIPE_REFERENCE = re.compile(r"\b(?:this|that|it)\b", re.IGNORECASE)
+INGREDIENT_LIST_QUESTION = re.compile(
+    r"^\W*(?:what goes into|what ingredients are (?:used|required) (?:in|for)|"
+    r"what are the ingredients (?:in|for|of)|list the ingredients (?:in|for|of))\b",
+    re.IGNORECASE,
+)
 GENERIC_RECIPE_NAME = re.compile(r"(?:(?:this|that|the) )?(?:recipe|dish|batch)|this|that|it|buns?|people|portions?|servings?")
 
 
@@ -257,10 +263,15 @@ def retrieve_recipe(state: RecipeState) -> RecipeState:
             return reply("conversation", "Recipe search is unavailable right now. Try your request again.")
         update["retrieved_chunks"] = hits
 
-    update["selected_recipe_id"] = recipe["id"]
-    update["selected_recipe_title"] = recipe["title"]
-    update["selected_recipe_servings"] = recipe["servings"]
-    update["selected_recipe_ingredients"] = recipe["ingredients"]
+    if (
+        recipe["id"] != state.get("selected_recipe_id")
+        or asks_servings
+        or INGREDIENT_LIST_QUESTION.match(question)
+    ):
+        update["selected_recipe_id"] = recipe["id"]
+        update["selected_recipe_title"] = recipe["title"]
+        update["selected_recipe_servings"] = recipe["servings"]
+        update["selected_recipe_ingredients"] = recipe["ingredients"]
     if asks_servings:
         update["answer"] = f"{recipe['title']} makes {recipe['servings']:g} servings."
     else:
@@ -366,7 +377,12 @@ def remember_answer(state: RecipeState) -> RecipeState:
     return {"last_answer": state["answer"], "last_source": source}
 
 
-def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_offline):
+def build_graph(
+    mcp_url: str = DEFAULT_MCP_URL,
+    *,
+    router: IntentRouter = route_offline,
+    answerer: RecipeAnswerer | None = None,
+):
     """Build one graph and reuse it across turns to keep thread memory."""
 
     async def plan_request(state: RecipeState) -> RecipeState:
@@ -406,6 +422,36 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
             "conversation_intent": decision.conversation_intent,
             "pending_request": state.get("pending_request") if decision.route == "conversation" else None,
         }
+
+    async def answer_retrieval(state: RecipeState) -> RecipeState:
+        question = state.get("request_question", state["question"])
+        hits = state["retrieved_chunks"]
+        if answerer is None or not hits or INGREDIENT_LIST_QUESTION.match(question):
+            return remember_answer(state)
+
+        passages = [hit for hit in hits if hit["recipe_id"] == state["selected_recipe_id"]]
+        no_answer = {"answer": "The retrieved recipe passages don't answer that question."}
+        if not passages:
+            return no_answer
+
+        try:
+            result = await answerer(question, passages)
+        except (APIError, OutputParserException, ValidationError, TimeoutError):
+            return {"answer": "I found recipe passages, but couldn't generate an answer right now. Try asking again."}
+
+        if (
+            not result.answer
+            or not result.answer.strip()
+            or not result.source_ids
+            or any(number < 1 or number > len(passages) for number in result.source_ids)
+        ):
+            return no_answer
+
+        sections = list(dict.fromkeys(passages[number - 1]["section"] for number in result.source_ids))
+        title = passages[0]["title"]
+        answer = result.answer.strip()
+        source = f"Recipe passages from {title}\n" + "\n".join(f"- {section}" for section in sections)
+        return {"answer": answer, "last_answer": answer, "last_source": source}
 
     async def call_recipe_tool(name: str, arguments: dict) -> dict | None:
         try:
@@ -509,6 +555,7 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
     graph = StateGraph(RecipeState)
     graph.add_node("plan_request", plan_request)
     graph.add_node("retrieve_recipe", retrieve_recipe)
+    graph.add_node("answer_retrieval", answer_retrieval)
     graph.add_node("show_recipe_steps", show_recipe_steps)
     graph.add_node("scale_selected_recipe", scale_selected_recipe)
     graph.add_node("convert_amount", convert_amount)
@@ -526,7 +573,8 @@ def build_graph(mcp_url: str = DEFAULT_MCP_URL, *, router: IntentRouter = route_
             "conversation": "reply_to_conversation",
         },
     )
-    graph.add_edge("retrieve_recipe", "remember_answer")
+    graph.add_edge("retrieve_recipe", "answer_retrieval")
+    graph.add_edge("answer_retrieval", END)
     graph.add_edge("show_recipe_steps", "remember_answer")
     graph.add_edge("scale_selected_recipe", "remember_answer")
     graph.add_edge("convert_amount", "remember_answer")
