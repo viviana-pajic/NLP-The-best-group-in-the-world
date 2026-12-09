@@ -1,0 +1,1146 @@
+{
+  "writer": "local rules",
+  "rows": [
+    {
+      "id": "p01",
+      "question": "How much spinach and potato go into Aloo Palak for three people?",
+      "route_correct": true,
+      "recipe_correct": true,
+      "expected_fact_checks": {
+        "450\\s*g spinach": true,
+        "250\\s*g potatoes": true
+      },
+      "numeric_tool": null,
+      "batch_servings": 3,
+      "generation_outcome": null,
+      "citation": null,
+      "qualitative_review": "Pending independent review",
+      "turns": [
+        {
+          "question": "How much spinach and potato go into Aloo Palak for three people?",
+          "request_question": "How much spinach and potato go into Aloo Palak for three people?",
+          "resolved_recipe_id": "aloo_palak",
+          "pending_request": null,
+          "pantry_items": [],
+          "conversation_intent": null,
+          "conversation_message": null,
+          "last_answer": "Aloo Palak (Spinach and Potatoes) (3 servings)\n\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.5 g cayenne\n- 4 g salt\n- 5 ml lemon juice",
+          "last_source": "The answer used the saved recipe for Aloo Palak (Spinach and Potatoes).",
+          "selected_recipe_id": "aloo_palak",
+          "selected_recipe_title": "Aloo Palak (Spinach and Potatoes)",
+          "selected_recipe_servings": 3,
+          "selected_recipe_ingredients": [
+            {
+              "name": "spinach",
+              "quantity": 450,
+              "unit": "g"
+            },
+            {
+              "name": "potatoes",
+              "quantity": 250,
+              "unit": "g"
+            },
+            {
+              "name": "vegetable oil",
+              "quantity": 54,
+              "unit": "g"
+            },
+            {
+              "name": "cumin seeds",
+              "quantity": 2,
+              "unit": "g"
+            },
+            {
+              "name": "onion",
+              "quantity": 150,
+              "unit": "g"
+            },
+            {
+              "name": "green chili",
+              "quantity": 5,
+              "unit": "g"
+            },
+            {
+              "name": "garlic",
+              "quantity": 12,
+              "unit": "g"
+            },
+            {
+              "name": "ginger",
+              "quantity": 5,
+              "unit": "g"
+            },
+            {
+              "name": "tomatoes",
+              "quantity": 125,
+              "unit": "g"
+            },
+            {
+              "name": "ground coriander",
+              "quantity": 2,
+              "unit": "g"
+            },
+            {
+              "name": "ground cumin",
+              "quantity": 1,
+              "unit": "g"
+            },
+            {
+              "name": "turmeric",
+              "quantity": 1,
+              "unit": "g"
+            },
+            {
+              "name": "cayenne",
+              "quantity": 0.5,
+              "unit": "g"
+            },
+            {
+              "name": "salt",
+              "quantity": 4,
+              "unit": "g"
+            },
+            {
+              "name": "lemon juice",
+              "quantity": 5,
+              "unit": "ml"
+            }
+          ],
+          "route": "retrieval",
+          "action": "retrieval",
+          "target_servings": null,
+          "requested_recipe": null,
+          "conversion": null,
+          "retrieved_chunks": [],
+          "generation_chunks": [],
+          "tool_name": null,
+          "tool_error": null,
+          "model_error": null,
+          "direct_answer": true,
+          "component_ms": {
+            "output guardrail": 0.1
+          },
+          "substitution_ingredient": null,
+          "guardrail": null,
+          "nemo_input_passed": false,
+          "generation_outcome": null,
+          "tool_arguments": null,
+          "tool_result": null,
+          "answer": "Aloo Palak (Spinach and Potatoes) (3 servings)\n\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.5 g cayenne\n- 4 g salt\n- 5 ml lemon juice",
+          "telemetry": {
+            "groq_calls": 0,
+            "model_call_count": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "latency_ms": 86.4,
+            "ttft_ms": null
+          },
+          "model_calls": [],
+          "graph_stages": [
+            "plan_request",
+            "retrieve_recipe",
+            "answer_retrieval",
+            "finalize_response"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "question": "Which allergens are listed for Sweet Lassi?",
+      "route_correct": true,
+      "recipe_correct": true,
+      "expected_fact_checks": {
+        "milk": true,
+        "cross-contact": true
+      },
+      "numeric_tool": null,
+      "batch_servings": 2,
+      "generation_outcome": null,
+      "citation": null,
+      "qualitative_review": "Pending independent review",
+      "turns": [
+        {
+          "question": "Which allergens are listed for Sweet Lassi?",
+          "request_question": "Which allergens are listed for Sweet Lassi?",
+          "resolved_recipe_id": "sweet_lassi",
+          "pending_request": null,
+          "pantry_items": [],
+          "conversation_intent": null,
+          "conversation_message": null,
+          "last_answer": "**Allergens listed for Sweet Lassi** · milk.\n\nIngredient evidence · milk from plain yogurt, milk, liquid whipping cream.\n\nConfirm the actual ingredients and possible cross-contact before serving someone with an allergy.",
+          "last_source": "The answer used the saved recipe for Sweet Lassi.",
+          "selected_recipe_id": "sweet_lassi",
+          "selected_recipe_title": "Sweet Lassi",
+          "selected_recipe_servings": 2,
+          "selected_recipe_ingredients": [
+            {
+              "name": "plain yogurt",
+              "quantity": 365,
+              "unit": "g"
+            },
+            {
+              "name": "milk",
+              "quantity": 180,
+              "unit": "ml"
+            },
+            {
+              "name": "ice cubes",
+              "quantity": 100,
+              "unit": "g"
+            },
+            {
+              "name": "sugar",
+              "quantity": 58,
+              "unit": "g"
+            },
+            {
+              "name": "liquid whipping cream",
+              "quantity": 45,
+              "unit": "ml"
+            }
+          ],
+          "route": "retrieval",
+          "action": "retrieval",
+          "target_servings": null,
+          "requested_recipe": null,
+          "conversion": null,
+          "retrieved_chunks": [],
+          "generation_chunks": [],
+          "tool_name": null,
+          "tool_error": null,
+          "model_error": null,
+          "direct_answer": true,
+          "component_ms": {
+            "output guardrail": 0.0
+          },
+          "substitution_ingredient": null,
+          "guardrail": "stored allergen evidence",
+          "nemo_input_passed": false,
+          "generation_outcome": null,
+          "tool_arguments": null,
+          "tool_result": null,
+          "answer": "**Allergens listed for Sweet Lassi** · milk.\n\nIngredient evidence · milk from plain yogurt, milk, liquid whipping cream.\n\nConfirm the actual ingredients and possible cross-contact before serving someone with an allergy.",
+          "telemetry": {
+            "groq_calls": 0,
+            "model_call_count": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "latency_ms": 85.7,
+            "ttft_ms": null
+          },
+          "model_calls": [],
+          "graph_stages": [
+            "plan_request",
+            "retrieve_recipe",
+            "answer_retrieval",
+            "finalize_response"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "question": "What can I replace the cumin seeds with in Mint Raita, and what steps can I skip?",
+      "route_correct": true,
+      "recipe_correct": true,
+      "expected_fact_checks": {
+        "1\\s*g": true,
+        "ground cumin": true,
+        "toast": true,
+        "grind": true
+      },
+      "numeric_tool": null,
+      "batch_servings": 4,
+      "generation_outcome": "saved substitution fallback",
+      "citation": null,
+      "qualitative_review": "Pending independent review",
+      "turns": [
+        {
+          "question": "What can I replace the cumin seeds with in Mint Raita, and what steps can I skip?",
+          "request_question": "What can I replace the cumin seeds with in Mint Raita, and what steps can I skip?",
+          "resolved_recipe_id": "mint_raita",
+          "pending_request": null,
+          "pantry_items": [],
+          "conversation_intent": null,
+          "conversation_message": null,
+          "selected_recipe_id": "mint_raita",
+          "selected_recipe_title": "Mint Raita",
+          "selected_recipe_servings": 4,
+          "selected_recipe_ingredients": [
+            {
+              "name": "cumin seeds",
+              "quantity": 1,
+              "unit": "g"
+            },
+            {
+              "name": "cilantro",
+              "quantity": 8,
+              "unit": "g"
+            },
+            {
+              "name": "mint",
+              "quantity": 5,
+              "unit": "g"
+            },
+            {
+              "name": "green chili",
+              "quantity": 1,
+              "unit": "g"
+            },
+            {
+              "name": "garlic",
+              "quantity": 2,
+              "unit": "g"
+            },
+            {
+              "name": "salt",
+              "quantity": 1.5,
+              "unit": "g"
+            },
+            {
+              "name": "lemon juice",
+              "quantity": 7.5,
+              "unit": "ml"
+            },
+            {
+              "name": "plain yogurt",
+              "quantity": 185,
+              "unit": "g"
+            },
+            {
+              "name": "water",
+              "quantity": 45,
+              "unit": "ml"
+            }
+          ],
+          "route": "retrieval",
+          "action": "retrieval",
+          "target_servings": null,
+          "requested_recipe": null,
+          "conversion": null,
+          "retrieved_chunks": [
+            {
+              "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+              "score": 0.904,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+              "score": 0.836,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "steps",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+              "score": 0.805,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "ingredients",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+              "score": 0.727,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "overview",
+              "strategy": "section",
+              "reranked": false
+            }
+          ],
+          "generation_chunks": [],
+          "tool_name": null,
+          "tool_error": null,
+          "model_error": null,
+          "direct_answer": false,
+          "component_ms": {
+            "vector search": 2790.1,
+            "retrieval": 2790.2,
+            "output guardrail": 0.1
+          },
+          "substitution_ingredient": null,
+          "guardrail": null,
+          "nemo_input_passed": false,
+          "generation_outcome": "saved substitution fallback",
+          "tool_arguments": null,
+          "tool_result": null,
+          "answer": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.\n\nThese are the saved options. Check product labels for dietary and allergen requirements.",
+          "telemetry": {
+            "groq_calls": 0,
+            "model_call_count": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "latency_ms": 2874.8,
+            "ttft_ms": null
+          },
+          "model_calls": [],
+          "graph_stages": [
+            "plan_request",
+            "retrieve_recipe",
+            "answer_retrieval",
+            "finalize_response"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "question": "Can I replace butter with oil in Masoor Dal, and how much?",
+      "route_correct": true,
+      "recipe_correct": true,
+      "expected_fact_checks": {
+        "14\\s*g": true,
+        "vegetable oil": true
+      },
+      "numeric_tool": null,
+      "batch_servings": 4,
+      "generation_outcome": "saved substitution fallback",
+      "citation": null,
+      "qualitative_review": "Pending independent review",
+      "turns": [
+        {
+          "question": "Can I replace butter with oil in Masoor Dal, and how much?",
+          "request_question": "Can I replace butter with oil in Masoor Dal, and how much?",
+          "resolved_recipe_id": "masoor_dal",
+          "pending_request": null,
+          "pantry_items": [],
+          "conversation_intent": null,
+          "conversation_message": null,
+          "selected_recipe_id": "masoor_dal",
+          "selected_recipe_title": "Masoor Dal (Split Red Lentils)",
+          "selected_recipe_servings": 4,
+          "selected_recipe_ingredients": [
+            {
+              "name": "split red lentils",
+              "quantity": 190,
+              "unit": "g"
+            },
+            {
+              "name": "water",
+              "quantity": 1005,
+              "unit": "ml"
+            },
+            {
+              "name": "vegetable oil",
+              "quantity": 54,
+              "unit": "g"
+            },
+            {
+              "name": "cumin seeds",
+              "quantity": 2,
+              "unit": "g"
+            },
+            {
+              "name": "onion",
+              "quantity": 110,
+              "unit": "g"
+            },
+            {
+              "name": "garlic",
+              "quantity": 16,
+              "unit": "g"
+            },
+            {
+              "name": "ginger",
+              "quantity": 5,
+              "unit": "g"
+            },
+            {
+              "name": "tomatoes",
+              "quantity": 160,
+              "unit": "g"
+            },
+            {
+              "name": "green chili",
+              "quantity": 4,
+              "unit": "g"
+            },
+            {
+              "name": "ground cumin",
+              "quantity": 2,
+              "unit": "g"
+            },
+            {
+              "name": "ground coriander",
+              "quantity": 2,
+              "unit": "g"
+            },
+            {
+              "name": "cayenne",
+              "quantity": 0.5,
+              "unit": "g"
+            },
+            {
+              "name": "turmeric",
+              "quantity": 1.5,
+              "unit": "g"
+            },
+            {
+              "name": "salt",
+              "quantity": 6,
+              "unit": "g"
+            },
+            {
+              "name": "butter",
+              "quantity": 14,
+              "unit": "g"
+            },
+            {
+              "name": "lemon juice",
+              "quantity": 5,
+              "unit": "ml"
+            },
+            {
+              "name": "cilantro",
+              "quantity": 3,
+              "unit": "g"
+            }
+          ],
+          "route": "retrieval",
+          "action": "retrieval",
+          "target_servings": null,
+          "requested_recipe": null,
+          "conversion": null,
+          "retrieved_chunks": [
+            {
+              "text": "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.",
+              "score": 0.856,
+              "recipe_id": "masoor_dal",
+              "title": "Masoor Dal (Split Red Lentils)",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Substitutions for Matar Pulao (Pea Pilaf):\n- Instead of vegetable oil use butter. Replace part of the oil with butter for a richer pilaf. This introduces milk.",
+              "score": 0.778,
+              "recipe_id": "matar_pulao",
+              "title": "Matar Pulao (Pea Pilaf)",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Ingredients for Masoor Dal (Split Red Lentils) (serves 4):\n- 190 g split red lentils\n- 1005 ml water\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 110 g onion\n- 16 g garlic\n- 5 g ginger\n- 160 g tomatoes\n- 4 g green chili\n- 2 g ground cumin\n- 2 g ground coriander\n- 0.5 g cayenne\n- 1.5 g turmeric\n- 6 g salt\n- 14 g butter\n- 5 ml lemon juice\n- 3 g cilantro",
+              "score": 0.76,
+              "recipe_id": "masoor_dal",
+              "title": "Masoor Dal (Split Red Lentils)",
+              "section": "ingredients",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Substitutions for Chicken Karahi:\n- Instead of vegetable oil use ghee. Replace half the oil with ghee for the publisher's richer base.",
+              "score": 0.739,
+              "recipe_id": "chicken_karahi",
+              "title": "Chicken Karahi",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            }
+          ],
+          "generation_chunks": [],
+          "tool_name": null,
+          "tool_error": null,
+          "model_error": null,
+          "direct_answer": false,
+          "component_ms": {
+            "vector search": 26.9,
+            "retrieval": 26.9,
+            "output guardrail": 0.1
+          },
+          "substitution_ingredient": null,
+          "guardrail": null,
+          "nemo_input_passed": false,
+          "generation_outcome": "saved substitution fallback",
+          "tool_arguments": null,
+          "tool_result": null,
+          "answer": "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.\n\nThese are the saved options. Check product labels for dietary and allergen requirements.",
+          "telemetry": {
+            "groq_calls": 0,
+            "model_call_count": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "latency_ms": 112.1,
+            "ttft_ms": null
+          },
+          "model_calls": [],
+          "graph_stages": [
+            "plan_request",
+            "retrieve_recipe",
+            "answer_retrieval",
+            "finalize_response"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "question": "Which recipe did we pick?",
+      "route_correct": true,
+      "recipe_correct": true,
+      "expected_fact_checks": {
+        "Grah": true,
+        "8": true
+      },
+      "numeric_tool": null,
+      "batch_servings": 8,
+      "generation_outcome": null,
+      "citation": null,
+      "qualitative_review": "Pending independent review",
+      "turns": [
+        {
+          "question": "What ingredients do I need for Bosnian Grah?",
+          "request_question": "What ingredients do I need for Bosnian Grah?",
+          "resolved_recipe_id": "bosnian_grah",
+          "pending_request": null,
+          "pantry_items": [],
+          "conversation_intent": null,
+          "conversation_message": null,
+          "last_answer": "Bosnian Grah (Bean Stew with Smoked Beef) (4 servings)\n\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+          "last_source": "The answer used the saved recipe for Bosnian Grah (Bean Stew with Smoked Beef).",
+          "selected_recipe_id": "bosnian_grah",
+          "selected_recipe_title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "selected_recipe_servings": 4,
+          "selected_recipe_ingredients": [
+            {
+              "name": "white beans",
+              "quantity": 500,
+              "unit": "g"
+            },
+            {
+              "name": "smoked beef",
+              "quantity": 300,
+              "unit": "g"
+            },
+            {
+              "name": "onion",
+              "quantity": 2,
+              "unit": "piece"
+            },
+            {
+              "name": "carrot",
+              "quantity": 1,
+              "unit": "piece"
+            },
+            {
+              "name": "garlic",
+              "quantity": 3,
+              "unit": "clove"
+            },
+            {
+              "name": "vegetable oil",
+              "quantity": 3,
+              "unit": "tbsp"
+            },
+            {
+              "name": "sweet paprika",
+              "quantity": 1,
+              "unit": "tbsp"
+            },
+            {
+              "name": "tomato paste",
+              "quantity": 1,
+              "unit": "tbsp"
+            },
+            {
+              "name": "bay leaf",
+              "quantity": 2,
+              "unit": "piece"
+            },
+            {
+              "name": "salt",
+              "quantity": 1,
+              "unit": "tsp"
+            },
+            {
+              "name": "black pepper",
+              "quantity": 0.5,
+              "unit": "tsp"
+            },
+            {
+              "name": "water",
+              "quantity": 2,
+              "unit": "l"
+            }
+          ],
+          "route": "retrieval",
+          "action": "retrieval",
+          "target_servings": null,
+          "requested_recipe": null,
+          "conversion": null,
+          "retrieved_chunks": [
+            {
+              "text": "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+              "score": 0.858,
+              "recipe_id": "bosnian_grah",
+              "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+              "section": "ingredients",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. The dried beans require an overnight soak before the recorded cooking time. About 740 kcal per serving. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
+              "score": 0.81,
+              "recipe_id": "bosnian_grah",
+              "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+              "section": "overview",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Ingredients for Bosanski Lonac (Bosnian Pot Stew) (serves 6):\n- 500 g stewing beef\n- 500 g lamb\n- 800 g potatoes\n- 500 g cabbage\n- 3 piece carrot\n- 2 piece onion\n- 3 piece tomatoes\n- 8 clove garlic\n- 20 g parsley\n- 1 tsp black pepper\n- 2 tsp salt\n- 1 l water",
+              "score": 0.778,
+              "recipe_id": "bosanski_lonac",
+              "title": "Bosanski Lonac (Bosnian Pot Stew)",
+              "section": "ingredients",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Substitutions for Bosnian Grah (Bean Stew with Smoked Beef):\n- Instead of white beans use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.\n- Instead of smoked beef use smoked sausage. Slice the sausage and add it for the last 30 minutes only.\n- Instead of smoked beef use smoked tofu. Add in the last 15 minutes; makes the dish vegan.",
+              "score": 0.776,
+              "recipe_id": "bosnian_grah",
+              "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            }
+          ],
+          "generation_chunks": [],
+          "tool_name": null,
+          "tool_error": null,
+          "model_error": null,
+          "direct_answer": false,
+          "component_ms": {
+            "routing": 0.0,
+            "vector search": 21.2,
+            "retrieval": 21.2,
+            "output guardrail": 0.1
+          },
+          "substitution_ingredient": null,
+          "guardrail": null,
+          "nemo_input_passed": false,
+          "generation_outcome": null,
+          "tool_arguments": null,
+          "tool_result": null,
+          "answer": "Bosnian Grah (Bean Stew with Smoked Beef) (4 servings)\n\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+          "telemetry": {
+            "groq_calls": 0,
+            "model_call_count": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "latency_ms": 79.7,
+            "ttft_ms": null
+          },
+          "model_calls": [],
+          "graph_stages": [
+            "plan_request",
+            "retrieve_recipe",
+            "answer_retrieval",
+            "finalize_response"
+          ]
+        },
+        {
+          "question": "Scale that to eight servings.",
+          "request_question": "Scale that to eight servings.",
+          "resolved_recipe_id": null,
+          "pending_request": null,
+          "pantry_items": [],
+          "conversation_intent": null,
+          "conversation_message": null,
+          "last_answer": "Bosnian Grah (Bean Stew with Smoked Beef) scaled to 8 servings\n- 1000 g white beans\n- 600 g smoked beef\n- 4 piece onion\n- 2 piece carrot\n- 6 clove garlic\n- 6 tbsp vegetable oil\n- 2 tbsp sweet paprika\n- 2 tbsp tomato paste\n- 4 piece bay leaf\n- 2 tsp salt\n- 1 tsp black pepper\n- 4 l water",
+          "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Bosnian Grah (Bean Stew with Smoked Beef).",
+          "selected_recipe_id": "bosnian_grah",
+          "selected_recipe_title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "selected_recipe_servings": 8,
+          "selected_recipe_ingredients": [
+            {
+              "name": "white beans",
+              "quantity": 1000.0,
+              "unit": "g"
+            },
+            {
+              "name": "smoked beef",
+              "quantity": 600.0,
+              "unit": "g"
+            },
+            {
+              "name": "onion",
+              "quantity": 4.0,
+              "unit": "piece"
+            },
+            {
+              "name": "carrot",
+              "quantity": 2.0,
+              "unit": "piece"
+            },
+            {
+              "name": "garlic",
+              "quantity": 6.0,
+              "unit": "clove"
+            },
+            {
+              "name": "vegetable oil",
+              "quantity": 6.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "sweet paprika",
+              "quantity": 2.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "tomato paste",
+              "quantity": 2.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "bay leaf",
+              "quantity": 4.0,
+              "unit": "piece"
+            },
+            {
+              "name": "salt",
+              "quantity": 2.0,
+              "unit": "tsp"
+            },
+            {
+              "name": "black pepper",
+              "quantity": 1.0,
+              "unit": "tsp"
+            },
+            {
+              "name": "water",
+              "quantity": 4.0,
+              "unit": "l"
+            }
+          ],
+          "route": "mcp_tool",
+          "action": "mcp_tool",
+          "target_servings": 8.0,
+          "requested_recipe": null,
+          "conversion": null,
+          "retrieved_chunks": [],
+          "generation_chunks": [],
+          "tool_name": "scale_recipe",
+          "tool_error": null,
+          "model_error": null,
+          "direct_answer": false,
+          "component_ms": {
+            "routing": 0.0,
+            "mcp": 286.3,
+            "output guardrail": 0.0
+          },
+          "substitution_ingredient": null,
+          "guardrail": null,
+          "nemo_input_passed": false,
+          "generation_outcome": null,
+          "tool_arguments": {
+            "recipe_id": "bosnian_grah",
+            "target_servings": 8
+          },
+          "tool_result": {
+            "recipe_id": "bosnian_grah",
+            "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+            "servings": 8,
+            "ingredients": [
+              {
+                "name": "white beans",
+                "quantity": 1000.0,
+                "unit": "g"
+              },
+              {
+                "name": "smoked beef",
+                "quantity": 600.0,
+                "unit": "g"
+              },
+              {
+                "name": "onion",
+                "quantity": 4.0,
+                "unit": "piece"
+              },
+              {
+                "name": "carrot",
+                "quantity": 2.0,
+                "unit": "piece"
+              },
+              {
+                "name": "garlic",
+                "quantity": 6.0,
+                "unit": "clove"
+              },
+              {
+                "name": "vegetable oil",
+                "quantity": 6.0,
+                "unit": "tbsp"
+              },
+              {
+                "name": "sweet paprika",
+                "quantity": 2.0,
+                "unit": "tbsp"
+              },
+              {
+                "name": "tomato paste",
+                "quantity": 2.0,
+                "unit": "tbsp"
+              },
+              {
+                "name": "bay leaf",
+                "quantity": 4.0,
+                "unit": "piece"
+              },
+              {
+                "name": "salt",
+                "quantity": 2.0,
+                "unit": "tsp"
+              },
+              {
+                "name": "black pepper",
+                "quantity": 1.0,
+                "unit": "tsp"
+              },
+              {
+                "name": "water",
+                "quantity": 4.0,
+                "unit": "l"
+              }
+            ]
+          },
+          "answer": "Bosnian Grah (Bean Stew with Smoked Beef) scaled to 8 servings\n- 1000 g white beans\n- 600 g smoked beef\n- 4 piece onion\n- 2 piece carrot\n- 6 clove garlic\n- 6 tbsp vegetable oil\n- 2 tbsp sweet paprika\n- 2 tbsp tomato paste\n- 4 piece bay leaf\n- 2 tsp salt\n- 1 tsp black pepper\n- 4 l water",
+          "telemetry": {
+            "groq_calls": 0,
+            "model_call_count": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "latency_ms": 345.9,
+            "ttft_ms": null
+          },
+          "model_calls": [],
+          "graph_stages": [
+            "plan_request",
+            "scale_selected_recipe",
+            "remember_answer",
+            "finalize_response"
+          ]
+        },
+        {
+          "question": "Which recipe did we pick?",
+          "request_question": "Which recipe did we pick?",
+          "resolved_recipe_id": null,
+          "pending_request": null,
+          "pantry_items": [],
+          "conversation_intent": "current_recipe",
+          "conversation_message": null,
+          "last_answer": "Bosnian Grah (Bean Stew with Smoked Beef) scaled to 8 servings\n- 1000 g white beans\n- 600 g smoked beef\n- 4 piece onion\n- 2 piece carrot\n- 6 clove garlic\n- 6 tbsp vegetable oil\n- 2 tbsp sweet paprika\n- 2 tbsp tomato paste\n- 4 piece bay leaf\n- 2 tsp salt\n- 1 tsp black pepper\n- 4 l water",
+          "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Bosnian Grah (Bean Stew with Smoked Beef).",
+          "selected_recipe_id": "bosnian_grah",
+          "selected_recipe_title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "selected_recipe_servings": 8,
+          "selected_recipe_ingredients": [
+            {
+              "name": "white beans",
+              "quantity": 1000.0,
+              "unit": "g"
+            },
+            {
+              "name": "smoked beef",
+              "quantity": 600.0,
+              "unit": "g"
+            },
+            {
+              "name": "onion",
+              "quantity": 4.0,
+              "unit": "piece"
+            },
+            {
+              "name": "carrot",
+              "quantity": 2.0,
+              "unit": "piece"
+            },
+            {
+              "name": "garlic",
+              "quantity": 6.0,
+              "unit": "clove"
+            },
+            {
+              "name": "vegetable oil",
+              "quantity": 6.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "sweet paprika",
+              "quantity": 2.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "tomato paste",
+              "quantity": 2.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "bay leaf",
+              "quantity": 4.0,
+              "unit": "piece"
+            },
+            {
+              "name": "salt",
+              "quantity": 2.0,
+              "unit": "tsp"
+            },
+            {
+              "name": "black pepper",
+              "quantity": 1.0,
+              "unit": "tsp"
+            },
+            {
+              "name": "water",
+              "quantity": 4.0,
+              "unit": "l"
+            }
+          ],
+          "route": "conversation",
+          "action": "conversation",
+          "target_servings": null,
+          "requested_recipe": null,
+          "conversion": null,
+          "retrieved_chunks": [],
+          "generation_chunks": [],
+          "tool_name": null,
+          "tool_error": null,
+          "model_error": null,
+          "direct_answer": false,
+          "component_ms": {
+            "output guardrail": 0.0
+          },
+          "substitution_ingredient": null,
+          "guardrail": null,
+          "nemo_input_passed": false,
+          "generation_outcome": null,
+          "tool_arguments": null,
+          "tool_result": null,
+          "answer": "You selected Bosnian Grah (Bean Stew with Smoked Beef) for 8 servings.",
+          "telemetry": {
+            "groq_calls": 0,
+            "model_call_count": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "latency_ms": 4.0,
+            "ttft_ms": null
+          },
+          "model_calls": [],
+          "graph_stages": [
+            "plan_request",
+            "reply_to_conversation",
+            "finalize_response"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "question": "Substitution plan for atta flour in Chapati",
+      "route_correct": true,
+      "recipe_correct": null,
+      "expected_fact_checks": {
+        "196\\s*g": true,
+        "84\\s*g": true,
+        "gluten": true
+      },
+      "numeric_tool": true,
+      "batch_servings": null,
+      "generation_outcome": null,
+      "citation": null,
+      "qualitative_review": "Pending independent review",
+      "turns": [
+        {
+          "question": "Substitution plan for atta flour in Chapati",
+          "request_question": "Substitution plan for atta flour in Chapati",
+          "resolved_recipe_id": "chapati",
+          "pending_request": null,
+          "pantry_items": [],
+          "conversation_intent": null,
+          "conversation_message": null,
+          "route": "mcp_tool",
+          "action": "plan_substitution",
+          "target_servings": null,
+          "requested_recipe": null,
+          "conversion": null,
+          "retrieved_chunks": [],
+          "generation_chunks": [],
+          "tool_name": "plan_substitution",
+          "tool_error": null,
+          "model_error": null,
+          "direct_answer": false,
+          "component_ms": {
+            "mcp": 42.3,
+            "output guardrail": 0.0
+          },
+          "substitution_ingredient": "atta flour",
+          "guardrail": null,
+          "nemo_input_passed": false,
+          "generation_outcome": null,
+          "tool_arguments": {
+            "recipe_id": "chapati",
+            "ingredient": "atta flour"
+          },
+          "tool_result": {
+            "recipe_id": "chapati",
+            "ingredient": "atta flour",
+            "quantity": 280,
+            "unit": "g",
+            "parts": {
+              "white whole wheat flour": 0.7,
+              "flour": 0.3
+            },
+            "purpose": "Replace the flour in this griddle flatbread",
+            "preparation": "Adjust water as the dough forms.",
+            "source": "https://www.teaforturmeric.com/roti-chapati/",
+            "replacements": [
+              {
+                "name": "white whole wheat flour",
+                "quantity": 196.0,
+                "allergens": [
+                  "gluten"
+                ],
+                "check_label": false
+              },
+              {
+                "name": "flour",
+                "quantity": 84.0,
+                "allergens": [
+                  "gluten"
+                ],
+                "check_label": false
+              }
+            ]
+          },
+          "answer": "- 196 g white whole wheat flour\n- 84 g flour\n\nAdjust water as the dough forms.\n\nMapped replacement allergens · gluten.\n\nCheck labels and the rest of the recipe for dietary and allergen requirements.",
+          "telemetry": {
+            "groq_calls": 0,
+            "model_call_count": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "latency_ms": 71.1,
+            "ttft_ms": null
+          },
+          "model_calls": [],
+          "graph_stages": [
+            "plan_request",
+            "show_substitution_evidence",
+            "finalize_response"
+          ]
+        }
+      ]
+    }
+  ]
+}

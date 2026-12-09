@@ -1,0 +1,19 @@
+preset,router,answerer,id,repeat,route_correct,selected_recipe_correct,numeric_correct,remembered_batch,reference_fragments_present,pantry_results_within_limit,passed_checks,generation_outcome,latency_ms
+baseline,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,vivi-02,1,True,True,,,True,,True,,698.4
+baseline,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,vivi-03,1,True,True,,,True,,True,validated and cited,4674.6
+baseline,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,vivi-06,1,True,,True,,,,True,,474.7
+baseline,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,tommy-01,1,True,,True,,,,True,,56.4
+baseline,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,muneeb-04,1,True,True,,,True,,True,validated and cited,949.1
+baseline,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,muneeb-06,1,True,,,True,,,True,,40.9
+baseline,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,unseen-allergen,1,True,True,,,True,,True,,97.7
+baseline,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,unseen-pantry,1,True,,,,,True,True,,299.7
+specialized,groq:allam-2-7b,groq:openai/gpt-oss-20b,vivi-02,1,False,False,,,False,,False,,365.8
+specialized,groq:allam-2-7b,groq:openai/gpt-oss-20b,vivi-03,1,False,False,,,False,,False,,286.6
+specialized,groq:allam-2-7b,groq:openai/gpt-oss-20b,vivi-06,1,True,,True,,,,True,,122.7
+specialized,groq:allam-2-7b,groq:openai/gpt-oss-20b,tommy-01,1,True,,True,,,,True,,56.1
+specialized,groq:allam-2-7b,groq:openai/gpt-oss-20b,muneeb-04,1,True,True,,,True,,True,validated and cited,1085.2
+specialized,groq:allam-2-7b,groq:openai/gpt-oss-20b,muneeb-06,1,True,,,True,,,True,,5.3
+specialized,groq:allam-2-7b,groq:openai/gpt-oss-20b,unseen-allergen,1,True,True,,,True,,True,,96.3
+specialized,groq:allam-2-7b,groq:openai/gpt-oss-20b,unseen-pantry,1,True,,,,,True,True,,260.5
+alternate,groq:allam-2-7b,groq:qwen/qwen3.8-27b,vivi-02,1,False,False,,,False,,False,,377.2
+alternate,groq:allam-2-7b,groq:qwen/qwen3.8-27b,vivi-03,1,False,False,,,False,,False,,135.3

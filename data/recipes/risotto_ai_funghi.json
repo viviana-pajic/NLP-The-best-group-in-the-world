@@ -5,7 +5,7 @@
   "servings": 4,
   "cooking_time_min": 45,
   "calories_per_serving": 550,
-  "dietary_tags": ["vegetarian", "gluten-free"],
+  "dietary_tags": ["gluten-free"],
   "allergens": ["milk", "celery"],
   "ingredients": [
     {"name": "arborio rice", "quantity": 320, "unit": "g"},

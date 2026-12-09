@@ -1,0 +1,115 @@
+{
+  "id": "aloo_gobi",
+  "title": "Aloo Gobi (Cauliflower and Potatoes)",
+  "cuisine": "Pakistani",
+  "servings": 4,
+  "cooking_time_min": 50,
+  "calories_per_serving": 240,
+  "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "vegetable oil",
+      "quantity": 54,
+      "unit": "g"
+    },
+    {
+      "name": "cumin seeds",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 150,
+      "unit": "g"
+    },
+    {
+      "name": "garlic",
+      "quantity": 20,
+      "unit": "g"
+    },
+    {
+      "name": "ginger",
+      "quantity": 8,
+      "unit": "g"
+    },
+    {
+      "name": "tomatoes",
+      "quantity": 160,
+      "unit": "g"
+    },
+    {
+      "name": "ground coriander",
+      "quantity": 4,
+      "unit": "g"
+    },
+    {
+      "name": "ground cumin",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "turmeric",
+      "quantity": 1.5,
+      "unit": "g"
+    },
+    {
+      "name": "cayenne",
+      "quantity": 0.5,
+      "unit": "g"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.5,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 6,
+      "unit": "g"
+    },
+    {
+      "name": "cauliflower",
+      "quantity": 450,
+      "unit": "g"
+    },
+    {
+      "name": "potatoes",
+      "quantity": 250,
+      "unit": "g"
+    },
+    {
+      "name": "green chili",
+      "quantity": 4,
+      "unit": "g"
+    },
+    {
+      "name": "lemon juice",
+      "quantity": 5,
+      "unit": "ml"
+    },
+    {
+      "name": "cilantro",
+      "quantity": 4,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Heat the oil with the cumin seeds and brown the chopped onion for 7 minutes. Briefly fry the garlic and ginger.",
+    "Add tomato, ground spices and salt and cook for 5 minutes. Cut the potato into small cubes and the cauliflower into small florets.",
+    "Stir the vegetables and chili through the sauce for 5 minutes. Cover and cook on low for about 25 minutes until the potatoes break easily.",
+    "Add lemon juice and cilantro just before serving."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "lemon juice",
+      "substitute": "lime juice",
+      "note": "Use 5 ml lime juice at the end of cooking."
+    }
+  ]
+}

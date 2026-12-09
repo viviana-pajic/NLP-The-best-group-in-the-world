@@ -1,0 +1,95 @@
+{
+  "id": "aloo_anday",
+  "title": "Aloo Anday ki Bhujia (Potatoes and Eggs)",
+  "cuisine": "Pakistani",
+  "servings": 4,
+  "cooking_time_min": 40,
+  "calories_per_serving": 320,
+  "dietary_tags": [
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [
+    "eggs"
+  ],
+  "ingredients": [
+    {
+      "name": "vegetable oil",
+      "quantity": 54,
+      "unit": "g"
+    },
+    {
+      "name": "cumin seeds",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 150,
+      "unit": "g"
+    },
+    {
+      "name": "tomatoes",
+      "quantity": 100,
+      "unit": "g"
+    },
+    {
+      "name": "potatoes",
+      "quantity": 320,
+      "unit": "g"
+    },
+    {
+      "name": "ground cumin",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "ground coriander",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "cayenne",
+      "quantity": 1,
+      "unit": "g"
+    },
+    {
+      "name": "turmeric",
+      "quantity": 1.5,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 6,
+      "unit": "g"
+    },
+    {
+      "name": "eggs",
+      "quantity": 6,
+      "unit": "piece"
+    },
+    {
+      "name": "cilantro",
+      "quantity": 5,
+      "unit": "g"
+    },
+    {
+      "name": "green chili",
+      "quantity": 5,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Fry the cumin seeds and chopped onion in oil for 8 minutes. Add the chopped tomato, small potato cubes, spice powders and half the salt.",
+    "Cover and cook gently for around 20 minutes, stirring occasionally, until the potato is tender.",
+    "Beat the eggs with chopped chili, cilantro and remaining salt. Turn up the heat and stir the egg mixture through the potato until set, about 3 minutes."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "vegetable oil",
+      "substitute": "olive oil",
+      "note": "Use the same weight of mild olive oil for frying."
+    }
+  ]
+}

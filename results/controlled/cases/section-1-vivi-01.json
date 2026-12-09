@@ -1,0 +1,76 @@
+{
+  "id": "vivi-01",
+  "author": "Vivi",
+  "category": "lookup",
+  "history": [],
+  "user_input": "Which allergens are in the mushroom risotto?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "risotto_ai_funghi"
+  ],
+  "reference": "The Risotto ai Funghi contains milk (from the butter and parmesan) and celery (from the vegetable stock).",
+  "strategy": "section",
+  "rerank": true,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Risotto ai Funghi (Mushroom Risotto). Italian dish. Serves 4. Cooking time: 45 minutes. About 550 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk, celery.",
+      "score": 5.579,
+      "recipe_id": "risotto_ai_funghi",
+      "title": "Risotto ai Funghi (Mushroom Risotto)",
+      "section": "overview",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Ingredients for Risotto ai Funghi (Mushroom Risotto) (serves 4):\n- 320 g arborio rice\n- 20 g dried porcini\n- 300 g mushrooms\n- 1.2 l vegetable stock\n- 1 piece onion\n- 2 tbsp olive oil\n- 100 ml dry white wine\n- 40 g butter\n- 50 g parmesan\n- 10 g parsley\n- 1 tsp salt\n- 0.5 tsp black pepper",
+      "score": -1.478,
+      "recipe_id": "risotto_ai_funghi",
+      "title": "Risotto ai Funghi (Mushroom Risotto)",
+      "section": "ingredients",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Substitutions for Risotto ai Funghi (Mushroom Risotto):\n- Instead of arborio rice use carnaroli rice. Use the same amount; carnaroli stays creamy and is more forgiving.\n- Instead of parmesan use vegetarian hard cheese. Traditional Parmigiano Reggiano is made with animal rennet, so strict vegetarians should use a vegetarian hard cheese.\n- Instead of dry white wine use vegetable stock. Use the same amount of stock and a squeeze of lemon at the end.",
+      "score": -3.231,
+      "recipe_id": "risotto_ai_funghi",
+      "title": "Risotto ai Funghi (Mushroom Risotto)",
+      "section": "substitutions",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Steps for Risotto ai Funghi (Mushroom Risotto):\n1. Soak the dried porcini in 200 ml warm water for 20 minutes. Chop them and add the strained soaking water to the stock.\n2. Heat the stock and keep it at a gentle simmer.\n3. Heat the olive oil in a wide pan and fry the sliced mushrooms and chopped porcini over high heat for 5 minutes. Take them out.\n4. In the same pan cook the finely chopped onion over medium heat for 4 minutes, add the arborio rice and stir for 2 minutes until the grains are translucent.\n5. Pour in the white wine and stir until it has evaporated.\n6. Add the hot stock one ladle at a time, stirring and waiting until each ladle is almost absorbed, for about 18 minutes until the rice is creamy and just tender. Stir the mushrooms back in.\n7. Take the pan off the heat, stir in the cold butter and grated parmesan (mantecatura), rest for 2 minutes, season and serve with chopped parsley.",
+      "score": -3.277,
+      "recipe_id": "risotto_ai_funghi",
+      "title": "Risotto ai Funghi (Mushroom Risotto)",
+      "section": "steps",
+      "strategy": "section",
+      "reranked": true
+    }
+  ],
+  "retrieved_contexts": [
+    "Risotto ai Funghi (Mushroom Risotto). Italian dish. Serves 4. Cooking time: 45 minutes. About 550 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk, celery.",
+    "Ingredients for Risotto ai Funghi (Mushroom Risotto) (serves 4):\n- 320 g arborio rice\n- 20 g dried porcini\n- 300 g mushrooms\n- 1.2 l vegetable stock\n- 1 piece onion\n- 2 tbsp olive oil\n- 100 ml dry white wine\n- 40 g butter\n- 50 g parmesan\n- 10 g parsley\n- 1 tsp salt\n- 0.5 tsp black pepper",
+    "Substitutions for Risotto ai Funghi (Mushroom Risotto):\n- Instead of arborio rice use carnaroli rice. Use the same amount; carnaroli stays creamy and is more forgiving.\n- Instead of parmesan use vegetarian hard cheese. Traditional Parmigiano Reggiano is made with animal rennet, so strict vegetarians should use a vegetarian hard cheese.\n- Instead of dry white wine use vegetable stock. Use the same amount of stock and a squeeze of lemon at the end.",
+    "Steps for Risotto ai Funghi (Mushroom Risotto):\n1. Soak the dried porcini in 200 ml warm water for 20 minutes. Chop them and add the strained soaking water to the stock.\n2. Heat the stock and keep it at a gentle simmer.\n3. Heat the olive oil in a wide pan and fry the sliced mushrooms and chopped porcini over high heat for 5 minutes. Take them out.\n4. In the same pan cook the finely chopped onion over medium heat for 4 minutes, add the arborio rice and stir for 2 minutes until the grains are translucent.\n5. Pour in the white wine and stir until it has evaporated.\n6. Add the hot stock one ladle at a time, stirring and waiting until each ladle is almost absorbed, for about 18 minutes until the rice is creamy and just tender. Stir the mushrooms back in.\n7. Take the pan off the heat, stir in the cold butter and grated parmesan (mantecatura), rest for 2 minutes, season and serve with chopped parsley."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 486,
+  "retrieval_ms": 367.44,
+  "source_ids": [
+    1
+  ],
+  "response": "Milk",
+  "generation_status": "answered",
+  "generation_ms": 259.59,
+  "groq_calls": 1,
+  "prompt_tokens": 870,
+  "completion_tokens": 68,
+  "context_precision": 0.8333333332916666,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

@@ -1,0 +1,18 @@
+{
+  "annotations_sha256": "834f3a95955a283a715d6e6600b39c012aea5f50f842d0e3a4203023a1cf5835",
+  "production_data_sha256": "f4ea50450c97006a906799efb14d060f2c7dc8b30687ed0fbf5dcf24f9e48d57",
+  "models": {
+    "bge": [
+      "BAAI/bge-small-en-v1.5",
+      384
+    ],
+    "minilm": [
+      "sentence-transformers/all-MiniLM-L6-v2",
+      384
+    ]
+  },
+  "top_k": 4,
+  "rerank_pool": 10,
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "annotation_note": "Frozen before search. AI-assisted, awaiting independent human approval. Positives measure literal coverage within eligible recipe chunks. Negative requests have no vector relevance score or abstention test."
+}

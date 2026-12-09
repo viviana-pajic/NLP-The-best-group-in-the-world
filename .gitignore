@@ -1,4 +1,5 @@
 .venv/
+.venv-nemo/
 venv/
 __pycache__/
 *.pyc

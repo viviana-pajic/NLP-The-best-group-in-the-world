@@ -1,0 +1,78 @@
+{
+  "id": "muneeb-02",
+  "author": "Muneeb",
+  "category": "lookup",
+  "history": [],
+  "user_input": "Which allergens does Sooji ka Halwa list?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "sooji_halwa"
+  ],
+  "reference": "The recipe lists milk and gluten.",
+  "strategy": "fixed",
+  "rerank": true,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Dietary: vegetarian. Allergens: milk, gluten.\n\nIngredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom\n\nSteps for Sooji ka Halwa (Semolina Pudding):\n1. Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.\n2.",
+      "score": 5.514,
+      "recipe_id": "sooji_halwa",
+      "title": "Sooji ka Halwa (Semolina Pudding)",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+      "score": 5.4,
+      "recipe_id": "sooji_halwa",
+      "title": "Sooji ka Halwa (Semolina Pudding)",
+      "section": "chunk 0",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "2. Meanwhile crack the cardamom pods and heat them with the water and sugar until dissolved.\n3. Gradually stir the hot syrup into the toasted semolina, taking care with splashes. Stir over low heat for 3 to 4 minutes until thick. Lift out the pods before serving.\n\nSubstitutions for Sooji ka Halwa (Semolina Pudding):\n- Instead of butter use ghee. Toast the semolina in the same weight of ghee. Both fats are milk-derived.",
+      "score": -3.808,
+      "recipe_id": "sooji_halwa",
+      "title": "Sooji ka Halwa (Semolina Pudding)",
+      "section": "chunk 2",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "Allergens: gluten, milk.\n\nIngredients for Sarajevski Ćevapi (Grilled Minced Meat in Somun) (serves 4):\n- 700 g minced beef\n- 300 g minced lamb\n- 3 tsp salt\n- 0.5 tsp black pepper\n- 0.5 tsp baking soda\n- 100 ml water\n- 4 piece somun\n- 2 piece onion\n- 150 g kajmak\n\nSteps for Sarajevski Ćevapi (Grilled Minced Meat in Somun):\n1.",
+      "score": -5.495,
+      "recipe_id": "cevapi",
+      "title": "Sarajevski Ćevapi (Grilled Minced Meat in Somun)",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": true
+    }
+  ],
+  "retrieved_contexts": [
+    "Dietary: vegetarian. Allergens: milk, gluten.\n\nIngredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom\n\nSteps for Sooji ka Halwa (Semolina Pudding):\n1. Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.\n2.",
+    "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+    "2. Meanwhile crack the cardamom pods and heat them with the water and sugar until dissolved.\n3. Gradually stir the hot syrup into the toasted semolina, taking care with splashes. Stir over low heat for 3 to 4 minutes until thick. Lift out the pods before serving.\n\nSubstitutions for Sooji ka Halwa (Semolina Pudding):\n- Instead of butter use ghee. Toast the semolina in the same weight of ghee. Both fats are milk-derived.",
+    "Allergens: gluten, milk.\n\nIngredients for Sarajevski Ćevapi (Grilled Minced Meat in Somun) (serves 4):\n- 700 g minced beef\n- 300 g minced lamb\n- 3 tsp salt\n- 0.5 tsp black pepper\n- 0.5 tsp baking soda\n- 100 ml water\n- 4 piece somun\n- 2 piece onion\n- 150 g kajmak\n\nSteps for Sarajevski Ćevapi (Grilled Minced Meat in Somun):\n1."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 385,
+  "retrieval_ms": 178.61,
+  "source_ids": [
+    1,
+    2,
+    4
+  ],
+  "response": "The recipe lists milk and gluten as allergens.",
+  "generation_status": "answered",
+  "generation_ms": 226.86,
+  "groq_calls": 1,
+  "prompt_tokens": 783,
+  "completion_tokens": 45,
+  "context_precision": 0.9999999999666667,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

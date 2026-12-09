@@ -1,0 +1,19 @@
+{
+  "chapati": {
+    "aliases": ["roti", "phulka"],
+    "stages": [{"label": "kneading", "min": 8, "max": 8}, {"label": "resting", "min": 10, "max": 15}]
+  },
+  "tandoori_chicken": {
+    "aliases": ["tandoori chicken"],
+    "stages": [{"label": "marination", "min": 120, "max": 120}]
+  },
+  "sweet_lassi": {
+    "aliases": ["meethi lassi"],
+    "stages": [{"label": "blending", "min": 1, "max": 1}],
+    "prerequisite": "Ready-made ice is available before the five-minute preparation begins."
+  },
+  "matar_pulao": {
+    "aliases": ["peas pulao"],
+    "stages": [{"label": "covered cooking", "min": 15, "max": 15}, {"label": "resting", "min": 10, "max": 10}]
+  }
+}

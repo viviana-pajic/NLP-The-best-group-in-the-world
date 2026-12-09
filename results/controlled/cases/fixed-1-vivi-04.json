@@ -1,0 +1,76 @@
+{
+  "id": "vivi-04",
+  "author": "Vivi",
+  "category": "substitution",
+  "history": [],
+  "user_input": "Can I make grah with canned beans instead of dried ones?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "bosnian_grah"
+  ],
+  "reference": "Yes. Use about 3 cans (720 g drained) of white beans, skip the soaking and the first boil, and simmer for 30 minutes in total.",
+  "strategy": "fixed",
+  "rerank": true,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Add the minced garlic, tomato paste and sweet paprika and stir for 1 minute.\n5. Stir the onion mixture into the pot and simmer for another 30 minutes until the beans are very soft and the stew has thickened.\n6. Season with salt and pepper, remove the bay leaves and serve hot with bread.\n\nSubstitutions for Bosnian Grah (Bean Stew with Smoked Beef):\n- Instead of white beans use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.",
+      "score": 2.915,
+      "recipe_id": "bosnian_grah",
+      "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+      "section": "chunk 3",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water\n\nSteps for Bosnian Grah (Bean Stew with Smoked Beef):\n1.",
+      "score": -2.742,
+      "recipe_id": "bosnian_grah",
+      "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. About 740 kcal per serving. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
+      "score": -4.58,
+      "recipe_id": "bosnian_grah",
+      "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+      "section": "chunk 0",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "Do not let it boil again.\n8. Season with black pepper and the remaining lemon juice and serve sprinkled with chopped parsley.\n\nSubstitutions for Begova Čorba (Bey's Chicken and Okra Soup):\n- Instead of dried okra use fresh okra. Use 150 g fresh okra and add it for the last 15 minutes.\n- Instead of flour use rice. Thicken with 50 g rice cooked in the soup instead of the roux; makes it gluten-free.\n- Instead of sour cream use plain yogurt. Use the same amount of thick plain yogurt.",
+      "score": -5.668,
+      "recipe_id": "begova_corba",
+      "title": "Begova Čorba (Bey's Chicken and Okra Soup)",
+      "section": "chunk 4",
+      "strategy": "fixed",
+      "reranked": true
+    }
+  ],
+  "retrieved_contexts": [
+    "Add the minced garlic, tomato paste and sweet paprika and stir for 1 minute.\n5. Stir the onion mixture into the pot and simmer for another 30 minutes until the beans are very soft and the stew has thickened.\n6. Season with salt and pepper, remove the bay leaves and serve hot with bread.\n\nSubstitutions for Bosnian Grah (Bean Stew with Smoked Beef):\n- Instead of white beans use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.",
+    "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water\n\nSteps for Bosnian Grah (Bean Stew with Smoked Beef):\n1.",
+    "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. About 740 kcal per serving. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
+    "Do not let it boil again.\n8. Season with black pepper and the remaining lemon juice and serve sprinkled with chopped parsley.\n\nSubstitutions for Begova Čorba (Bey's Chicken and Okra Soup):\n- Instead of dried okra use fresh okra. Use 150 g fresh okra and add it for the last 15 minutes.\n- Instead of flour use rice. Thicken with 50 g rice cooked in the soup instead of the roux; makes it gluten-free.\n- Instead of sour cream use plain yogurt. Use the same amount of thick plain yogurt."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 418,
+  "retrieval_ms": 261.05,
+  "source_ids": [
+    1
+  ],
+  "response": "Yes – you can use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.",
+  "generation_status": "answered",
+  "generation_ms": 278.06,
+  "groq_calls": 1,
+  "prompt_tokens": 820,
+  "completion_tokens": 95,
+  "context_precision": 0.9999999999,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

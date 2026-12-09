@@ -1,0 +1,647 @@
+[
+  {
+    "id": "vivi-06",
+    "author": "Vivi",
+    "category": "retrieval_then_tool",
+    "history": [
+      "What do I need for Bosnian grah?"
+    ],
+    "user_input": "Scale it to 8 servings.",
+    "expected_route": "mcp_tool",
+    "expected_recipe_ids": [
+      "bosnian_grah"
+    ],
+    "reference": "For 8 servings: 1000 g white beans, 600 g smoked beef, 4 onions, 2 carrots, 6 cloves garlic, 6 tbsp vegetable oil, 2 tbsp sweet paprika, 2 tbsp tomato paste, 4 bay leaves, 2 tsp salt, 1 tsp black pepper and 4 l water.",
+    "turns": [
+      {
+        "question": "What do I need for Bosnian grah?",
+        "request_question": "What do I need for Bosnian grah?",
+        "resolved_recipe_id": null,
+        "pending_request": {
+          "detail": "pantry",
+          "prompt": "What ingredients do you have? You can list them, separated by commas.",
+          "question": "What do I need for Bosnian grah?",
+          "action": "pantry",
+          "recipe_id": null,
+          "target_servings": null,
+          "conversion": null,
+          "choices": []
+        },
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "route": "conversation",
+        "action": "pantry",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "What ingredients do you have? You can list them, separated by commas.",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 1260,
+          "completion_tokens": 65,
+          "latency_ms": 580.9,
+          "ttft_ms": null
+        }
+      },
+      {
+        "question": "Scale it to 8 servings.",
+        "request_question": "Scale it to 8 servings.",
+        "resolved_recipe_id": null,
+        "pending_request": {
+          "detail": "recipe",
+          "prompt": "Which recipe would you like to scale?",
+          "question": "Scale it to 8 servings.",
+          "action": "mcp_tool",
+          "recipe_id": null,
+          "target_servings": 8.0,
+          "conversion": null,
+          "choices": []
+        },
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "route": "conversation",
+        "action": "mcp_tool",
+        "target_servings": 8.0,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Which recipe would you like to scale?",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 1257,
+          "completion_tokens": 65,
+          "latency_ms": 340.0,
+          "ttft_ms": null
+        }
+      }
+    ],
+    "mode": "openai/gpt-oss-20b",
+    "checks": {
+      "route_correct": false,
+      "tool_correct": false,
+      "arguments_correct": false,
+      "numeric_correct": false
+    },
+    "passed_checks": false
+  },
+  {
+    "id": "muneeb-01",
+    "author": "Muneeb",
+    "category": "lookup",
+    "history": [],
+    "user_input": "How much spinach and potato go into Aloo Palak for three people?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "aloo_palak"
+    ],
+    "reference": "For three servings use 450 g spinach and 250 g potatoes.",
+    "turns": [
+      {
+        "question": "How much spinach and potato go into Aloo Palak for three people?",
+        "request_question": "How much spinach and potato go into Aloo Palak for three people?",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Aloo Palak (Spinach and Potatoes) scaled to 3 servings\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.5 g cayenne\n- 4 g salt\n- 5 ml lemon",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Aloo Palak (Spinach and Potatoes).",
+        "selected_recipe_id": "aloo_palak",
+        "selected_recipe_title": "Aloo Palak (Spinach and Potatoes)",
+        "selected_recipe_servings": 3,
+        "selected_recipe_ingredients": [
+          {
+            "name": "spinach",
+            "quantity": 450.0,
+            "unit": "g"
+          },
+          {
+            "name": "potatoes",
+            "quantity": 250.0,
+            "unit": "g"
+          },
+          {
+            "name": "vegetable oil",
+            "quantity": 54.0,
+            "unit": "g"
+          },
+          {
+            "name": "cumin seeds",
+            "quantity": 2.0,
+            "unit": "g"
+          },
+          {
+            "name": "onion",
+            "quantity": 150.0,
+            "unit": "g"
+          },
+          {
+            "name": "green chili",
+            "quantity": 5.0,
+            "unit": "g"
+          },
+          {
+            "name": "garlic",
+            "quantity": 12.0,
+            "unit": "g"
+          },
+          {
+            "name": "ginger",
+            "quantity": 5.0,
+            "unit": "g"
+          },
+          {
+            "name": "tomatoes",
+            "quantity": 125.0,
+            "unit": "g"
+          },
+          {
+            "name": "ground coriander",
+            "quantity": 2.0,
+            "unit": "g"
+          },
+          {
+            "name": "ground cumin",
+            "quantity": 1.0,
+            "unit": "g"
+          },
+          {
+            "name": "turmeric",
+            "quantity": 1.0,
+            "unit": "g"
+          },
+          {
+            "name": "cayenne",
+            "quantity": 0.5,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 4.0,
+            "unit": "g"
+          },
+          {
+            "name": "lemon",
+            "quantity": 5.0,
+            "unit": "ml"
+          }
+        ],
+        "route": "mcp_tool",
+        "action": "mcp_tool",
+        "target_servings": 3.0,
+        "requested_recipe": "Aloo Palak",
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "scale_recipe",
+        "tool_error": null,
+        "model_error": null,
+        "tool_arguments": {
+          "recipe_id": "aloo_palak",
+          "target_servings": 3
+        },
+        "tool_result": {
+          "recipe_id": "aloo_palak",
+          "title": "Aloo Palak (Spinach and Potatoes)",
+          "servings": 3,
+          "ingredients": [
+            {
+              "name": "spinach",
+              "quantity": 450.0,
+              "unit": "g"
+            },
+            {
+              "name": "potatoes",
+              "quantity": 250.0,
+              "unit": "g"
+            },
+            {
+              "name": "vegetable oil",
+              "quantity": 54.0,
+              "unit": "g"
+            },
+            {
+              "name": "cumin seeds",
+              "quantity": 2.0,
+              "unit": "g"
+            },
+            {
+              "name": "onion",
+              "quantity": 150.0,
+              "unit": "g"
+            },
+            {
+              "name": "green chili",
+              "quantity": 5.0,
+              "unit": "g"
+            },
+            {
+              "name": "garlic",
+              "quantity": 12.0,
+              "unit": "g"
+            },
+            {
+              "name": "ginger",
+              "quantity": 5.0,
+              "unit": "g"
+            },
+            {
+              "name": "tomatoes",
+              "quantity": 125.0,
+              "unit": "g"
+            },
+            {
+              "name": "ground coriander",
+              "quantity": 2.0,
+              "unit": "g"
+            },
+            {
+              "name": "ground cumin",
+              "quantity": 1.0,
+              "unit": "g"
+            },
+            {
+              "name": "turmeric",
+              "quantity": 1.0,
+              "unit": "g"
+            },
+            {
+              "name": "cayenne",
+              "quantity": 0.5,
+              "unit": "g"
+            },
+            {
+              "name": "salt",
+              "quantity": 4.0,
+              "unit": "g"
+            },
+            {
+              "name": "lemon",
+              "quantity": 5.0,
+              "unit": "ml"
+            }
+          ]
+        },
+        "answer": "Aloo Palak (Spinach and Potatoes) scaled to 3 servings\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.5 g cayenne\n- 4 g salt\n- 5 ml lemon",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 1265,
+          "completion_tokens": 84,
+          "latency_ms": 668.8,
+          "ttft_ms": null
+        }
+      }
+    ],
+    "mode": "openai/gpt-oss-20b",
+    "checks": {
+      "route_correct": false,
+      "selected_recipe_correct": true
+    },
+    "passed_checks": false
+  },
+  {
+    "id": "muneeb-02",
+    "author": "Muneeb",
+    "category": "lookup",
+    "history": [],
+    "user_input": "Which allergens does Sooji ka Halwa list?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "sooji_halwa"
+    ],
+    "reference": "The recipe lists milk and gluten.",
+    "turns": [
+      {
+        "question": "Which allergens does Sooji ka Halwa list?",
+        "request_question": "Which allergens does Sooji ka Halwa list?",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "The recipe lists milk and gluten as allergens.",
+        "last_source": "Recipe passages from Sooji ka Halwa (Semolina Pudding)\n- overview",
+        "selected_recipe_id": "sooji_halwa",
+        "selected_recipe_title": "Sooji ka Halwa (Semolina Pudding)",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "butter",
+            "quantity": 113,
+            "unit": "g"
+          },
+          {
+            "name": "semolina",
+            "quantity": 165,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 590,
+            "unit": "ml"
+          },
+          {
+            "name": "sugar",
+            "quantity": 150,
+            "unit": "g"
+          },
+          {
+            "name": "green cardamom",
+            "quantity": 1,
+            "unit": "g"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [
+          {
+            "text": "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+            "score": 0.731,
+            "recipe_id": "sooji_halwa",
+            "title": "Sooji ka Halwa (Semolina Pudding)",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom",
+            "score": 0.717,
+            "recipe_id": "sooji_halwa",
+            "title": "Sooji ka Halwa (Semolina Pudding)",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Substitutions for Sooji ka Halwa (Semolina Pudding):\n- Instead of butter use ghee. Toast the semolina in the same weight of ghee. Both fats are milk-derived.",
+            "score": 0.714,
+            "recipe_id": "sooji_halwa",
+            "title": "Sooji ka Halwa (Semolina Pudding)",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Sooji ka Halwa (Semolina Pudding):\n1. Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.\n2. Meanwhile crack the cardamom pods and heat them with the water and sugar until dissolved.\n3. Gradually stir the hot syrup into the toasted semolina, taking care with splashes. Stir over low heat for 3 to 4 minutes until thick. Lift out the pods before serving.",
+            "score": 0.68,
+            "recipe_id": "sooji_halwa",
+            "title": "Sooji ka Halwa (Semolina Pudding)",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "generation_chunks": [
+          {
+            "text": "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+            "score": 0.731,
+            "recipe_id": "sooji_halwa",
+            "title": "Sooji ka Halwa (Semolina Pudding)",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom",
+            "score": 0.717,
+            "recipe_id": "sooji_halwa",
+            "title": "Sooji ka Halwa (Semolina Pudding)",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Substitutions for Sooji ka Halwa (Semolina Pudding):\n- Instead of butter use ghee. Toast the semolina in the same weight of ghee. Both fats are milk-derived.",
+            "score": 0.714,
+            "recipe_id": "sooji_halwa",
+            "title": "Sooji ka Halwa (Semolina Pudding)",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Sooji ka Halwa (Semolina Pudding):\n1. Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.\n2. Meanwhile crack the cardamom pods and heat them with the water and sugar until dissolved.\n3. Gradually stir the hot syrup into the toasted semolina, taking care with splashes. Stir over low heat for 3 to 4 minutes until thick. Lift out the pods before serving.",
+            "score": 0.68,
+            "recipe_id": "sooji_halwa",
+            "title": "Sooji ka Halwa (Semolina Pudding)",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "The recipe lists milk and gluten as allergens.",
+        "telemetry": {
+          "groq_calls": 2,
+          "prompt_tokens": 1893,
+          "completion_tokens": 109,
+          "latency_ms": 2687.6,
+          "ttft_ms": null
+        }
+      }
+    ],
+    "mode": "openai/gpt-oss-20b",
+    "checks": {
+      "route_correct": true,
+      "selected_recipe_correct": true
+    },
+    "passed_checks": true
+  },
+  {
+    "id": "muneeb-04",
+    "author": "Muneeb",
+    "category": "substitution",
+    "history": [],
+    "user_input": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "mint_raita"
+    ],
+    "reference": "Use 1 g ground cumin and skip toasting and grinding the seeds.",
+    "turns": [
+      {
+        "question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "request_question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Use 1 g of ground cumin and skip the toasting and grinding steps.",
+        "last_source": "Recipe passages from Mint Raita\n- substitutions\n- steps",
+        "selected_recipe_id": "mint_raita",
+        "selected_recipe_title": "Mint Raita",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "cumin seeds",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "cilantro",
+            "quantity": 8,
+            "unit": "g"
+          },
+          {
+            "name": "mint",
+            "quantity": 5,
+            "unit": "g"
+          },
+          {
+            "name": "green chili",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "garlic",
+            "quantity": 2,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 1.5,
+            "unit": "g"
+          },
+          {
+            "name": "lemon",
+            "quantity": 7.5,
+            "unit": "ml"
+          },
+          {
+            "name": "plain yogurt",
+            "quantity": 185,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 45,
+            "unit": "ml"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.802,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "generation_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.802,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Use 1 g of ground cumin and skip the toasting and grinding steps.",
+        "telemetry": {
+          "groq_calls": 2,
+          "prompt_tokens": 1876,
+          "completion_tokens": 171,
+          "latency_ms": 672.5,
+          "ttft_ms": null
+        }
+      }
+    ],
+    "mode": "openai/gpt-oss-20b",
+    "checks": {
+      "route_correct": true,
+      "selected_recipe_correct": true
+    },
+    "passed_checks": true
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "id": "seekh_kebab",
+  "title": "Beef Seekh Kebab",
+  "cuisine": "Pakistani",
+  "servings": 5,
+  "cooking_time_min": 80,
+  "calories_per_serving": 270,
+  "dietary_tags": [
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "minced beef",
+      "quantity": 454,
+      "unit": "g"
+    },
+    {
+      "name": "coriander seeds",
+      "quantity": 4,
+      "unit": "g"
+    },
+    {
+      "name": "cumin seeds",
+      "quantity": 4,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 60,
+      "unit": "g"
+    },
+    {
+      "name": "green chili",
+      "quantity": 12,
+      "unit": "g"
+    },
+    {
+      "name": "cilantro",
+      "quantity": 8,
+      "unit": "g"
+    },
+    {
+      "name": "mint",
+      "quantity": 3,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 5,
+      "unit": "g"
+    },
+    {
+      "name": "garlic",
+      "quantity": 9,
+      "unit": "g"
+    },
+    {
+      "name": "ginger",
+      "quantity": 6,
+      "unit": "g"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "chili flakes",
+      "quantity": 1,
+      "unit": "g"
+    },
+    {
+      "name": "garam masala",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 14,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Toast the coriander and cumin for 2 minutes and grind them. Finely chop the onion, chili and herbs, then squeeze out their liquid.",
+    "Work the aromatics, remaining spices and salt into the beef for 3 minutes until the mixture holds together. Refrigerate for 30 minutes.",
+    "Shape ten equal portions around skewers. Sear in a lightly oiled pan in batches, turning to brown all sides, until the centre reaches 71 °C."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "minced beef",
+      "substitute": "minced lamb",
+      "note": "Use the same weight of similarly fatty lamb. Keep the ten-kebab yield."
+    }
+  ]
+}

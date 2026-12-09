@@ -1,0 +1,194 @@
+[
+  {
+    "strategy": "fixed",
+    "recipe_id": "aloo_anday",
+    "section": "ingredients",
+    "fact": "- 1.5 g turmeric"
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "aloo_palak",
+    "section": "ingredients",
+    "fact": "- 0.5 g cayenne"
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "begova_corba",
+    "section": "ingredients",
+    "fact": "- 0.5 tsp black pepper"
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "bosanski_lonac",
+    "section": "steps",
+    "fact": "1. Cut the beef and lamb into large pieces of 4 to 5 cm."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "bosnian_grah",
+    "section": "steps",
+    "fact": "1. Soak the dried white beans in cold water overnight, then drain and rinse them."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "cevapi",
+    "section": "steps",
+    "fact": "1. Dissolve the baking soda in the cold water."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "chapati",
+    "section": "steps",
+    "fact": "1. Combine the atta and salt, gradually working in the water. Knead for about 8 minutes until smooth."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "chicken_karahi",
+    "section": "steps",
+    "fact": "1. Brown the chopped onion in the oil for 5 minutes. Add garlic, half the ginger and half the chilies for a minute."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "flan_de_dulce_de_leche",
+    "section": "steps",
+    "fact": "1. Heat 60 g of the sugar with the water in a small pot until it makes an amber caramel."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "guiso_de_lentejas",
+    "section": "steps",
+    "fact": "1. Rinse the lentils and parboil them until they begin to soften, using part of the water."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "guiso_de_lentejas",
+    "section": "substitutions",
+    "fact": "- Instead of tomatoes use canned tomatoes. Use about 125 g crushed tomatoes for one fresh tomato."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "kachumber",
+    "section": "steps",
+    "fact": "1. Dice the tomato, cucumber and onion finely and chop the cilantro."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "lasagne_alla_bolognese",
+    "section": "ingredients",
+    "fact": "- 1.15 l milk"
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "lasagne_alla_bolognese",
+    "section": "steps",
+    "fact": "7. Finish with ragù, béchamel, Parmigiano and a few flakes of the remaining butter. Bake at 180 °C for 25 to 30 minutes and rest 5 minutes before serving."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "matar_pulao",
+    "section": "ingredients",
+    "fact": "- 0.2 g bay leaf"
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "matar_pulao",
+    "section": "substitutions",
+    "fact": "- Instead of vegetable oil use butter. Replace part of the oil with butter for a richer pilaf. This introduces milk."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "milanesa_napolitana",
+    "section": "steps",
+    "fact": "1. Simmer the crushed tomatoes with garlic powder, pepper and salt for 10 to 15 minutes, until the sauce thickens."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "milanesa_napolitana",
+    "section": "substitutions",
+    "fact": "- Instead of mozzarella use cremoso cheese. Use the same weight of a mild melting cheese. It still contains milk."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "minestrone",
+    "section": "steps",
+    "fact": "1. Heat the olive oil in a large pot and cook the chopped onion, diced carrots and diced celery stalks over medium heat for 8 minutes."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "pastel_de_papa",
+    "section": "ingredients",
+    "fact": "- 0.5 tsp chili flakes"
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "pizza_margherita",
+    "section": "steps",
+    "fact": "1. Dissolve the fresh yeast in the water, add a tenth of the flour, then the salt, then the rest of the flour little by little."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "pizza_margherita",
+    "section": "steps",
+    "fact": "7. Spread the tomato, add mozzarella, a little grated cheese, basil leaves and a drizzle of olive oil, and bake for 6 to 8 minutes until the rim is puffed and spotted. (A wood-fired oven at about 430 °C needs only 60 to 90 seconds.)"
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "provoleta",
+    "section": "steps",
+    "fact": "1. Cut a firm wheel of provolone into four slices about 2 cm thick."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "risotto_ai_funghi",
+    "section": "steps",
+    "fact": "1. Soak the dried porcini in 200 ml warm water for 20 minutes. Chop them and add the strained soaking water to the stock."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "sarma",
+    "section": "steps",
+    "fact": "1. Separate the leaves of the sour cabbage head and cut away the thick part of each vein. If the leaves are very salty, rinse them in cold water."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "seekh_kebab",
+    "section": "steps",
+    "fact": "1. Toast the coriander and cumin for 2 minutes and grind them. Finely chop the onion, chili and herbs, then squeeze out their liquid."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "spaghetti_aglio_olio",
+    "section": "steps",
+    "fact": "1. Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "spaghetti_aglio_olio",
+    "section": "substitutions",
+    "fact": "- Instead of spaghetti use gluten-free spaghetti. Makes the dish gluten-free; check the cooking time on the pack."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "spaghetti_carbonara",
+    "section": "steps",
+    "fact": "1. Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of the pasta water."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "tandoori_chicken",
+    "section": "ingredients",
+    "fact": "- 0.5 g cayenne"
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "tiramisu",
+    "section": "steps",
+    "fact": "1. Make the espresso and let it cool to room temperature."
+  },
+  {
+    "strategy": "fixed",
+    "recipe_id": "tortas_fritas",
+    "section": "substitutions",
+    "fact": "- Instead of pork lard use vegetable oil. Use an equal weight of neutral oil in the dough, separate from the oil used for frying."
+  }
+]

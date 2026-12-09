@@ -1,0 +1,291 @@
+{
+  "annotation": "Frozen AI-assisted route and yield labels. Independent review pending.",
+  "rows": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "id": "intent-01",
+      "question": "My fridge has cauliflower and potatoes. Any dinner ideas from what I have?",
+      "context": null,
+      "expected_route": "pantry",
+      "expected_servings": null,
+      "decision": {
+        "route": "pantry",
+        "target_servings": null,
+        "recipe_name": null,
+        "conversion": null,
+        "conversation_intent": null
+      },
+      "schema_valid": true,
+      "route_correct": true,
+      "target_servings_correct": null,
+      "clarification_needed": false,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": 1265,
+        "completion_tokens": 66,
+        "latency_ms": 506.8,
+        "ttft_ms": null
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "id": "intent-02",
+      "question": "I settled on that one. What do I need to do after kneading?",
+      "context": "Chapati",
+      "expected_route": "recipe_steps",
+      "expected_servings": null,
+      "decision": {
+        "route": "recipe_steps",
+        "target_servings": null,
+        "recipe_name": null,
+        "conversion": null,
+        "conversation_intent": null
+      },
+      "schema_valid": true,
+      "route_correct": true,
+      "target_servings_correct": null,
+      "clarification_needed": false,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": 1268,
+        "completion_tokens": 172,
+        "latency_ms": 602.7,
+        "ttft_ms": null
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "id": "intent-03",
+      "question": "Three extra guests are coming. Can you make this recipe for seven people?",
+      "context": "Bosnian Grah",
+      "expected_route": "mcp_tool",
+      "expected_servings": 7,
+      "decision": {
+        "route": "mcp_tool",
+        "target_servings": 7.0,
+        "recipe_name": "Bosnian Grah",
+        "conversion": null,
+        "conversation_intent": null
+      },
+      "schema_valid": true,
+      "route_correct": true,
+      "target_servings_correct": true,
+      "clarification_needed": false,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": 1269,
+        "completion_tokens": 97,
+        "latency_ms": 247.9,
+        "ttft_ms": null
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "id": "intent-04",
+      "question": "Could you express the amount of milk in litres instead?",
+      "context": "Sweet Lassi",
+      "expected_route": "convert_units",
+      "expected_servings": null,
+      "decision": {
+        "route": "convert_units",
+        "target_servings": null,
+        "recipe_name": null,
+        "conversion": {
+          "ingredient_name": "milk",
+          "amount": null,
+          "from_unit": null,
+          "to_unit": "l"
+        },
+        "conversation_intent": null
+      },
+      "schema_valid": true,
+      "route_correct": true,
+      "target_servings_correct": null,
+      "clarification_needed": false,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": 1264,
+        "completion_tokens": 89,
+        "latency_ms": 246.4,
+        "ttft_ms": null
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "id": "intent-05",
+      "question": "I only have ground spice instead of the whole seeds. What can I swap in?",
+      "context": "Mint Raita",
+      "expected_route": "retrieval",
+      "expected_servings": null,
+      "decision": {
+        "route": "retrieval",
+        "target_servings": null,
+        "recipe_name": null,
+        "conversion": null,
+        "conversation_intent": null
+      },
+      "schema_valid": true,
+      "route_correct": true,
+      "target_servings_correct": null,
+      "clarification_needed": false,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": 1270,
+        "completion_tokens": 79,
+        "latency_ms": 229.1,
+        "ttft_ms": null
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "id": "intent-06",
+      "question": "Could you tell me what this app is able to help with?",
+      "context": null,
+      "expected_route": "conversation",
+      "expected_servings": null,
+      "decision": {
+        "route": "conversation",
+        "target_servings": null,
+        "recipe_name": null,
+        "conversion": null,
+        "conversation_intent": "help"
+      },
+      "schema_valid": true,
+      "route_correct": true,
+      "target_servings_correct": null,
+      "clarification_needed": false,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": 1263,
+        "completion_tokens": 81,
+        "latency_ms": 516.2,
+        "ttft_ms": null
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "id": "intent-07",
+      "question": "Can you increase the batch? I'm still waiting for the guest count.",
+      "context": "Chapati",
+      "expected_route": "mcp_tool",
+      "expected_servings": null,
+      "schema_valid": false,
+      "error": "RateLimitError",
+      "status": 429,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "latency_ms": 10217.6,
+        "ttft_ms": null
+      }
+    },
+    {
+      "model": "allam-2-7b",
+      "id": "intent-01",
+      "question": "My fridge has cauliflower and potatoes. Any dinner ideas from what I have?",
+      "context": null,
+      "expected_route": "pantry",
+      "expected_servings": null,
+      "schema_valid": false,
+      "error": "OutputParserException",
+      "status": null,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": 1578,
+        "completion_tokens": 104,
+        "latency_ms": 356.3,
+        "ttft_ms": null
+      }
+    },
+    {
+      "model": "allam-2-7b",
+      "id": "intent-02",
+      "question": "I settled on that one. What do I need to do after kneading?",
+      "context": "Chapati",
+      "expected_route": "recipe_steps",
+      "expected_servings": null,
+      "schema_valid": false,
+      "error": "OutputParserException",
+      "status": null,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": 1578,
+        "completion_tokens": 119,
+        "latency_ms": 291.8,
+        "ttft_ms": null
+      }
+    },
+    {
+      "model": "allam-2-7b",
+      "id": "intent-03",
+      "question": "Three extra guests are coming. Can you make this recipe for seven people?",
+      "context": "Bosnian Grah",
+      "expected_route": "mcp_tool",
+      "expected_servings": 7,
+      "schema_valid": false,
+      "error": "OutputParserException",
+      "status": null,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": 1581,
+        "completion_tokens": 128,
+        "latency_ms": 308.8,
+        "ttft_ms": null
+      }
+    },
+    {
+      "model": "allam-2-7b",
+      "id": "intent-04",
+      "question": "Could you express the amount of milk in litres instead?",
+      "context": "Sweet Lassi",
+      "expected_route": "convert_units",
+      "expected_servings": null,
+      "schema_valid": false,
+      "error": "RateLimitError",
+      "status": 429,
+      "telemetry": {
+        "groq_calls": 1,
+        "model_call_count": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "latency_ms": 89.9,
+        "ttft_ms": null
+      }
+    }
+  ],
+  "summary": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "attempted": 7,
+      "schema_valid": 6,
+      "model_route_correct": 6,
+      "status_counts": {
+        "ok": 6,
+        "RateLimitError": 1
+      },
+      "median_wall_ms": 506.8
+    },
+    {
+      "model": "allam-2-7b",
+      "attempted": 4,
+      "schema_valid": 0,
+      "model_route_correct": 0,
+      "status_counts": {
+        "OutputParserException": 3,
+        "RateLimitError": 1
+      },
+      "median_wall_ms": 300.3
+    }
+  ]
+}

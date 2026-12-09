@@ -1,0 +1,2 @@
+preset,router,answerer,id,repeat,route_correct,selected_recipe_correct,numeric_correct,remembered_batch,reference_fragments_present,pantry_results_within_limit,passed_checks,generation_outcome,latency_ms
+alternate,groq:allam-2-7b,groq:qwen/qwen3.8-27b,muneeb-04,1,True,True,,,True,,True,validated and cited,3796.2

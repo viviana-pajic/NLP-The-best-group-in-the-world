@@ -1,0 +1,1492 @@
+[
+  {
+    "id": "r01",
+    "question": "Can frozen chopped greens replace the fresh leaves in the spinach-and-potato curry, and what should I do first?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 293,
+    "retrieval_ms": 28.1,
+    "timing_components": {
+      "vector search": 28.1
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "frozen chopped spinach": true,
+      "thaw and drain": true
+    },
+    "hits": [
+      {
+        "text": "Substitutions for Aloo Palak (Spinach and Potatoes):\n- Instead of spinach use frozen chopped spinach. Thaw and drain before frying. Cook off excess moisture before folding in the potatoes.",
+        "score": 0.803,
+        "recipe_id": "aloo_palak",
+        "title": "Aloo Palak (Spinach and Potatoes)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Aloo Palak (Spinach and Potatoes):\n1. Boil the diced potato until tender, about 12 minutes, and drain. Finely chop the spinach.\n2. While the potato cooks, heat oil and cumin seeds and fry the onion for 6 minutes. Add the crushed garlic, ginger and slit chili.\n3. Stir in the chopped tomato, ground spices and salt. Cook for 3 minutes, then fry the spinach until the excess liquid evaporates, about 10 minutes.\n4. Fold the potato into the spinach and finish with lemon juice.",
+        "score": 0.752,
+        "recipe_id": "aloo_palak",
+        "title": "Aloo Palak (Spinach and Potatoes)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Bhindi Masala (Fresh Okra Curry):\n- Instead of onion use red onion. Use the same weight, thinly sliced.",
+        "score": 0.733,
+        "recipe_id": "bhindi_masala",
+        "title": "Bhindi Masala (Fresh Okra Curry)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Aloo Anday ki Bhujia (Potatoes and Eggs):\n1. Fry the cumin seeds and chopped onion in oil for 8 minutes. Add the chopped tomato, small potato cubes, spice powders and half the salt.\n2. Cover and cook gently for around 20 minutes, stirring occasionally, until the potato is tender.\n3. Beat the eggs with chopped chili, cilantro and remaining salt. Turn up the heat and stir the egg mixture through the potato until set, about 3 minutes.",
+        "score": 0.727,
+        "recipe_id": "aloo_anday",
+        "title": "Aloo Anday ki Bhujia (Potatoes and Eggs)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "aloo_palak",
+        "substitutions"
+      ],
+      [
+        "aloo_palak",
+        "steps"
+      ],
+      [
+        "bhindi_masala",
+        "substitutions"
+      ],
+      [
+        "aloo_anday",
+        "steps"
+      ],
+      [
+        "aloo_palak",
+        "ingredients"
+      ],
+      [
+        "aloo_gobi",
+        "steps"
+      ],
+      [
+        "aloo_palak",
+        "overview"
+      ],
+      [
+        "minestrone",
+        "substitutions"
+      ],
+      [
+        "chicken_karahi",
+        "substitutions"
+      ],
+      [
+        "sarma",
+        "substitutions"
+      ]
+    ]
+  },
+  {
+    "id": "r02",
+    "question": "Find a raw cucumber and tomato side with no animal ingredients, ready in ten minutes or less.",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 216,
+    "retrieval_ms": 30.7,
+    "timing_components": {
+      "vector search": 30.7
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "cucumber": true,
+      "tomatoes": true,
+      "vegan": true
+    },
+    "hits": [
+      {
+        "text": "Ingredients for Kachumber Salad (serves 4):\n- 120 g tomatoes\n- 120 g cucumber\n- 35 g onion\n- 4 g cilantro\n- 10 ml lemon juice\n- 1.5 g salt\n- 0.5 g black pepper",
+        "score": 0.727,
+        "recipe_id": "kachumber",
+        "title": "Kachumber Salad",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Kachumber Salad:\n1. Dice the tomato, cucumber and onion finely and chop the cilantro.\n2. Toss with the lemon juice, salt and black pepper just before serving.",
+        "score": 0.717,
+        "recipe_id": "kachumber",
+        "title": "Kachumber Salad",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Kachumber Salad. Pakistani dish. Serves 4. Cooking time: 5 minutes. About 10 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+        "score": 0.711,
+        "recipe_id": "kachumber",
+        "title": "Kachumber Salad",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Ensalada Criolla (Argentinian Chopped Salad) (serves 4):\n- 2 piece tomatoes\n- 1 piece onion\n- 2 piece bell pepper\n- 15 ml apple cider vinegar\n- 30 ml olive oil\n- 0.5 tsp salt\n- 0.25 tsp black pepper",
+        "score": 0.691,
+        "recipe_id": "ensalada_criolla",
+        "title": "Ensalada Criolla (Argentinian Chopped Salad)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "kachumber",
+        "ingredients"
+      ],
+      [
+        "kachumber",
+        "steps"
+      ],
+      [
+        "kachumber",
+        "overview"
+      ],
+      [
+        "ensalada_criolla",
+        "ingredients"
+      ],
+      [
+        "ensalada_criolla",
+        "overview"
+      ],
+      [
+        "ensalada_criolla",
+        "steps"
+      ],
+      [
+        "kachumber",
+        "substitutions"
+      ],
+      [
+        "ensalada_criolla",
+        "substitutions"
+      ]
+    ]
+  },
+  {
+    "id": "r03",
+    "question": "For a foamy chilled yoghurt drink, what should already be in the freezer and how long is preparation?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 0.5,
+    "any_answer_passage": 1,
+    "complete_evidence": 0,
+    "context_tokens": 275,
+    "retrieval_ms": 32.0,
+    "timing_components": {
+      "vector search": 32.0
+    },
+    "diagnosis": "candidate pool lacks supporting facts",
+    "facts_found": {
+      "100 g.*ice": true,
+      "cooking time: 5 minutes": false
+    },
+    "hits": [
+      {
+        "text": "Steps for Sweet Lassi:\n1. Have 100 g of ready-made ice cubes on hand. The five-minute preparation starts with the ice ready.\n2. Blend the ice, yogurt, milk, sugar and liquid whipping cream on high for about a minute until foamy. Divide between two glasses.",
+        "score": 0.766,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Beef Seekh Kebab:\n1. Toast the coriander and cumin for 2 minutes and grind them. Finely chop the onion, chili and herbs, then squeeze out their liquid.\n2. Work the aromatics, remaining spices and salt into the beef for 3 minutes until the mixture holds together. Refrigerate for 30 minutes.\n3. Shape ten equal portions around skewers. Sear in a lightly oiled pan in batches, turning to brown all sides, until the centre reaches 71 °C.",
+        "score": 0.713,
+        "recipe_id": "seekh_kebab",
+        "title": "Beef Seekh Kebab",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+        "score": 0.71,
+        "recipe_id": "mint_raita",
+        "title": "Mint Raita",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Sweet Lassi (serves 2):\n- 365 g plain yogurt\n- 180 ml milk\n- 100 g ice cubes\n- 58 g sugar\n- 45 ml liquid whipping cream",
+        "score": 0.693,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "sweet_lassi",
+        "steps"
+      ],
+      [
+        "seekh_kebab",
+        "steps"
+      ],
+      [
+        "mint_raita",
+        "steps"
+      ],
+      [
+        "sweet_lassi",
+        "ingredients"
+      ],
+      [
+        "mint_raita",
+        "ingredients"
+      ],
+      [
+        "burek",
+        "ingredients"
+      ],
+      [
+        "burek",
+        "steps"
+      ],
+      [
+        "tiramisu",
+        "steps"
+      ],
+      [
+        "sooji_halwa",
+        "steps"
+      ],
+      [
+        "chicken_karahi",
+        "steps"
+      ]
+    ]
+  },
+  {
+    "id": "r04",
+    "question": "In the yoghurt sauce with fresh mint, how do I avoid grinding whole cumin?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 279,
+    "retrieval_ms": 25.3,
+    "timing_components": {
+      "vector search": 25.3
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "1 g ground cumin": true,
+      "skip toasting and grinding": true
+    },
+    "hits": [
+      {
+        "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+        "score": 0.81,
+        "recipe_id": "mint_raita",
+        "title": "Mint Raita",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+        "score": 0.76,
+        "recipe_id": "mint_raita",
+        "title": "Mint Raita",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+        "score": 0.73,
+        "recipe_id": "mint_raita",
+        "title": "Mint Raita",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Beef Seekh Kebab:\n1. Toast the coriander and cumin for 2 minutes and grind them. Finely chop the onion, chili and herbs, then squeeze out their liquid.\n2. Work the aromatics, remaining spices and salt into the beef for 3 minutes until the mixture holds together. Refrigerate for 30 minutes.\n3. Shape ten equal portions around skewers. Sear in a lightly oiled pan in batches, turning to brown all sides, until the centre reaches 71 °C.",
+        "score": 0.727,
+        "recipe_id": "seekh_kebab",
+        "title": "Beef Seekh Kebab",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "mint_raita",
+        "steps"
+      ],
+      [
+        "mint_raita",
+        "substitutions"
+      ],
+      [
+        "mint_raita",
+        "ingredients"
+      ],
+      [
+        "seekh_kebab",
+        "steps"
+      ],
+      [
+        "aloo_anday",
+        "steps"
+      ],
+      [
+        "masoor_dal",
+        "steps"
+      ],
+      [
+        "punjene_paprike",
+        "steps"
+      ],
+      [
+        "aloo_palak",
+        "steps"
+      ],
+      [
+        "aloo_palak",
+        "ingredients"
+      ],
+      [
+        "sweet_lassi",
+        "steps"
+      ]
+    ]
+  },
+  {
+    "id": "r05",
+    "question": "My atta ran out. Can I blend two flours for the dry-skillet flatbread, and in what amounts?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 263,
+    "retrieval_ms": 28.3,
+    "timing_components": {
+      "vector search": 28.3
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "196 g white whole wheat flour": true,
+      "84 g plain flour": true
+    },
+    "hits": [
+      {
+        "text": "Substitutions for Chapati (Whole Wheat Roti):\n- Instead of atta flour use white whole wheat flour and plain flour. For 280 g atta, mix 196 g white whole wheat flour and 84 g plain flour. Adjust water as the dough forms.",
+        "score": 0.809,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Chapati (Whole Wheat Roti) (serves 5):\n- 280 g atta flour\n- 1.5 g salt\n- 227 ml water",
+        "score": 0.758,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Chapati (Whole Wheat Roti):\n1. Combine the atta and salt, gradually working in the water. Knead for about 8 minutes until smooth.\n2. Cover for 10 to 15 minutes. Divide into five balls and roll each into a thin circle, dusting lightly as needed.\n3. Cook on a hot dry griddle. Turn as soon as the surface sets, then turn again once brown spots form. Press the edges lightly to help the bread puff.\n4. Wrap the finished rounds in a clean cloth while cooking the rest.",
+        "score": 0.754,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Faina (Buenos Aires Chickpea Flatbread) (serves 8):\n- 250 g chickpea flour\n- 750 ml water\n- 60 ml olive oil\n- 1 tsp salt\n- 1 g black pepper",
+        "score": 0.746,
+        "recipe_id": "faina",
+        "title": "Faina (Buenos Aires Chickpea Flatbread)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "chapati",
+        "substitutions"
+      ],
+      [
+        "chapati",
+        "ingredients"
+      ],
+      [
+        "chapati",
+        "steps"
+      ],
+      [
+        "faina",
+        "ingredients"
+      ],
+      [
+        "faina",
+        "steps"
+      ],
+      [
+        "tomatican_cuyano",
+        "substitutions"
+      ],
+      [
+        "empanadas_saltenas",
+        "ingredients"
+      ],
+      [
+        "tomatican_cuyano",
+        "ingredients"
+      ],
+      [
+        "empanadas_saltenas",
+        "steps"
+      ],
+      [
+        "panqueques_con_dulce_de_leche",
+        "ingredients"
+      ]
+    ]
+  },
+  {
+    "id": "r06",
+    "question": "Bhndi msala: how should I prepare the okra pods before the first fry?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 513,
+    "retrieval_ms": 24.3,
+    "timing_components": {
+      "vector search": 24.3
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "dry the washed okra": true,
+      "trim and slice": true
+    },
+    "hits": [
+      {
+        "text": "Steps for Bhindi Masala (Fresh Okra Curry):\n1. Dry the washed okra thoroughly, trim and slice into short rounds. Salt lightly.\n2. Fry in two batches for 4 to 5 minutes each using two thirds of the oil. Lift the browned okra from the pan.\n3. In the remaining oil brown the sliced onion for 10 minutes. Add garlic and ginger, followed by tomato, the remaining salt and spices.\n4. Cook the tomato for 3 minutes, then fold in the okra and sliced chili. Heat through for a few minutes and add lemon juice.",
+        "score": 0.822,
+        "recipe_id": "bhindi_masala",
+        "title": "Bhindi Masala (Fresh Okra Curry)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Begova Čorba (Bey's Chicken and Okra Soup):\n1. Put the chicken thighs and drumsticks in a pot with the water, bring to the boil and skim the foam.\n2. Add the whole carrots, celery root and parsley root and the salt and simmer for 45 minutes.\n3. Meanwhile soak the dried okra for 20 minutes in warm water with the juice of half the lemon, then cook it in fresh salted water for 15 minutes and drain.\n4. Take out the chicken and vegetables. Remove the skin and bones, shred the meat and dice the vegetables.\n5. Melt the butter in a pan, stir in the flour for 2 minutes, whisk in two ladles of broth and stir this back into the soup.\n6. Add the chicken, vegetables and okra and simmer for 10 minutes. Take the pot off the heat.\n7. Whisk the 2 egg yolks with the sour cream and a ladle of hot soup, then stir it into the soup. Do not let it boil again.\n8. Season with black pepper and the remaining lemon juice and serve sprinkled with chopped parsley.",
+        "score": 0.774,
+        "recipe_id": "begova_corba",
+        "title": "Begova Čorba (Bey's Chicken and Okra Soup)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Bhindi Masala (Fresh Okra Curry) (serves 4):\n- 454 g fresh okra\n- 75 g vegetable oil\n- 180 g onion\n- 8 g garlic\n- 4 g ginger\n- 240 g tomatoes\n- 5 g salt\n- 2 g cumin seeds\n- 2 g ground coriander\n- 2 g ground cumin\n- 1.5 g turmeric\n- 0.5 g cayenne\n- 4 g green chili\n- 2.5 ml lemon juice",
+        "score": 0.772,
+        "recipe_id": "bhindi_masala",
+        "title": "Bhindi Masala (Fresh Okra Curry)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Bhindi Masala (Fresh Okra Curry):\n- Instead of onion use red onion. Use the same weight, thinly sliced.",
+        "score": 0.757,
+        "recipe_id": "bhindi_masala",
+        "title": "Bhindi Masala (Fresh Okra Curry)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "bhindi_masala",
+        "steps"
+      ],
+      [
+        "begova_corba",
+        "steps"
+      ],
+      [
+        "bhindi_masala",
+        "ingredients"
+      ],
+      [
+        "bhindi_masala",
+        "substitutions"
+      ],
+      [
+        "bhindi_masala",
+        "overview"
+      ],
+      [
+        "begova_corba",
+        "substitutions"
+      ],
+      [
+        "aloo_anday",
+        "steps"
+      ],
+      [
+        "begova_corba",
+        "ingredients"
+      ],
+      [
+        "chicken_karahi",
+        "steps"
+      ],
+      [
+        "humita_en_olla",
+        "steps"
+      ]
+    ]
+  },
+  {
+    "id": "r07",
+    "question": "When should I fluff the pea-and-basmati dish, and how long does it need covered on low?",
+    "hit_at_1": 0,
+    "recipe_recall_at_4": 0.0,
+    "reciprocal_rank": 0,
+    "fact_coverage": 0.0,
+    "any_answer_passage": 0,
+    "complete_evidence": 0,
+    "context_tokens": 243,
+    "retrieval_ms": 28.7,
+    "timing_components": {
+      "vector search": 28.7
+    },
+    "diagnosis": "top-four recipe miss",
+    "facts_found": {
+      "cook on low for 15 minutes": false,
+      "rest off the heat for 10 minutes": false
+    },
+    "hits": [
+      {
+        "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+        "score": 0.735,
+        "recipe_id": "mint_raita",
+        "title": "Mint Raita",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Sweet Lassi. Pakistani dish. Serves 2. Cooking time: 5 minutes. About 350 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+        "score": 0.732,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+        "score": 0.731,
+        "recipe_id": "sooji_halwa",
+        "title": "Sooji ka Halwa (Semolina Pudding)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Chapati (Whole Wheat Roti):\n1. Combine the atta and salt, gradually working in the water. Knead for about 8 minutes until smooth.\n2. Cover for 10 to 15 minutes. Divide into five balls and roll each into a thin circle, dusting lightly as needed.\n3. Cook on a hot dry griddle. Turn as soon as the surface sets, then turn again once brown spots form. Press the edges lightly to help the bread puff.\n4. Wrap the finished rounds in a clean cloth while cooking the rest.",
+        "score": 0.729,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "mint_raita",
+        "overview"
+      ],
+      [
+        "sweet_lassi",
+        "overview"
+      ],
+      [
+        "sooji_halwa",
+        "overview"
+      ],
+      [
+        "chapati",
+        "steps"
+      ],
+      [
+        "chapati",
+        "overview"
+      ],
+      [
+        "aloo_palak",
+        "overview"
+      ],
+      [
+        "aloo_palak",
+        "steps"
+      ],
+      [
+        "aloo_anday",
+        "overview"
+      ],
+      [
+        "matar_pulao",
+        "steps"
+      ],
+      [
+        "minestrone",
+        "substitutions"
+      ]
+    ]
+  },
+  {
+    "id": "r08",
+    "question": "Can clarified butter replace butter in the wheat-semolina pudding if I want to avoid dairy?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 195,
+    "retrieval_ms": 27.3,
+    "timing_components": {
+      "vector search": 27.3
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "ghee": true,
+      "both fats are milk-derived": true
+    },
+    "hits": [
+      {
+        "text": "Substitutions for Sooji ka Halwa (Semolina Pudding):\n- Instead of butter use ghee. Toast the semolina in the same weight of ghee. Both fats are milk-derived.",
+        "score": 0.778,
+        "recipe_id": "sooji_halwa",
+        "title": "Sooji ka Halwa (Semolina Pudding)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.",
+        "score": 0.737,
+        "recipe_id": "masoor_dal",
+        "title": "Masoor Dal (Split Red Lentils)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Tufahije (Walnut-Stuffed Poached Apples):\n- Instead of walnuts use hazelnuts. Use the same amount of ground hazelnuts; still a tree-nut allergen.\n- Instead of whipped cream use coconut whipped cream. Makes the dessert dairy-free and vegan.",
+        "score": 0.73,
+        "recipe_id": "tufahije",
+        "title": "Tufahije (Walnut-Stuffed Poached Apples)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom",
+        "score": 0.728,
+        "recipe_id": "sooji_halwa",
+        "title": "Sooji ka Halwa (Semolina Pudding)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "sooji_halwa",
+        "substitutions"
+      ],
+      [
+        "masoor_dal",
+        "substitutions"
+      ],
+      [
+        "tufahije",
+        "substitutions"
+      ],
+      [
+        "sooji_halwa",
+        "ingredients"
+      ],
+      [
+        "sweet_lassi",
+        "substitutions"
+      ],
+      [
+        "tiramisu",
+        "substitutions"
+      ],
+      [
+        "humita_en_olla",
+        "substitutions"
+      ],
+      [
+        "chipa",
+        "substitutions"
+      ],
+      [
+        "locro_argentino",
+        "substitutions"
+      ],
+      [
+        "matar_pulao",
+        "substitutions"
+      ]
+    ]
+  },
+  {
+    "id": "r09",
+    "question": "Which quick South Asian hot drink uses loose black tea and strained cardamom?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 221,
+    "retrieval_ms": 24.7,
+    "timing_components": {
+      "vector search": 24.7
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "black tea leaves": true,
+      "strain into two cups": true
+    },
+    "hits": [
+      {
+        "text": "Ingredients for Doodh Chai (Pakistani Milk Tea) (serves 2):\n- 295 ml water\n- 240 ml milk\n- 3 g black tea leaves\n- 0.4 g green cardamom\n- 8 g sugar",
+        "score": 0.708,
+        "recipe_id": "doodh_chai",
+        "title": "Doodh Chai (Pakistani Milk Tea)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Doodh Chai (Pakistani Milk Tea):\n1. Bring the water to a boil with the lightly crushed cardamom. Add the loose tea and simmer for 2 minutes.\n2. Pour in the milk. Watch as it rises, lower the heat and simmer for 3 to 5 minutes.\n3. Strain into two cups and stir in the sugar.",
+        "score": 0.706,
+        "recipe_id": "doodh_chai",
+        "title": "Doodh Chai (Pakistani Milk Tea)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Doodh Chai (Pakistani Milk Tea). Pakistani dish. Serves 2. Cooking time: 10 minutes. About 90 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+        "score": 0.676,
+        "recipe_id": "doodh_chai",
+        "title": "Doodh Chai (Pakistani Milk Tea)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Doodh Chai (Pakistani Milk Tea):\n- Instead of milk use reduced-fat milk. Use the same volume of 2% milk for a less rich cup.",
+        "score": 0.674,
+        "recipe_id": "doodh_chai",
+        "title": "Doodh Chai (Pakistani Milk Tea)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "doodh_chai",
+        "ingredients"
+      ],
+      [
+        "doodh_chai",
+        "steps"
+      ],
+      [
+        "doodh_chai",
+        "overview"
+      ],
+      [
+        "doodh_chai",
+        "substitutions"
+      ],
+      [
+        "kachumber",
+        "ingredients"
+      ],
+      [
+        "mint_raita",
+        "overview"
+      ],
+      [
+        "kachumber",
+        "overview"
+      ],
+      [
+        "mint_raita",
+        "ingredients"
+      ],
+      [
+        "sweet_lassi",
+        "overview"
+      ],
+      [
+        "ensalada_criolla",
+        "ingredients"
+      ]
+    ]
+  },
+  {
+    "id": "r10",
+    "question": "How long does minced beef rest before it is put on skewers, and how many skewers should the mixture make?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 617,
+    "retrieval_ms": 30.8,
+    "timing_components": {
+      "vector search": 30.8
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "refrigerate for 30 minutes": true,
+      "ten equal portions": true
+    },
+    "hits": [
+      {
+        "text": "Steps for Beef Seekh Kebab:\n1. Toast the coriander and cumin for 2 minutes and grind them. Finely chop the onion, chili and herbs, then squeeze out their liquid.\n2. Work the aromatics, remaining spices and salt into the beef for 3 minutes until the mixture holds together. Refrigerate for 30 minutes.\n3. Shape ten equal portions around skewers. Sear in a lightly oiled pan in batches, turning to brown all sides, until the centre reaches 71 °C.",
+        "score": 0.784,
+        "recipe_id": "seekh_kebab",
+        "title": "Beef Seekh Kebab",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Sarma (Sour Cabbage Rolls with Meat and Rice):\n- Instead of minced beef use mixed beef and lamb mince. Use half beef and half lamb for a richer taste.\n- Instead of sour cabbage use fresh cabbage leaves. Blanch the leaves for 3 minutes in water with a splash of vinegar; the taste is milder than fermented cabbage.\n- Instead of smoked beef use smoked beef ribs. Put the ribs between the layers for a deeper smoky broth.",
+        "score": 0.746,
+        "recipe_id": "sarma",
+        "title": "Sarma (Sour Cabbage Rolls with Meat and Rice)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Sarma (Sour Cabbage Rolls with Meat and Rice):\n1. Separate the leaves of the sour cabbage head and cut away the thick part of each vein. If the leaves are very salty, rinse them in cold water.\n2. Fry the finely chopped onion in the oil for 5 minutes, add the minced garlic for 1 minute and let it cool.\n3. Mix the minced beef with the onion, the rinsed rice, 100 g of the smoked beef cut into small cubes, the sweet paprika, salt and black pepper.\n4. Put 1 tablespoon of filling on each leaf, roll it up tightly and tuck the ends in.\n5. Line a large pot with the chopped leftover cabbage, then layer the rolls tightly, putting the rest of the smoked beef in pieces and the bay leaves between the layers.\n6. Stir the tomato paste into the water and pour it over the rolls until they are just covered. Put a plate on top so the rolls do not move.\n7. Cover and simmer over very low heat for 3 hours. Sarma is even better reheated the next day.",
+        "score": 0.744,
+        "recipe_id": "sarma",
+        "title": "Sarma (Sour Cabbage Rolls with Meat and Rice)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Sarajevski Ćevapi (Grilled Minced Meat in Somun):\n1. Dissolve the baking soda in the cold water.\n2. Mix the minced beef and lamb with the salt, black pepper and the soda water and knead for 10 minutes until sticky and smooth.\n3. Cover and rest the meat in the fridge for at least 2 hours, ideally overnight.\n4. With wet hands shape the meat into fingers about 6 cm long and 2 cm thick.\n5. Grill the ćevapi on a very hot grill for 8 to 10 minutes, turning them, until browned on all sides and cooked through.\n6. Cut the somun open and warm it on the grill, pressing it into the meat juices.\n7. Serve 10 ćevapi in each somun with finely chopped raw onion and kajmak.",
+        "score": 0.731,
+        "recipe_id": "cevapi",
+        "title": "Sarajevski Ćevapi (Grilled Minced Meat in Somun)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "seekh_kebab",
+        "steps"
+      ],
+      [
+        "sarma",
+        "substitutions"
+      ],
+      [
+        "sarma",
+        "steps"
+      ],
+      [
+        "cevapi",
+        "steps"
+      ],
+      [
+        "seekh_kebab",
+        "substitutions"
+      ],
+      [
+        "seekh_kebab",
+        "ingredients"
+      ],
+      [
+        "empanadas_saltenas",
+        "steps"
+      ],
+      [
+        "seekh_kebab",
+        "overview"
+      ],
+      [
+        "punjene_paprike",
+        "steps"
+      ],
+      [
+        "sarma",
+        "ingredients"
+      ]
+    ]
+  },
+  {
+    "id": "r11",
+    "question": "I want a jointed chicken recipe with a yoghurt marinade and time to plan ahead. How long do the pieces refrigerate?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 0.5,
+    "any_answer_passage": 1,
+    "complete_evidence": 0,
+    "context_tokens": 472,
+    "retrieval_ms": 34.7,
+    "timing_components": {
+      "vector search": 34.7
+    },
+    "diagnosis": "candidate pool lacks supporting facts",
+    "facts_found": {
+      "refrigerate for 2 hours": true,
+      "plain yogurt": false
+    },
+    "hits": [
+      {
+        "text": "Steps for Baked Tandoori Chicken Curry:\n1. Blend everything except the chicken to make the marinade. Slash the skinless bone-in chicken pieces, coat and refrigerate for 2 hours.\n2. Arrange with the marinade in a covered baking dish. Bake at 175 °C for 30 minutes, turn the pieces and bake covered for another 25 to 30 minutes.\n3. Uncover and grill briefly on each side to brown. Check that the thickest meat reaches 74 °C before serving.",
+        "score": 0.772,
+        "recipe_id": "tandoori_chicken",
+        "title": "Baked Tandoori Chicken Curry",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Chicken Karahi:\n1. Brown the chopped onion in the oil for 5 minutes. Add garlic, half the ginger and half the chilies for a minute.\n2. Brown small skinless bone-in chicken pieces for 5 minutes, then add tomatoes, coriander, cumin, cayenne and salt.\n3. Cover and cook over medium heat for 20 minutes. Uncover and reduce the tomato juices for about 10 minutes, until the chicken reaches 74 °C.\n4. Lower the heat and stir in the whisked yogurt for 2 minutes. Finish with black pepper, garam masala, cilantro, and the remaining sliced ginger and chili.",
+        "score": 0.756,
+        "recipe_id": "chicken_karahi",
+        "title": "Chicken Karahi",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Beef Seekh Kebab:\n1. Toast the coriander and cumin for 2 minutes and grind them. Finely chop the onion, chili and herbs, then squeeze out their liquid.\n2. Work the aromatics, remaining spices and salt into the beef for 3 minutes until the mixture holds together. Refrigerate for 30 minutes.\n3. Shape ten equal portions around skewers. Sear in a lightly oiled pan in batches, turning to brown all sides, until the centre reaches 71 °C.",
+        "score": 0.743,
+        "recipe_id": "seekh_kebab",
+        "title": "Beef Seekh Kebab",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Chicken Karahi (serves 6):\n- 920 g chicken\n- 54 g vegetable oil\n- 90 g onion\n- 32 g garlic\n- 16 g ginger\n- 12 g green chili\n- 650 g tomatoes\n- 4 g ground coriander\n- 2 g ground cumin\n- 2 g cayenne\n- 7 g salt\n- 60 g plain yogurt\n- 2 g black pepper\n- 1 g garam masala\n- 3 g cilantro",
+        "score": 0.72,
+        "recipe_id": "chicken_karahi",
+        "title": "Chicken Karahi",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "tandoori_chicken",
+        "steps"
+      ],
+      [
+        "chicken_karahi",
+        "steps"
+      ],
+      [
+        "seekh_kebab",
+        "steps"
+      ],
+      [
+        "chicken_karahi",
+        "ingredients"
+      ],
+      [
+        "begova_corba",
+        "steps"
+      ],
+      [
+        "chicken_karahi",
+        "overview"
+      ],
+      [
+        "begova_corba",
+        "substitutions"
+      ],
+      [
+        "begova_corba",
+        "overview"
+      ],
+      [
+        "begova_corba",
+        "ingredients"
+      ],
+      [
+        "cevapi",
+        "steps"
+      ]
+    ]
+  },
+  {
+    "id": "r12",
+    "question": "For a lemon-finished cauliflower and potato curry without animal ingredients, how much lime juice can replace the lemon?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 260,
+    "retrieval_ms": 29.8,
+    "timing_components": {
+      "vector search": 29.8
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "5 ml lime juice": true,
+      "vegan": true
+    },
+    "hits": [
+      {
+        "text": "Substitutions for Aloo Gobi (Cauliflower and Potatoes):\n- Instead of lemon juice use lime juice. Use 5 ml lime juice at the end of cooking.",
+        "score": 0.816,
+        "recipe_id": "aloo_gobi",
+        "title": "Aloo Gobi (Cauliflower and Potatoes)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Kachumber Salad:\n- Instead of lemon juice use lime juice. Use 10 ml freshly squeezed lime juice for the same batch.",
+        "score": 0.744,
+        "recipe_id": "kachumber",
+        "title": "Kachumber Salad",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Aloo Gobi (Cauliflower and Potatoes). Pakistani dish. Serves 4. Cooking time: 50 minutes. About 240 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+        "score": 0.72,
+        "recipe_id": "aloo_gobi",
+        "title": "Aloo Gobi (Cauliflower and Potatoes)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Aloo Gobi (Cauliflower and Potatoes) (serves 4):\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 20 g garlic\n- 8 g ginger\n- 160 g tomatoes\n- 4 g ground coriander\n- 2 g ground cumin\n- 1.5 g turmeric\n- 0.5 g cayenne\n- 0.5 g black pepper\n- 6 g salt\n- 450 g cauliflower\n- 250 g potatoes\n- 4 g green chili\n- 5 ml lemon juice\n- 4 g cilantro",
+        "score": 0.716,
+        "recipe_id": "aloo_gobi",
+        "title": "Aloo Gobi (Cauliflower and Potatoes)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "aloo_gobi",
+        "substitutions"
+      ],
+      [
+        "kachumber",
+        "substitutions"
+      ],
+      [
+        "aloo_gobi",
+        "overview"
+      ],
+      [
+        "aloo_gobi",
+        "ingredients"
+      ],
+      [
+        "aloo_gobi",
+        "steps"
+      ],
+      [
+        "aloo_palak",
+        "ingredients"
+      ],
+      [
+        "aloo_palak",
+        "overview"
+      ],
+      [
+        "bhindi_masala",
+        "ingredients"
+      ],
+      [
+        "bhindi_masala",
+        "overview"
+      ],
+      [
+        "kachumber",
+        "ingredients"
+      ]
+    ]
+  },
+  {
+    "id": "r13",
+    "question": "I'm looking for the red split lentil dish. Can I leave off the dairy finishing fat?",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 353,
+    "retrieval_ms": 25.9,
+    "timing_components": {
+      "vector search": 25.9
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "omit the finishing butter": true,
+      "14 g vegetable oil": true
+    },
+    "hits": [
+      {
+        "text": "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.",
+        "score": 0.816,
+        "recipe_id": "masoor_dal",
+        "title": "Masoor Dal (Split Red Lentils)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Masoor Dal (Split Red Lentils) (serves 4):\n- 190 g split red lentils\n- 1005 ml water\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 110 g onion\n- 16 g garlic\n- 5 g ginger\n- 160 g tomatoes\n- 4 g green chili\n- 2 g ground cumin\n- 2 g ground coriander\n- 0.5 g cayenne\n- 1.5 g turmeric\n- 6 g salt\n- 14 g butter\n- 5 ml lemon juice\n- 3 g cilantro",
+        "score": 0.74,
+        "recipe_id": "masoor_dal",
+        "title": "Masoor Dal (Split Red Lentils)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Masoor Dal (Split Red Lentils). Pakistani dish. Serves 4. Cooking time: 45 minutes. About 350 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+        "score": 0.74,
+        "recipe_id": "masoor_dal",
+        "title": "Masoor Dal (Split Red Lentils)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Masoor Dal (Split Red Lentils):\n1. Rinse the lentils. Simmer in 770 ml of the water with the lid ajar for about 30 minutes until soft.\n2. In another pan heat the oil and cumin seeds, then brown the chopped onion for 7 minutes. Briefly fry the minced garlic and ginger.\n3. Cook the tomato, chili, ground spices and salt in the onion mixture for 3 minutes. Stir in the lentils and remaining water.\n4. Simmer together for 5 minutes. Melt in the butter, then add lemon juice and chopped cilantro off the heat.",
+        "score": 0.734,
+        "recipe_id": "masoor_dal",
+        "title": "Masoor Dal (Split Red Lentils)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "masoor_dal",
+        "substitutions"
+      ],
+      [
+        "masoor_dal",
+        "ingredients"
+      ],
+      [
+        "masoor_dal",
+        "overview"
+      ],
+      [
+        "masoor_dal",
+        "steps"
+      ],
+      [
+        "aloo_palak",
+        "substitutions"
+      ],
+      [
+        "matar_pulao",
+        "substitutions"
+      ],
+      [
+        "pastel_de_papa",
+        "substitutions"
+      ],
+      [
+        "tomatican_cuyano",
+        "substitutions"
+      ],
+      [
+        "chicken_karahi",
+        "substitutions"
+      ],
+      [
+        "seekh_kebab",
+        "substitutions"
+      ]
+    ]
+  },
+  {
+    "id": "r14",
+    "question": "Give me a quick uncooked tomato-and-onion salad. I am open to different cuisines.",
+    "hit_at_1": 1,
+    "recipe_recall_at_4": 1.0,
+    "reciprocal_rank": 1.0,
+    "fact_coverage": 1.0,
+    "any_answer_passage": 1,
+    "complete_evidence": 1,
+    "context_tokens": 235,
+    "retrieval_ms": 23.5,
+    "timing_components": {
+      "vector search": 23.5
+    },
+    "diagnosis": "all annotated facts present",
+    "facts_found": {
+      "tomatoes": true,
+      "onion": true
+    },
+    "hits": [
+      {
+        "text": "Steps for Ensalada Criolla (Argentinian Chopped Salad):\n1. Dice the tomatoes, onion and peppers into roughly equal pieces.\n2. Toss the vegetables with vinegar, oil, salt and pepper.\n3. Serve immediately.",
+        "score": 0.758,
+        "recipe_id": "ensalada_criolla",
+        "title": "Ensalada Criolla (Argentinian Chopped Salad)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Ensalada Criolla (Argentinian Chopped Salad) (serves 4):\n- 2 piece tomatoes\n- 1 piece onion\n- 2 piece bell pepper\n- 15 ml apple cider vinegar\n- 30 ml olive oil\n- 0.5 tsp salt\n- 0.25 tsp black pepper",
+        "score": 0.754,
+        "recipe_id": "ensalada_criolla",
+        "title": "Ensalada Criolla (Argentinian Chopped Salad)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Kachumber Salad (serves 4):\n- 120 g tomatoes\n- 120 g cucumber\n- 35 g onion\n- 4 g cilantro\n- 10 ml lemon juice\n- 1.5 g salt\n- 0.5 g black pepper",
+        "score": 0.741,
+        "recipe_id": "kachumber",
+        "title": "Kachumber Salad",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ensalada Criolla (Argentinian Chopped Salad). Argentinian dish. Serves 4. Cooking time: 10 minutes. About 100 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+        "score": 0.737,
+        "recipe_id": "ensalada_criolla",
+        "title": "Ensalada Criolla (Argentinian Chopped Salad)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "ensalada_criolla",
+        "steps"
+      ],
+      [
+        "ensalada_criolla",
+        "ingredients"
+      ],
+      [
+        "kachumber",
+        "ingredients"
+      ],
+      [
+        "ensalada_criolla",
+        "overview"
+      ],
+      [
+        "kachumber",
+        "steps"
+      ],
+      [
+        "ensalada_criolla",
+        "substitutions"
+      ],
+      [
+        "kachumber",
+        "overview"
+      ],
+      [
+        "mint_raita",
+        "overview"
+      ],
+      [
+        "sweet_lassi",
+        "overview"
+      ],
+      [
+        "kachumber",
+        "substitutions"
+      ]
+    ]
+  },
+  {
+    "id": "r15",
+    "question": "How many milligrams of sodium are in one serving of the chilled sweet yoghurt drink?",
+    "hit_at_1": null,
+    "recipe_recall_at_4": null,
+    "reciprocal_rank": null,
+    "fact_coverage": null,
+    "any_answer_passage": null,
+    "complete_evidence": null,
+    "context_tokens": 231,
+    "retrieval_ms": 27.1,
+    "timing_components": {
+      "vector search": 27.1
+    },
+    "diagnosis": "negative fixture; vector similarity cannot establish absence",
+    "facts_found": {},
+    "hits": [
+      {
+        "text": "Ingredients for Sweet Lassi (serves 2):\n- 365 g plain yogurt\n- 180 ml milk\n- 100 g ice cubes\n- 58 g sugar\n- 45 ml liquid whipping cream",
+        "score": 0.716,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+        "score": 0.703,
+        "recipe_id": "mint_raita",
+        "title": "Mint Raita",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+        "score": 0.685,
+        "recipe_id": "mint_raita",
+        "title": "Mint Raita",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Empanadas Saltenas (Salta Beef and Potato Turnovers). Argentinian dish. Serves 8. Cooking time: 120 minutes. About 690 kcal per serving. Dietary: none. Allergens: gluten, eggs.",
+        "score": 0.682,
+        "recipe_id": "empanadas_saltenas",
+        "title": "Empanadas Saltenas (Salta Beef and Potato Turnovers)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "candidate_ids": [
+      [
+        "sweet_lassi",
+        "ingredients"
+      ],
+      [
+        "mint_raita",
+        "ingredients"
+      ],
+      [
+        "mint_raita",
+        "steps"
+      ],
+      [
+        "empanadas_saltenas",
+        "overview"
+      ],
+      [
+        "doodh_chai",
+        "ingredients"
+      ],
+      [
+        "sweet_lassi",
+        "steps"
+      ],
+      [
+        "aloo_palak",
+        "ingredients"
+      ],
+      [
+        "tufahije",
+        "ingredients"
+      ],
+      [
+        "empanadas_saltenas",
+        "ingredients"
+      ],
+      [
+        "bhindi_masala",
+        "ingredients"
+      ]
+    ]
+  }
+]

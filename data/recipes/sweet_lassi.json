@@ -1,0 +1,53 @@
+{
+  "id": "sweet_lassi",
+  "title": "Sweet Lassi",
+  "cuisine": "Pakistani",
+  "servings": 2,
+  "cooking_time_min": 5,
+  "calories_per_serving": 350,
+  "dietary_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "plain yogurt",
+      "quantity": 365,
+      "unit": "g"
+    },
+    {
+      "name": "milk",
+      "quantity": 180,
+      "unit": "ml"
+    },
+    {
+      "name": "ice cubes",
+      "quantity": 100,
+      "unit": "g"
+    },
+    {
+      "name": "sugar",
+      "quantity": 58,
+      "unit": "g"
+    },
+    {
+      "name": "liquid whipping cream",
+      "quantity": 45,
+      "unit": "ml"
+    }
+  ],
+  "steps": [
+    "Have 100 g of ready-made ice cubes on hand. The five-minute preparation starts with the ice ready.",
+    "Blend the ice, yogurt, milk, sugar and liquid whipping cream on high for about a minute until foamy. Divide between two glasses."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "liquid whipping cream",
+      "substitute": "half-and-half",
+      "note": "Use the same volume for a lighter drink that still contains milk."
+    }
+  ]
+}

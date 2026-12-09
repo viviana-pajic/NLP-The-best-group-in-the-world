@@ -1,5 +1,6 @@
 """Load and check the recipe JSON files, and turn a recipe into text."""
 import json
+from math import isfinite
 from pathlib import Path
 
 from .ingredients import load_ingredients
@@ -24,8 +25,11 @@ def check_recipe(recipe: dict, file_name: str) -> list[str]:
     if file_name != recipe["id"] + ".json":
         problems.append(f"{file_name}: file name must be '{recipe['id']}.json'")
     for field in ("servings", "cooking_time_min", "calories_per_serving"):
-        if not isinstance(recipe[field], (int, float)):
-            problems.append(f"{file_name}: '{field}' must be a number, not \"{recipe[field]}\"")
+        value = recipe[field]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or value <= 0:
+            problems.append(f"{file_name}: '{field}' must be a positive finite number")
+    if "time_prerequisite" in recipe and (not isinstance(recipe["time_prerequisite"], str) or not recipe["time_prerequisite"].strip()):
+        problems.append(f"{file_name}: 'time_prerequisite' must be a non-empty description")
     for tag in recipe["dietary_tags"]:
         if tag not in DIETARY_TAGS:
             problems.append(f"{file_name}: unknown dietary tag '{tag}'")
@@ -43,8 +47,9 @@ def check_recipe(recipe: dict, file_name: str) -> list[str]:
             problems.append(f"{file_name}: ingredient '{name}' is not in data/ingredients.json")
         if ing.get("unit") not in UNITS:
             problems.append(f"{file_name}: '{name}' has unit '{ing.get('unit')}', allowed: {UNITS}")
-        if not isinstance(ing.get("quantity"), (int, float)):
-            problems.append(f"{file_name}: '{name}' quantity must be a number")
+        quantity = ing.get("quantity")
+        if isinstance(quantity, bool) or not isinstance(quantity, (int, float)) or not isfinite(quantity) or quantity <= 0:
+            problems.append(f"{file_name}: '{name}' quantity must be a positive finite number")
     return problems
 
 
@@ -82,9 +87,10 @@ def recipe_sections(recipe: dict) -> dict[str, str]:
     title = recipe["title"]
     tags = ", ".join(recipe["dietary_tags"]) or "none"
     allergens = ", ".join(recipe["allergens"]) or "none"
+    prerequisite = f"{recipe['time_prerequisite']} " if recipe.get("time_prerequisite") else ""
     return {
         "overview": f"{title}. {recipe['cuisine']} dish. Serves {recipe['servings']}. "
-                    f"Cooking time: {_number(recipe['cooking_time_min'])} minutes. "
+                    f"Cooking time: {_number(recipe['cooking_time_min'])} minutes. {prerequisite}"
                     f"About {_number(recipe['calories_per_serving'])} kcal per serving. "
                     f"Dietary: {tags}. Allergens: {allergens}.",
         "ingredients": f"Ingredients for {title} (serves {recipe['servings']}):\n" + "\n".join(

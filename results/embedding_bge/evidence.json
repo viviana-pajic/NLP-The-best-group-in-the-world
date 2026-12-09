@@ -1,0 +1,992 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "strategy": "section",
+  "top_k": 4,
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "build_ms": 13152.3,
+  "chunks": 180,
+  "process_rss_mib_before": null,
+  "process_rss_mib_after": null,
+  "cases": [
+    {
+      "id": "vivi-01",
+      "rerank": false,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 486,
+      "vector_ms": 20.4,
+      "reranking_ms": null,
+      "hits": [
+        {
+          "text": "Ingredients for Risotto ai Funghi (Mushroom Risotto) (serves 4):\n- 320 g arborio rice\n- 20 g dried porcini\n- 300 g mushrooms\n- 1.2 l vegetable stock\n- 1 piece onion\n- 2 tbsp olive oil\n- 100 ml dry white wine\n- 40 g butter\n- 50 g parmesan\n- 10 g parsley\n- 1 tsp salt\n- 0.5 tsp black pepper",
+          "score": 0.774,
+          "recipe_id": "risotto_ai_funghi",
+          "title": "Risotto ai Funghi (Mushroom Risotto)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Risotto ai Funghi (Mushroom Risotto). Italian dish. Serves 4. Cooking time: 45 minutes. About 550 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk, celery.",
+          "score": 0.773,
+          "recipe_id": "risotto_ai_funghi",
+          "title": "Risotto ai Funghi (Mushroom Risotto)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Substitutions for Risotto ai Funghi (Mushroom Risotto):\n- Instead of arborio rice use carnaroli rice. Use the same amount; carnaroli stays creamy and is more forgiving.\n- Instead of parmesan use vegetarian hard cheese. Traditional Parmigiano Reggiano is made with animal rennet, so strict vegetarians should use a vegetarian hard cheese.\n- Instead of dry white wine use vegetable stock. Use the same amount of stock and a squeeze of lemon at the end.",
+          "score": 0.753,
+          "recipe_id": "risotto_ai_funghi",
+          "title": "Risotto ai Funghi (Mushroom Risotto)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Steps for Risotto ai Funghi (Mushroom Risotto):\n1. Soak the dried porcini in 200 ml warm water for 20 minutes. Chop them and add the strained soaking water to the stock.\n2. Heat the stock and keep it at a gentle simmer.\n3. Heat the olive oil in a wide pan and fry the sliced mushrooms and chopped porcini over high heat for 5 minutes. Take them out.\n4. In the same pan cook the finely chopped onion over medium heat for 4 minutes, add the arborio rice and stir for 2 minutes until the grains are translucent.\n5. Pour in the white wine and stir until it has evaporated.\n6. Add the hot stock one ladle at a time, stirring and waiting until each ladle is almost absorbed, for about 18 minutes until the rice is creamy and just tender. Stir the mushrooms back in.\n7. Take the pan off the heat, stir in the cold butter and grated parmesan (mantecatura), rest for 2 minutes, season and serve with chopped parsley.",
+          "score": 0.725,
+          "recipe_id": "risotto_ai_funghi",
+          "title": "Risotto ai Funghi (Mushroom Risotto)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": false
+        }
+      ]
+    },
+    {
+      "id": "vivi-02",
+      "rerank": false,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 272,
+      "vector_ms": 24.4,
+      "reranking_ms": null,
+      "hits": [
+        {
+          "text": "Steps for Spaghetti Aglio e Olio:\n1. Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.",
+          "score": 0.893,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Spaghetti Aglio e Olio. Italian dish. Serves 2. Cooking time: 17 minutes. About 650 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.",
+          "score": 0.862,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Ingredients for Spaghetti Aglio e Olio (serves 2):\n- 200 g spaghetti\n- 60 ml olive oil\n- 4 clove garlic\n- 0.5 tsp chili flakes\n- 10 g parsley\n- 1 tbsp salt",
+          "score": 0.851,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Substitutions for Spaghetti Aglio e Olio:\n- Instead of spaghetti use gluten-free spaghetti. Makes the dish gluten-free; check the cooking time on the pack.\n- Instead of chili flakes use fresh red chili. Use 1 small chili, thinly sliced, added with the garlic.",
+          "score": 0.807,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": false
+        }
+      ]
+    },
+    {
+      "id": "vivi-03",
+      "rerank": false,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 312,
+      "vector_ms": 22.5,
+      "reranking_ms": null,
+      "hits": [
+        {
+          "text": "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. About 740 kcal per serving. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
+          "score": 0.8,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+          "score": 0.767,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Substitutions for Bosnian Grah (Bean Stew with Smoked Beef):\n- Instead of white beans use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.\n- Instead of smoked beef use smoked sausage. Slice the sausage and add it for the last 30 minutes only.\n- Instead of smoked beef use smoked tofu. Add in the last 15 minutes; makes the dish vegan.",
+          "score": 0.743,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Tufahije (Walnut-Stuffed Poached Apples). Bosnian dish. Serves 6. Cooking time: 120 minutes. About 690 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: nuts, milk.",
+          "score": 0.743,
+          "recipe_id": "tufahije",
+          "title": "Tufahije (Walnut-Stuffed Poached Apples)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        }
+      ]
+    },
+    {
+      "id": "vivi-04",
+      "rerank": false,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 445,
+      "vector_ms": 24.8,
+      "reranking_ms": null,
+      "hits": [
+        {
+          "text": "Substitutions for Bosnian Grah (Bean Stew with Smoked Beef):\n- Instead of white beans use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.\n- Instead of smoked beef use smoked sausage. Slice the sausage and add it for the last 30 minutes only.\n- Instead of smoked beef use smoked tofu. Add in the last 15 minutes; makes the dish vegan.",
+          "score": 0.819,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+          "score": 0.784,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Steps for Bosnian Grah (Bean Stew with Smoked Beef):\n1. Soak the dried white beans in cold water overnight, then drain and rinse them.\n2. Put the beans in a large pot, cover with fresh water and bring to the boil. Boil for 10 minutes, then drain and cover with 2 litres of fresh water.\n3. Add the smoked beef cut into bite-size pieces and the bay leaves and simmer gently for 60 minutes.\n4. Meanwhile heat the oil in a pan and fry the chopped onion and diced carrot for 8 minutes until soft. Add the minced garlic, tomato paste and sweet paprika and stir for 1 minute.\n5. Stir the onion mixture into the pot and simmer for another 30 minutes until the beans are very soft and the stew has thickened.\n6. Season with salt and pepper, remove the bay leaves and serve hot with bread.",
+          "score": 0.768,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. About 740 kcal per serving. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
+          "score": 0.76,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        }
+      ]
+    },
+    {
+      "id": "vivi-05",
+      "rerank": false,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 272,
+      "vector_ms": 26.2,
+      "reranking_ms": null,
+      "hits": [
+        {
+          "text": "Substitutions for Spaghetti Aglio e Olio:\n- Instead of spaghetti use gluten-free spaghetti. Makes the dish gluten-free; check the cooking time on the pack.\n- Instead of chili flakes use fresh red chili. Use 1 small chili, thinly sliced, added with the garlic.",
+          "score": 0.896,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Ingredients for Spaghetti Aglio e Olio (serves 2):\n- 200 g spaghetti\n- 60 ml olive oil\n- 4 clove garlic\n- 0.5 tsp chili flakes\n- 10 g parsley\n- 1 tbsp salt",
+          "score": 0.873,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Spaghetti Aglio e Olio. Italian dish. Serves 2. Cooking time: 17 minutes. About 650 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.",
+          "score": 0.861,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Steps for Spaghetti Aglio e Olio:\n1. Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.",
+          "score": 0.829,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": false
+        }
+      ]
+    },
+    {
+      "id": "muneeb-01",
+      "rerank": false,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 332,
+      "vector_ms": 22.5,
+      "reranking_ms": null,
+      "hits": [
+        {
+          "text": "Aloo Palak (Spinach and Potatoes). Pakistani dish. Serves 3. Cooking time: 35 minutes. About 300 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+          "score": 0.861,
+          "recipe_id": "aloo_palak",
+          "title": "Aloo Palak (Spinach and Potatoes)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Ingredients for Aloo Palak (Spinach and Potatoes) (serves 3):\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.5 g cayenne\n- 4 g salt\n- 5 ml lemon juice",
+          "score": 0.83,
+          "recipe_id": "aloo_palak",
+          "title": "Aloo Palak (Spinach and Potatoes)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Steps for Aloo Palak (Spinach and Potatoes):\n1. Boil the diced potato until tender, about 12 minutes, and drain. Finely chop the spinach.\n2. While the potato cooks, heat oil and cumin seeds and fry the onion for 6 minutes. Add the crushed garlic, ginger and slit chili.\n3. Stir in the chopped tomato, ground spices and salt. Cook for 3 minutes, then fry the spinach until the excess liquid evaporates, about 10 minutes.\n4. Fold the potato into the spinach and finish with lemon juice.",
+          "score": 0.813,
+          "recipe_id": "aloo_palak",
+          "title": "Aloo Palak (Spinach and Potatoes)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Substitutions for Aloo Palak (Spinach and Potatoes):\n- Instead of spinach use frozen chopped spinach. Thaw and drain before frying. Cook off excess moisture before folding in the potatoes.",
+          "score": 0.803,
+          "recipe_id": "aloo_palak",
+          "title": "Aloo Palak (Spinach and Potatoes)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": false
+        }
+      ]
+    },
+    {
+      "id": "muneeb-02",
+      "rerank": false,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 247,
+      "vector_ms": 24.1,
+      "reranking_ms": null,
+      "hits": [
+        {
+          "text": "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+          "score": 0.731,
+          "recipe_id": "sooji_halwa",
+          "title": "Sooji ka Halwa (Semolina Pudding)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Ingredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom",
+          "score": 0.717,
+          "recipe_id": "sooji_halwa",
+          "title": "Sooji ka Halwa (Semolina Pudding)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Substitutions for Sooji ka Halwa (Semolina Pudding):\n- Instead of butter use ghee. Toast the semolina in the same weight of ghee. Both fats are milk-derived.",
+          "score": 0.714,
+          "recipe_id": "sooji_halwa",
+          "title": "Sooji ka Halwa (Semolina Pudding)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Steps for Sooji ka Halwa (Semolina Pudding):\n1. Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.\n2. Meanwhile crack the cardamom pods and heat them with the water and sugar until dissolved.\n3. Gradually stir the hot syrup into the toasted semolina, taking care with splashes. Stir over low heat for 3 to 4 minutes until thick. Lift out the pods before serving.",
+          "score": 0.68,
+          "recipe_id": "sooji_halwa",
+          "title": "Sooji ka Halwa (Semolina Pudding)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": false
+        }
+      ]
+    },
+    {
+      "id": "muneeb-03",
+      "rerank": false,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 343,
+      "vector_ms": 27.5,
+      "reranking_ms": null,
+      "hits": [
+        {
+          "text": "Steps for Matar Pulao (Pea Pilaf):\n1. Rinse the rice and leave it submerged while preparing the onion.\n2. Brown the sliced onion in the oil for about 10 minutes. Stir in minced garlic, ginger and the whole spices for another minute.\n3. Cook the chopped tomato down for 4 minutes. Add peas, salt, pepper and the measured water and bring to a boil.\n4. Drain the rice, add it to the pot and simmer partially covered for 5 minutes. Cover tightly and cook on low for 15 minutes.\n5. Rest off the heat for 10 minutes before fluffing. Remove the bay leaf and cinnamon.",
+          "score": 0.749,
+          "recipe_id": "matar_pulao",
+          "title": "Matar Pulao (Pea Pilaf)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Matar Pulao (Pea Pilaf). Pakistani dish. Serves 4. Cooking time: 55 minutes. About 400 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+          "score": 0.744,
+          "recipe_id": "matar_pulao",
+          "title": "Matar Pulao (Pea Pilaf)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Ingredients for Matar Pulao (Pea Pilaf) (serves 4):\n- 285 g basmati rice\n- 40 g vegetable oil\n- 90 g onion\n- 12 g garlic\n- 7 g ginger\n- 0.2 g bay leaf\n- 2 g cumin seeds\n- 2 g coriander seeds\n- 2 g cinnamon stick\n- 80 g tomatoes\n- 0.5 g black pepper\n- 6 g salt\n- 145 g green peas\n- 650 ml water",
+          "score": 0.721,
+          "recipe_id": "matar_pulao",
+          "title": "Matar Pulao (Pea Pilaf)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Substitutions for Matar Pulao (Pea Pilaf):\n- Instead of vegetable oil use butter. Replace part of the oil with butter for a richer pilaf. This introduces milk.",
+          "score": 0.706,
+          "recipe_id": "matar_pulao",
+          "title": "Matar Pulao (Pea Pilaf)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": false
+        }
+      ]
+    },
+    {
+      "id": "muneeb-04",
+      "rerank": false,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 210,
+      "vector_ms": 27.9,
+      "reranking_ms": null,
+      "hits": [
+        {
+          "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+          "score": 0.914,
+          "recipe_id": "mint_raita",
+          "title": "Mint Raita",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+          "score": 0.841,
+          "recipe_id": "mint_raita",
+          "title": "Mint Raita",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+          "score": 0.799,
+          "recipe_id": "mint_raita",
+          "title": "Mint Raita",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+          "score": 0.739,
+          "recipe_id": "mint_raita",
+          "title": "Mint Raita",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        }
+      ]
+    },
+    {
+      "id": "muneeb-05",
+      "rerank": false,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 353,
+      "vector_ms": 46.3,
+      "reranking_ms": null,
+      "hits": [
+        {
+          "text": "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.",
+          "score": 0.822,
+          "recipe_id": "masoor_dal",
+          "title": "Masoor Dal (Split Red Lentils)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Steps for Masoor Dal (Split Red Lentils):\n1. Rinse the lentils. Simmer in 770 ml of the water with the lid ajar for about 30 minutes until soft.\n2. In another pan heat the oil and cumin seeds, then brown the chopped onion for 7 minutes. Briefly fry the minced garlic and ginger.\n3. Cook the tomato, chili, ground spices and salt in the onion mixture for 3 minutes. Stir in the lentils and remaining water.\n4. Simmer together for 5 minutes. Melt in the butter, then add lemon juice and chopped cilantro off the heat.",
+          "score": 0.774,
+          "recipe_id": "masoor_dal",
+          "title": "Masoor Dal (Split Red Lentils)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Masoor Dal (Split Red Lentils). Pakistani dish. Serves 4. Cooking time: 45 minutes. About 350 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+          "score": 0.76,
+          "recipe_id": "masoor_dal",
+          "title": "Masoor Dal (Split Red Lentils)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": false
+        },
+        {
+          "text": "Ingredients for Masoor Dal (Split Red Lentils) (serves 4):\n- 190 g split red lentils\n- 1005 ml water\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 110 g onion\n- 16 g garlic\n- 5 g ginger\n- 160 g tomatoes\n- 4 g green chili\n- 2 g ground cumin\n- 2 g ground coriander\n- 0.5 g cayenne\n- 1.5 g turmeric\n- 6 g salt\n- 14 g butter\n- 5 ml lemon juice\n- 3 g cilantro",
+          "score": 0.755,
+          "recipe_id": "masoor_dal",
+          "title": "Masoor Dal (Split Red Lentils)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": false
+        }
+      ]
+    },
+    {
+      "id": "vivi-01",
+      "rerank": true,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 486,
+      "vector_ms": 47.0,
+      "reranking_ms": 387.5,
+      "hits": [
+        {
+          "text": "Risotto ai Funghi (Mushroom Risotto). Italian dish. Serves 4. Cooking time: 45 minutes. About 550 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk, celery.",
+          "score": 5.579,
+          "recipe_id": "risotto_ai_funghi",
+          "title": "Risotto ai Funghi (Mushroom Risotto)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Ingredients for Risotto ai Funghi (Mushroom Risotto) (serves 4):\n- 320 g arborio rice\n- 20 g dried porcini\n- 300 g mushrooms\n- 1.2 l vegetable stock\n- 1 piece onion\n- 2 tbsp olive oil\n- 100 ml dry white wine\n- 40 g butter\n- 50 g parmesan\n- 10 g parsley\n- 1 tsp salt\n- 0.5 tsp black pepper",
+          "score": -1.478,
+          "recipe_id": "risotto_ai_funghi",
+          "title": "Risotto ai Funghi (Mushroom Risotto)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Substitutions for Risotto ai Funghi (Mushroom Risotto):\n- Instead of arborio rice use carnaroli rice. Use the same amount; carnaroli stays creamy and is more forgiving.\n- Instead of parmesan use vegetarian hard cheese. Traditional Parmigiano Reggiano is made with animal rennet, so strict vegetarians should use a vegetarian hard cheese.\n- Instead of dry white wine use vegetable stock. Use the same amount of stock and a squeeze of lemon at the end.",
+          "score": -3.231,
+          "recipe_id": "risotto_ai_funghi",
+          "title": "Risotto ai Funghi (Mushroom Risotto)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Steps for Risotto ai Funghi (Mushroom Risotto):\n1. Soak the dried porcini in 200 ml warm water for 20 minutes. Chop them and add the strained soaking water to the stock.\n2. Heat the stock and keep it at a gentle simmer.\n3. Heat the olive oil in a wide pan and fry the sliced mushrooms and chopped porcini over high heat for 5 minutes. Take them out.\n4. In the same pan cook the finely chopped onion over medium heat for 4 minutes, add the arborio rice and stir for 2 minutes until the grains are translucent.\n5. Pour in the white wine and stir until it has evaporated.\n6. Add the hot stock one ladle at a time, stirring and waiting until each ladle is almost absorbed, for about 18 minutes until the rice is creamy and just tender. Stir the mushrooms back in.\n7. Take the pan off the heat, stir in the cold butter and grated parmesan (mantecatura), rest for 2 minutes, season and serve with chopped parsley.",
+          "score": -3.277,
+          "recipe_id": "risotto_ai_funghi",
+          "title": "Risotto ai Funghi (Mushroom Risotto)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": true
+        }
+      ]
+    },
+    {
+      "id": "vivi-02",
+      "rerank": true,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 272,
+      "vector_ms": 27.6,
+      "reranking_ms": 465.6,
+      "hits": [
+        {
+          "text": "Steps for Spaghetti Aglio e Olio:\n1. Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.",
+          "score": 7.281,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Spaghetti Aglio e Olio. Italian dish. Serves 2. Cooking time: 17 minutes. About 650 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.",
+          "score": 3.717,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Ingredients for Spaghetti Aglio e Olio (serves 2):\n- 200 g spaghetti\n- 60 ml olive oil\n- 4 clove garlic\n- 0.5 tsp chili flakes\n- 10 g parsley\n- 1 tbsp salt",
+          "score": 1.03,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Substitutions for Spaghetti Aglio e Olio:\n- Instead of spaghetti use gluten-free spaghetti. Makes the dish gluten-free; check the cooking time on the pack.\n- Instead of chili flakes use fresh red chili. Use 1 small chili, thinly sliced, added with the garlic.",
+          "score": 0.063,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        }
+      ]
+    },
+    {
+      "id": "vivi-03",
+      "rerank": true,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 348,
+      "vector_ms": 19.6,
+      "reranking_ms": 341.7,
+      "hits": [
+        {
+          "text": "Substitutions for Bosnian Grah (Bean Stew with Smoked Beef):\n- Instead of white beans use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.\n- Instead of smoked beef use smoked sausage. Slice the sausage and add it for the last 30 minutes only.\n- Instead of smoked beef use smoked tofu. Add in the last 15 minutes; makes the dish vegan.",
+          "score": 3.442,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. About 740 kcal per serving. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
+          "score": 0.86,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Substitutions for Burek (Bosnian Meat Pie):\n- Instead of minced beef use potatoes. Use 1 kg finely diced potatoes; the pie is then called krompiruša and is vegetarian.\n- Instead of yufka use filo pastry. Use store-bought filo; brush every second sheet with oil.\n- Instead of plain yogurt use kefir. Serve with kefir to drink instead of yogurt.",
+          "score": -0.26,
+          "recipe_id": "burek",
+          "title": "Burek (Bosnian Meat Pie)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+          "score": -0.738,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": true
+        }
+      ]
+    },
+    {
+      "id": "vivi-04",
+      "rerank": true,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 468,
+      "vector_ms": 24.9,
+      "reranking_ms": 365.8,
+      "hits": [
+        {
+          "text": "Substitutions for Bosnian Grah (Bean Stew with Smoked Beef):\n- Instead of white beans use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.\n- Instead of smoked beef use smoked sausage. Slice the sausage and add it for the last 30 minutes only.\n- Instead of smoked beef use smoked tofu. Add in the last 15 minutes; makes the dish vegan.",
+          "score": 4.968,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Steps for Bosnian Grah (Bean Stew with Smoked Beef):\n1. Soak the dried white beans in cold water overnight, then drain and rinse them.\n2. Put the beans in a large pot, cover with fresh water and bring to the boil. Boil for 10 minutes, then drain and cover with 2 litres of fresh water.\n3. Add the smoked beef cut into bite-size pieces and the bay leaves and simmer gently for 60 minutes.\n4. Meanwhile heat the oil in a pan and fry the chopped onion and diced carrot for 8 minutes until soft. Add the minced garlic, tomato paste and sweet paprika and stir for 1 minute.\n5. Stir the onion mixture into the pot and simmer for another 30 minutes until the beans are very soft and the stew has thickened.\n6. Season with salt and pepper, remove the bay leaves and serve hot with bread.",
+          "score": -0.566,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+          "score": -2.584,
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Substitutions for Minestrone (Italian Vegetable Soup):\n- Instead of ditalini use rice. Use the same amount of rice and simmer for 15 minutes; makes the soup gluten-free.\n- Instead of white beans use chickpeas. Use the same amount of drained canned chickpeas.\n- Instead of zucchini use green beans. Use about 150 g, cut into short pieces.",
+          "score": -2.806,
+          "recipe_id": "minestrone",
+          "title": "Minestrone (Italian Vegetable Soup)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        }
+      ]
+    },
+    {
+      "id": "vivi-05",
+      "rerank": true,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 272,
+      "vector_ms": 21.6,
+      "reranking_ms": 312.5,
+      "hits": [
+        {
+          "text": "Substitutions for Spaghetti Aglio e Olio:\n- Instead of spaghetti use gluten-free spaghetti. Makes the dish gluten-free; check the cooking time on the pack.\n- Instead of chili flakes use fresh red chili. Use 1 small chili, thinly sliced, added with the garlic.",
+          "score": 7.58,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Steps for Spaghetti Aglio e Olio:\n1. Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.",
+          "score": 5.931,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Spaghetti Aglio e Olio. Italian dish. Serves 2. Cooking time: 17 minutes. About 650 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.",
+          "score": 4.231,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Ingredients for Spaghetti Aglio e Olio (serves 2):\n- 200 g spaghetti\n- 60 ml olive oil\n- 4 clove garlic\n- 0.5 tsp chili flakes\n- 10 g parsley\n- 1 tbsp salt",
+          "score": 1.992,
+          "recipe_id": "spaghetti_aglio_olio",
+          "title": "Spaghetti Aglio e Olio",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": true
+        }
+      ]
+    },
+    {
+      "id": "muneeb-01",
+      "rerank": true,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 332,
+      "vector_ms": 22.4,
+      "reranking_ms": 245.5,
+      "hits": [
+        {
+          "text": "Ingredients for Aloo Palak (Spinach and Potatoes) (serves 3):\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.5 g cayenne\n- 4 g salt\n- 5 ml lemon juice",
+          "score": 5.244,
+          "recipe_id": "aloo_palak",
+          "title": "Aloo Palak (Spinach and Potatoes)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Aloo Palak (Spinach and Potatoes). Pakistani dish. Serves 3. Cooking time: 35 minutes. About 300 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+          "score": 4.465,
+          "recipe_id": "aloo_palak",
+          "title": "Aloo Palak (Spinach and Potatoes)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Steps for Aloo Palak (Spinach and Potatoes):\n1. Boil the diced potato until tender, about 12 minutes, and drain. Finely chop the spinach.\n2. While the potato cooks, heat oil and cumin seeds and fry the onion for 6 minutes. Add the crushed garlic, ginger and slit chili.\n3. Stir in the chopped tomato, ground spices and salt. Cook for 3 minutes, then fry the spinach until the excess liquid evaporates, about 10 minutes.\n4. Fold the potato into the spinach and finish with lemon juice.",
+          "score": 2.436,
+          "recipe_id": "aloo_palak",
+          "title": "Aloo Palak (Spinach and Potatoes)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Substitutions for Aloo Palak (Spinach and Potatoes):\n- Instead of spinach use frozen chopped spinach. Thaw and drain before frying. Cook off excess moisture before folding in the potatoes.",
+          "score": -1.264,
+          "recipe_id": "aloo_palak",
+          "title": "Aloo Palak (Spinach and Potatoes)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        }
+      ]
+    },
+    {
+      "id": "muneeb-02",
+      "rerank": true,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 247,
+      "vector_ms": 23.6,
+      "reranking_ms": 176.4,
+      "hits": [
+        {
+          "text": "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+          "score": 5.4,
+          "recipe_id": "sooji_halwa",
+          "title": "Sooji ka Halwa (Semolina Pudding)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Ingredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom",
+          "score": -0.275,
+          "recipe_id": "sooji_halwa",
+          "title": "Sooji ka Halwa (Semolina Pudding)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Substitutions for Sooji ka Halwa (Semolina Pudding):\n- Instead of butter use ghee. Toast the semolina in the same weight of ghee. Both fats are milk-derived.",
+          "score": -1.269,
+          "recipe_id": "sooji_halwa",
+          "title": "Sooji ka Halwa (Semolina Pudding)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Steps for Sooji ka Halwa (Semolina Pudding):\n1. Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.\n2. Meanwhile crack the cardamom pods and heat them with the water and sugar until dissolved.\n3. Gradually stir the hot syrup into the toasted semolina, taking care with splashes. Stir over low heat for 3 to 4 minutes until thick. Lift out the pods before serving.",
+          "score": -1.738,
+          "recipe_id": "sooji_halwa",
+          "title": "Sooji ka Halwa (Semolina Pudding)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": true
+        }
+      ]
+    },
+    {
+      "id": "muneeb-03",
+      "rerank": true,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 343,
+      "vector_ms": 21.7,
+      "reranking_ms": 284.0,
+      "hits": [
+        {
+          "text": "Steps for Matar Pulao (Pea Pilaf):\n1. Rinse the rice and leave it submerged while preparing the onion.\n2. Brown the sliced onion in the oil for about 10 minutes. Stir in minced garlic, ginger and the whole spices for another minute.\n3. Cook the chopped tomato down for 4 minutes. Add peas, salt, pepper and the measured water and bring to a boil.\n4. Drain the rice, add it to the pot and simmer partially covered for 5 minutes. Cover tightly and cook on low for 15 minutes.\n5. Rest off the heat for 10 minutes before fluffing. Remove the bay leaf and cinnamon.",
+          "score": 3.032,
+          "recipe_id": "matar_pulao",
+          "title": "Matar Pulao (Pea Pilaf)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Matar Pulao (Pea Pilaf). Pakistani dish. Serves 4. Cooking time: 55 minutes. About 400 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+          "score": 1.843,
+          "recipe_id": "matar_pulao",
+          "title": "Matar Pulao (Pea Pilaf)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Ingredients for Matar Pulao (Pea Pilaf) (serves 4):\n- 285 g basmati rice\n- 40 g vegetable oil\n- 90 g onion\n- 12 g garlic\n- 7 g ginger\n- 0.2 g bay leaf\n- 2 g cumin seeds\n- 2 g coriander seeds\n- 2 g cinnamon stick\n- 80 g tomatoes\n- 0.5 g black pepper\n- 6 g salt\n- 145 g green peas\n- 650 ml water",
+          "score": -4.775,
+          "recipe_id": "matar_pulao",
+          "title": "Matar Pulao (Pea Pilaf)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Substitutions for Matar Pulao (Pea Pilaf):\n- Instead of vegetable oil use butter. Replace part of the oil with butter for a richer pilaf. This introduces milk.",
+          "score": -5.358,
+          "recipe_id": "matar_pulao",
+          "title": "Matar Pulao (Pea Pilaf)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        }
+      ]
+    },
+    {
+      "id": "muneeb-04",
+      "rerank": true,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 210,
+      "vector_ms": 31.8,
+      "reranking_ms": 277.2,
+      "hits": [
+        {
+          "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+          "score": 5.714,
+          "recipe_id": "mint_raita",
+          "title": "Mint Raita",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+          "score": 3.018,
+          "recipe_id": "mint_raita",
+          "title": "Mint Raita",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+          "score": -1.744,
+          "recipe_id": "mint_raita",
+          "title": "Mint Raita",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+          "score": -7.584,
+          "recipe_id": "mint_raita",
+          "title": "Mint Raita",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": true
+        }
+      ]
+    },
+    {
+      "id": "muneeb-05",
+      "rerank": true,
+      "hit_at_1": 1,
+      "hit_at_4": 1,
+      "recipe_recall_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "context_tokens": 353,
+      "vector_ms": 22.2,
+      "reranking_ms": 299.0,
+      "hits": [
+        {
+          "text": "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.",
+          "score": 5.751,
+          "recipe_id": "masoor_dal",
+          "title": "Masoor Dal (Split Red Lentils)",
+          "section": "substitutions",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Steps for Masoor Dal (Split Red Lentils):\n1. Rinse the lentils. Simmer in 770 ml of the water with the lid ajar for about 30 minutes until soft.\n2. In another pan heat the oil and cumin seeds, then brown the chopped onion for 7 minutes. Briefly fry the minced garlic and ginger.\n3. Cook the tomato, chili, ground spices and salt in the onion mixture for 3 minutes. Stir in the lentils and remaining water.\n4. Simmer together for 5 minutes. Melt in the butter, then add lemon juice and chopped cilantro off the heat.",
+          "score": 3.886,
+          "recipe_id": "masoor_dal",
+          "title": "Masoor Dal (Split Red Lentils)",
+          "section": "steps",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Ingredients for Masoor Dal (Split Red Lentils) (serves 4):\n- 190 g split red lentils\n- 1005 ml water\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 110 g onion\n- 16 g garlic\n- 5 g ginger\n- 160 g tomatoes\n- 4 g green chili\n- 2 g ground cumin\n- 2 g ground coriander\n- 0.5 g cayenne\n- 1.5 g turmeric\n- 6 g salt\n- 14 g butter\n- 5 ml lemon juice\n- 3 g cilantro",
+          "score": -1.409,
+          "recipe_id": "masoor_dal",
+          "title": "Masoor Dal (Split Red Lentils)",
+          "section": "ingredients",
+          "strategy": "section",
+          "reranked": true
+        },
+        {
+          "text": "Masoor Dal (Split Red Lentils). Pakistani dish. Serves 4. Cooking time: 45 minutes. About 350 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+          "score": -2.744,
+          "recipe_id": "masoor_dal",
+          "title": "Masoor Dal (Split Red Lentils)",
+          "section": "overview",
+          "strategy": "section",
+          "reranked": true
+        }
+      ]
+    }
+  ]
+}

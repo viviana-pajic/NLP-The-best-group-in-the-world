@@ -1,0 +1,668 @@
+{
+  "publisher": "Tea for Turmeric (Izzah Cheema)",
+  "accessed": "2026-12-09",
+  "verification": "Publisher Recipe JSON-LD extracted automatically. Normalization, substitutions and directions are Codex adaptations. No human review or kitchen testing yet.",
+  "method": "Read each publisher card, resolve ranges to one batch and convert household measures to approximate metric weights. The recipe ingredients are the adopted quantities. Vegetable and herb sizes vary. As a guide: US cup about 237 ml, tbsp 15 ml, tsp 5 ml, garlic clove 4 g. Heat, timing and water are approximate.",
+  "nutrition": {
+    "source": "https://fdc.nal.usda.gov/download-datasets/",
+    "release": "USDA FoodData Central SR Legacy April 2018, nutrient 1008 (kcal per 100 g).",
+    "method": "Sum grams consumed times kcal/100 g divided by 100, divide by servings and round to nearest 10 kcal. Include all oil, approximate dairy and juice as 1 g/ml, egg contents as 50 g/piece and edible meat as 70% of skinless bone-in chicken. Ignore discarded whole spices and tea leaves. Blend, spice, chicken-cut and rice records are proxies.",
+    "ingredients": {
+      "basmati rice": {
+        "fdc_id": 169756,
+        "description": "Rice, white, long-grain, regular, raw, unenriched",
+        "kcal_per_100g": 365
+      },
+      "vegetable oil": {
+        "fdc_id": 172336,
+        "description": "Oil, canola",
+        "kcal_per_100g": 884
+      },
+      "onion": {
+        "fdc_id": 170000,
+        "description": "Onions, raw",
+        "kcal_per_100g": 40
+      },
+      "garlic": {
+        "fdc_id": 169230,
+        "description": "Garlic, raw",
+        "kcal_per_100g": 149
+      },
+      "ginger": {
+        "fdc_id": 169231,
+        "description": "Ginger root, raw",
+        "kcal_per_100g": 80
+      },
+      "bay leaf": {
+        "fdc_id": 170917,
+        "description": "Spices, bay leaf",
+        "kcal_per_100g": 313
+      },
+      "cumin seeds": {
+        "fdc_id": 170923,
+        "description": "Spices, cumin seed",
+        "kcal_per_100g": 375
+      },
+      "coriander seeds": {
+        "fdc_id": 170922,
+        "description": "Spices, coriander seed",
+        "kcal_per_100g": 298
+      },
+      "cinnamon stick": {
+        "fdc_id": 171320,
+        "description": "Spices, cinnamon, ground",
+        "kcal_per_100g": 247
+      },
+      "tomatoes": {
+        "fdc_id": 170457,
+        "description": "Tomatoes, red, ripe, raw, year round average",
+        "kcal_per_100g": 18
+      },
+      "black pepper": {
+        "fdc_id": 170931,
+        "description": "Spices, pepper, black",
+        "kcal_per_100g": 251
+      },
+      "salt": {
+        "fdc_id": 173468,
+        "description": "Salt, table",
+        "kcal_per_100g": 0
+      },
+      "green peas": {
+        "fdc_id": 170016,
+        "description": "Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)",
+        "kcal_per_100g": 77
+      },
+      "water": {
+        "fdc_id": 173647,
+        "description": "Beverages, water, tap, drinking",
+        "kcal_per_100g": 0
+      },
+      "cucumber": {
+        "fdc_id": 168409,
+        "description": "Cucumber, with peel, raw",
+        "kcal_per_100g": 15
+      },
+      "cilantro": {
+        "fdc_id": 169997,
+        "description": "Coriander (cilantro) leaves, raw",
+        "kcal_per_100g": 23
+      },
+      "spinach": {
+        "fdc_id": 168462,
+        "description": "Spinach, raw",
+        "kcal_per_100g": 23
+      },
+      "potatoes": {
+        "fdc_id": 170026,
+        "description": "Potatoes, flesh and skin, raw",
+        "kcal_per_100g": 77
+      },
+      "green chili": {
+        "fdc_id": 170497,
+        "description": "Peppers, hot chili, green, raw",
+        "kcal_per_100g": 40
+      },
+      "ground coriander": {
+        "fdc_id": 170922,
+        "description": "Spices, coriander seed",
+        "kcal_per_100g": 298
+      },
+      "ground cumin": {
+        "fdc_id": 170923,
+        "description": "Spices, cumin seed",
+        "kcal_per_100g": 375
+      },
+      "turmeric": {
+        "fdc_id": 172231,
+        "description": "Spices, turmeric, ground",
+        "kcal_per_100g": 312
+      },
+      "cayenne": {
+        "fdc_id": 170932,
+        "description": "Spices, pepper, red or cayenne",
+        "kcal_per_100g": 318
+      },
+      "butter": {
+        "fdc_id": 173430,
+        "description": "Butter, without salt",
+        "kcal_per_100g": 717
+      },
+      "semolina": {
+        "fdc_id": 168933,
+        "description": "Semolina, unenriched",
+        "kcal_per_100g": 360
+      },
+      "sugar": {
+        "fdc_id": 169655,
+        "description": "Sugars, granulated",
+        "kcal_per_100g": 387
+      },
+      "green cardamom": {
+        "fdc_id": 170919,
+        "description": "Spices, cardamom",
+        "kcal_per_100g": 311
+      },
+      "split red lentils": {
+        "fdc_id": 174284,
+        "description": "Lentils, pink or red, raw",
+        "kcal_per_100g": 358
+      },
+      "plain yogurt": {
+        "fdc_id": 171284,
+        "description": "Yogurt, plain, whole milk",
+        "kcal_per_100g": 61
+      },
+      "milk": {
+        "fdc_id": 171265,
+        "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+        "kcal_per_100g": 61
+      },
+      "cauliflower": {
+        "fdc_id": 169986,
+        "description": "Cauliflower, raw",
+        "kcal_per_100g": 25
+      },
+      "minced beef": {
+        "fdc_id": 174036,
+        "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+        "kcal_per_100g": 254
+      },
+      "mint": {
+        "fdc_id": 173475,
+        "description": "Spearmint, fresh",
+        "kcal_per_100g": 44
+      },
+      "chili flakes": {
+        "fdc_id": 170932,
+        "description": "Spices, pepper, red or cayenne",
+        "kcal_per_100g": 318
+      },
+      "garam masala": {
+        "fdc_id": 170924,
+        "description": "Spices, curry powder",
+        "kcal_per_100g": 325
+      },
+      "chicken": {
+        "fdc_id": 171052,
+        "description": "Chicken, broilers or fryers, meat only, raw",
+        "kcal_per_100g": 119
+      },
+      "fresh okra": {
+        "fdc_id": 169260,
+        "description": "Okra, raw",
+        "kcal_per_100g": 33
+      },
+      "black tea leaves": {
+        "fdc_id": 173227,
+        "description": "Beverages, tea, black, brewed, prepared with tap water",
+        "kcal_per_100g": 1
+      },
+      "eggs": {
+        "fdc_id": 171287,
+        "description": "Egg, whole, raw, fresh",
+        "kcal_per_100g": 143
+      },
+      "tomato paste": {
+        "fdc_id": 170459,
+        "description": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+        "kcal_per_100g": 82
+      },
+      "tandoori masala": {
+        "fdc_id": 170924,
+        "description": "Spices, curry powder",
+        "kcal_per_100g": 325
+      },
+      "sweet paprika": {
+        "fdc_id": 171329,
+        "description": "Spices, paprika",
+        "kcal_per_100g": 282
+      },
+      "atta flour": {
+        "fdc_id": 168893,
+        "description": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+        "kcal_per_100g": 340
+      },
+      "lemon juice": {
+        "fdc_id": 167747,
+        "description": "Lemon juice, raw",
+        "kcal_per_100g": 22
+      },
+      "liquid whipping cream": {
+        "fdc_id": 170859,
+        "description": "Cream, fluid, heavy whipping",
+        "kcal_per_100g": 340
+      },
+      "ice cubes": {
+        "fdc_id": 173647,
+        "description": "Beverages, water, tap, drinking",
+        "kcal_per_100g": 0
+      }
+    }
+  },
+  "human_review": "Review every yield, translation, substitution, elapsed time, edible-weight estimate and purchased ingredient label before submission.",
+  "recipes": [
+    {
+      "id": "matar_pulao",
+      "url": "https://www.teaforturmeric.com/matar-pulao-peas-pulao/",
+      "adaptation": "Use only oil for the base. Omit black cardamom, optional chili and garnish. Allow 10 minutes for the final rest. The adapted 55 minutes includes time to toast aromatics and a final 10-minute rest. The card headline is 40 minutes. Garam masala is omitted in the batch; recheck seasoning in the kitchen.",
+      "consumed_grams": {
+        "basmati rice": 285,
+        "vegetable oil": 40,
+        "onion": 90,
+        "garlic": 12,
+        "ginger": 7,
+        "bay leaf": 0,
+        "cumin seeds": 2,
+        "coriander seeds": 2,
+        "cinnamon stick": 0,
+        "tomatoes": 80,
+        "black pepper": 0.5,
+        "salt": 6,
+        "green peas": 145,
+        "water": 650
+      },
+      "batch_kcal": 1594.1,
+      "publisher_card": {
+        "title": "Matar Pulao (Peas Pulao) - 20-Minute Prep!",
+        "yield": [
+          "4"
+        ],
+        "headline_duration_iso8601": "PT40M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "kachumber",
+      "url": "https://www.teaforturmeric.com/kachumber-salad/",
+      "adaptation": "Choose the immediate-serving option and the middle of the citrus range. The lemon quantity is juice. The source specifies red onion; the adaptation uses the team onion default. Recorded pieces have standard metric weights.",
+      "consumed_grams": {
+        "tomatoes": 120,
+        "cucumber": 120,
+        "onion": 35,
+        "cilantro": 4,
+        "lemon juice": 10,
+        "salt": 1.5,
+        "black pepper": 0.5
+      },
+      "batch_kcal": 57.98,
+      "publisher_card": {
+        "title": "SUPER SIMPLE KACHUMBER SALAD",
+        "yield": [
+          "4",
+          "4 servings"
+        ],
+        "headline_duration_iso8601": "PT5M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "aloo_palak",
+      "url": "https://www.teaforturmeric.com/easy-spinach-potato-curry-aloo-palak/",
+      "adaptation": "Omit the optional ghee and garam masala. Allow time for washing and boiling.",
+      "consumed_grams": {
+        "spinach": 450,
+        "potatoes": 250,
+        "vegetable oil": 54,
+        "cumin seeds": 2,
+        "onion": 150,
+        "green chili": 5,
+        "garlic": 12,
+        "ginger": 5,
+        "tomatoes": 125,
+        "ground coriander": 2,
+        "ground cumin": 1,
+        "turmeric": 1,
+        "cayenne": 0.5,
+        "salt": 4,
+        "lemon juice": 5
+      },
+      "batch_kcal": 902.76,
+      "publisher_card": {
+        "title": "30-Minute Aloo Palak (Spinach and Potato Curry)",
+        "yield": [
+          "3",
+          "3 servings"
+        ],
+        "headline_duration_iso8601": "PT30M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "sooji_halwa",
+      "url": "https://www.teaforturmeric.com/traditional-sooji-ka-halwa-semolina-halwa/",
+      "adaptation": "Plain version without saffron, almonds or rose water. Use granulated sugar. Semolina is wheat. Butter is selected rather than ghee. Both retain a milk warning. Optional almonds are absent from this preparation.",
+      "consumed_grams": {
+        "butter": 113,
+        "semolina": 165,
+        "water": 590,
+        "sugar": 150,
+        "green cardamom": 0
+      },
+      "batch_kcal": 1984.71,
+      "publisher_card": {
+        "title": "Sooji ka Halwa (Semolina Halwa) - 20 Minute Recipe!",
+        "yield": [
+          "4",
+          "4 servings"
+        ],
+        "headline_duration_iso8601": "PT20M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "masoor_dal",
+      "url": "https://www.teaforturmeric.com/masoor-dal/",
+      "adaptation": "Stovetop method includes the extra cup of water at the mixing stage. Choose butter and omit optional fenugreek and garam masala.",
+      "consumed_grams": {
+        "split red lentils": 190,
+        "water": 1005,
+        "vegetable oil": 54,
+        "cumin seeds": 2,
+        "onion": 110,
+        "garlic": 16,
+        "ginger": 5,
+        "tomatoes": 160,
+        "green chili": 4,
+        "ground cumin": 2,
+        "ground coriander": 2,
+        "cayenne": 0.5,
+        "turmeric": 1.5,
+        "salt": 6,
+        "butter": 14,
+        "lemon juice": 5,
+        "cilantro": 3
+      },
+      "batch_kcal": 1389.2,
+      "publisher_card": {
+        "title": "My Go-To Masoor Dal Recipe (Red Lentil Dal)",
+        "yield": [
+          "4",
+          "4 servings"
+        ],
+        "headline_duration_iso8601": "PT45M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "sweet_lassi",
+      "url": "https://www.teaforturmeric.com/lassi/",
+      "adaptation": "Assume ice is available, choose the lower milk quantity and weigh ice as 100 g. Freezing new ice is outside the 5-minute serving time. The publisher lists heavy whipping cream and permits half-and-half. Both are dairy.",
+      "consumed_grams": {
+        "plain yogurt": 365,
+        "milk": 180,
+        "ice cubes": 100,
+        "sugar": 58,
+        "liquid whipping cream": 45
+      },
+      "batch_kcal": 709.91,
+      "publisher_card": {
+        "title": "The Perfect Sweet Lassi Recipe",
+        "yield": [
+          "2",
+          "2 lassis or 4 cups (32 oz) total"
+        ],
+        "headline_duration_iso8601": "PT5M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "aloo_gobi",
+      "url": "https://www.teaforturmeric.com/aloo-gobi/",
+      "adaptation": "Omit optional soy sauce and finishing garam masala. Specify edible trimmed weights for cauliflower and potatoes.",
+      "consumed_grams": {
+        "vegetable oil": 54,
+        "cumin seeds": 2,
+        "onion": 150,
+        "garlic": 20,
+        "ginger": 8,
+        "tomatoes": 160,
+        "ground coriander": 4,
+        "ground cumin": 2,
+        "turmeric": 1.5,
+        "cayenne": 0.5,
+        "black pepper": 0.5,
+        "salt": 6,
+        "cauliflower": 450,
+        "potatoes": 250,
+        "green chili": 4,
+        "lemon juice": 5,
+        "cilantro": 4
+      },
+      "batch_kcal": 945.42,
+      "publisher_card": {
+        "title": "Cauliflower and Potato Curry (Aloo Gobi)",
+        "yield": [
+          "4",
+          "4 servings"
+        ],
+        "headline_duration_iso8601": "PT50M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "seekh_kebab",
+      "url": "https://www.teaforturmeric.com/baked-pakistani-seekh-kabob/",
+      "adaptation": "Translate ten skewers into five two-kebab portions. The publisher specifies 454 g ground beef at 20% fat, consistent with the calorie reference. Choose the pan method and estimate retained oil. Omit papaya and side sauce. Publisher onion, green chilli and mint weights are approximately 75?85 g, 5 g and 2 g. Adapted amounts intentionally differ to fix one batch. The yield is two kebabs per serving.",
+      "consumed_grams": {
+        "minced beef": 454,
+        "coriander seeds": 4,
+        "cumin seeds": 4,
+        "onion": 60,
+        "green chili": 12,
+        "cilantro": 8,
+        "mint": 3,
+        "salt": 5,
+        "garlic": 9,
+        "ginger": 6,
+        "black pepper": 2,
+        "chili flakes": 1,
+        "garam masala": 2,
+        "vegetable oil": 14
+      },
+      "batch_kcal": 1368.71,
+      "publisher_card": {
+        "title": "Pakistani Seekh Kebab (Ground Beef Skewers)",
+        "yield": [
+          "10",
+          "10 kababs"
+        ],
+        "headline_duration_iso8601": "PT80M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "mint_raita",
+      "url": "https://www.teaforturmeric.com/cilantro-mint-raita-dahi-pudina-chutney/",
+      "adaptation": "Use the base 3 tbsp of blending water and a small deseeded piece of fresh chili.",
+      "consumed_grams": {
+        "cumin seeds": 1,
+        "cilantro": 8,
+        "mint": 5,
+        "green chili": 1,
+        "garlic": 2,
+        "salt": 1.5,
+        "lemon juice": 7.5,
+        "plain yogurt": 185,
+        "water": 45
+      },
+      "batch_kcal": 125.67,
+      "publisher_card": {
+        "title": "10-Minute Mint Raita (Restaurant-Style)",
+        "yield": [
+          "4",
+          "4 servings"
+        ],
+        "headline_duration_iso8601": "PT10M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "chicken_karahi",
+      "url": "https://www.teaforturmeric.com/chicken-karahi/",
+      "adaptation": "Use oil only in the base and combine duplicate ginger and chili entries. Bone-in chicken quantity includes bone. The publisher range uses bone-in chicken and allows oil in place of ghee. The 70% edible weight is an estimate, sensitive to the cut and trimming.",
+      "consumed_grams": {
+        "chicken": 644,
+        "vegetable oil": 54,
+        "onion": 90,
+        "garlic": 32,
+        "ginger": 16,
+        "green chili": 12,
+        "tomatoes": 650,
+        "ground coriander": 4,
+        "ground cumin": 2,
+        "cayenne": 2,
+        "salt": 7,
+        "plain yogurt": 60,
+        "black pepper": 2,
+        "garam masala": 1,
+        "cilantro": 3
+      },
+      "batch_kcal": 1533.34,
+      "publisher_card": {
+        "title": "Pakistani Chicken Karahi",
+        "yield": [
+          "6",
+          "6 servings"
+        ],
+        "headline_duration_iso8601": "PT45M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "bhindi_masala",
+      "url": "https://www.teaforturmeric.com/bhindi-okra-curry/",
+      "adaptation": "Use fresh okra. The publisher lists 300 g onion and 200 to 225 g tomatoes. This version intentionally uses 180 g onion and 240 g tomatoes with 75 g total oil. Use two thirds of the oil across two okra-frying batches and one third for the onion and masala. Optional cilantro is omitted.",
+      "consumed_grams": {
+        "fresh okra": 454,
+        "vegetable oil": 75,
+        "onion": 180,
+        "garlic": 8,
+        "ginger": 4,
+        "tomatoes": 240,
+        "salt": 5,
+        "cumin seeds": 2,
+        "ground coriander": 2,
+        "ground cumin": 2,
+        "turmeric": 1.5,
+        "cayenne": 0.5,
+        "green chili": 4,
+        "lemon juice": 2.5
+      },
+      "batch_kcal": 972.52,
+      "publisher_card": {
+        "title": "Easy & Authentic Bhindi Masala (Okra Curry)",
+        "yield": [
+          "4",
+          "4 servings"
+        ],
+        "headline_duration_iso8601": "PT40M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "doodh_chai",
+      "url": "https://www.teaforturmeric.com/authentic-pakistani-chai/",
+      "adaptation": "Estimate 10 minutes including boiling. Set the optional sweetener to 4 g per cup. The leaves and pods are strained.",
+      "consumed_grams": {
+        "water": 295,
+        "milk": 240,
+        "black tea leaves": 0,
+        "green cardamom": 0,
+        "sugar": 8
+      },
+      "batch_kcal": 177.36,
+      "publisher_card": {
+        "title": "Authentic Pakistani Chai",
+        "yield": [
+          "2",
+          "2 servings"
+        ],
+        "headline_duration_iso8601": null,
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "aloo_anday",
+      "url": "https://www.teaforturmeric.com/scrambled-egg-and-potato-curry/",
+      "adaptation": "Use a modest amount of cayenne in place of mild chili powder and include chopping in elapsed time.",
+      "consumed_grams": {
+        "vegetable oil": 54,
+        "cumin seeds": 2,
+        "onion": 150,
+        "tomatoes": 100,
+        "potatoes": 320,
+        "ground cumin": 2,
+        "ground coriander": 2,
+        "cayenne": 1,
+        "turmeric": 1.5,
+        "salt": 6,
+        "eggs": 300,
+        "cilantro": 5,
+        "green chili": 5
+      },
+      "batch_kcal": 1262.73,
+      "publisher_card": {
+        "title": "Aloo Anday Ki Bhujia (Bhurji)",
+        "yield": [
+          "4",
+          "4 servings"
+        ],
+        "headline_duration_iso8601": "PT35M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "tandoori_chicken",
+      "url": "https://www.teaforturmeric.com/baked-tandoori-chicken-curry/",
+      "adaptation": "Assign 1.5 kg to one jointed chicken. Include the minimum two-hour marinade. Use a salt-free spice-only tandoori blend. Check its label. The headline is 85 minutes. Refrigerated marination adds 120 minutes. Calories count the entire listed yogurt, oil and marinade ingredients. Actual drained marinade retention is unknown.",
+      "consumed_grams": {
+        "chicken": 1050,
+        "onion": 150,
+        "plain yogurt": 365,
+        "tomato paste": 35,
+        "vegetable oil": 41,
+        "garlic": 4,
+        "ginger": 2,
+        "tandoori masala": 12,
+        "cumin seeds": 3,
+        "sweet paprika": 2,
+        "cayenne": 0.5,
+        "salt": 5,
+        "green chili": 4,
+        "cilantro": 8,
+        "lemon juice": 10
+      },
+      "batch_kcal": 1993.97,
+      "publisher_card": {
+        "title": "Baked Tandoori Chicken Curry (Easy & Authentic)",
+        "yield": [
+          "8",
+          "8 servings"
+        ],
+        "headline_duration_iso8601": "PT85M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    },
+    {
+      "id": "chapati",
+      "url": "https://www.teaforturmeric.com/roti-chapati/",
+      "adaptation": "Use the publisher's gram weights, omit optional finishing butter and allow time for resting and griddling five breads. The 70:30 replacement is grounded in the publisher note. White whole wheat and plain flour both contain gluten.",
+      "consumed_grams": {
+        "atta flour": 280,
+        "salt": 1.5,
+        "water": 227
+      },
+      "batch_kcal": 952,
+      "publisher_card": {
+        "title": "EASY ROTI RECIPE (CHAPATI) - Puffs Every Time!",
+        "yield": [
+          "5",
+          "5 rotis"
+        ],
+        "headline_duration_iso8601": "PT20M",
+        "review_status": "Compared with downloaded publisher Recipe JSON-LD. Human kitchen verification pending."
+      }
+    }
+  ]
+}

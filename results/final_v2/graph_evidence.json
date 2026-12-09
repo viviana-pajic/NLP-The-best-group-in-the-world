@@ -1,0 +1,146 @@
+[
+  {
+    "recipe": "chapati",
+    "question": "What replaces atta in Chapati?",
+    "vector_ms": 2027.26,
+    "mcp_graph_ms": 1044.9,
+    "vector_hits": [
+      {
+        "text": "Substitutions for Chapati (Whole Wheat Roti):\n- Instead of atta flour use white whole wheat flour and plain flour. For 280 g atta, mix 196 g white whole wheat flour and 84 g plain flour. Adjust water as the dough forms.",
+        "score": 0.808,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Chapati (Whole Wheat Roti) (serves 5):\n- 280 g atta flour\n- 1.5 g salt\n- 227 ml water",
+        "score": 0.777,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Chapati (Whole Wheat Roti):\n1. Combine the atta and salt, gradually working in the water. Knead for about 8 minutes until smooth.\n2. Cover for 10 to 15 minutes. Divide into five balls and roll each into a thin circle, dusting lightly as needed.\n3. Cook on a hot dry griddle. Turn as soon as the surface sets, then turn again once brown spots form. Press the edges lightly to help the bread puff.\n4. Wrap the finished rounds in a clean cloth while cooking the rest.",
+        "score": 0.737,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Chapati (Whole Wheat Roti). Pakistani dish. Serves 5. Cooking time: 40 minutes. About 190 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.",
+        "score": 0.721,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "graph_paths": [
+      {
+        "recipe": "Chapati (Whole Wheat Roti)",
+        "original": "atta flour",
+        "target": "white whole wheat flour and plain flour",
+        "note": "For 280 g atta, mix 196 g white whole wheat flour and 84 g plain flour. Adjust water as the dough forms.",
+        "unit": "g",
+        "source": "https://www.teaforturmeric.com/roti-chapati/",
+        "parts": [
+          {
+            "name": "flour",
+            "check_label": false,
+            "ratio": 0.3,
+            "allergens": [
+              "gluten"
+            ]
+          },
+          {
+            "name": "white whole wheat flour",
+            "check_label": false,
+            "ratio": 0.7,
+            "allergens": [
+              "gluten"
+            ]
+          }
+        ],
+        "conflicts": false,
+        "label_check": false
+      }
+    ],
+    "vector_target_text_present": true,
+    "graph_replacement_allergen_explicit": true
+  },
+  {
+    "recipe": "sweet_lassi",
+    "question": "What replaces liquid whipping cream in Sweet Lassi?",
+    "vector_ms": 24.75,
+    "mcp_graph_ms": 25.7,
+    "vector_hits": [
+      {
+        "text": "Substitutions for Sweet Lassi:\n- Instead of liquid whipping cream use half-and-half. Use the same volume for a lighter drink that still contains milk.",
+        "score": 0.901,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Sweet Lassi (serves 2):\n- 365 g plain yogurt\n- 180 ml milk\n- 100 g ice cubes\n- 58 g sugar\n- 45 ml liquid whipping cream",
+        "score": 0.817,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Sweet Lassi:\n1. Have 100 g of ready-made ice cubes on hand. The five-minute preparation starts with the ice ready.\n2. Blend the ice, yogurt, milk, sugar and liquid whipping cream on high for about a minute until foamy. Divide between two glasses.",
+        "score": 0.796,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Sweet Lassi. Pakistani dish. Serves 2. Cooking time: 5 minutes. About 350 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+        "score": 0.723,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      }
+    ],
+    "graph_paths": [
+      {
+        "recipe": "Sweet Lassi",
+        "original": "liquid whipping cream",
+        "target": "half-and-half",
+        "note": "Use the same volume for a lighter drink that still contains milk.",
+        "unit": "ml",
+        "source": "https://www.teaforturmeric.com/lassi/",
+        "parts": [
+          {
+            "name": "half-and-half",
+            "check_label": false,
+            "ratio": 1.0,
+            "allergens": [
+              "milk"
+            ]
+          }
+        ],
+        "conflicts": false,
+        "label_check": false
+      }
+    ],
+    "vector_target_text_present": true,
+    "graph_replacement_allergen_explicit": true
+  }
+]

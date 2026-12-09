@@ -118,5 +118,77 @@
     "expected_route": "conversation",
     "expected_recipe_ids": [],
     "reference": "A brief acknowledgment such as 'You're welcome!' is sufficient."
+  },
+  {
+    "id": "muneeb-01",
+    "author": "Muneeb",
+    "category": "lookup",
+    "history": [],
+    "user_input": "How much spinach and potato go into Aloo Palak for three people?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "aloo_palak"
+    ],
+    "reference": "For three servings use 450 g spinach and 250 g potatoes."
+  },
+  {
+    "id": "muneeb-02",
+    "author": "Muneeb",
+    "category": "lookup",
+    "history": [],
+    "user_input": "Which allergens does Sooji ka Halwa list?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "sooji_halwa"
+    ],
+    "reference": "The recipe lists milk and gluten."
+  },
+  {
+    "id": "muneeb-03",
+    "author": "Muneeb",
+    "category": "lookup",
+    "history": [],
+    "user_input": "How long does Matar Pulao steam on low, and when do I fluff it?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "matar_pulao"
+    ],
+    "reference": "Cook covered on low for 15 minutes, then rest off the heat for 10 minutes before fluffing."
+  },
+  {
+    "id": "muneeb-04",
+    "author": "Muneeb",
+    "category": "substitution",
+    "history": [],
+    "user_input": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "mint_raita"
+    ],
+    "reference": "Use 1 g ground cumin and skip toasting and grinding the seeds."
+  },
+  {
+    "id": "muneeb-05",
+    "author": "Muneeb",
+    "category": "substitution",
+    "history": [],
+    "user_input": "How can I finish Masoor Dal without butter?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "masoor_dal"
+    ],
+    "reference": "Omit the finishing butter or use 14 g vegetable oil for a dairy-free batch."
+  },
+  {
+    "id": "muneeb-06",
+    "author": "Muneeb",
+    "category": "conversational",
+    "history": [
+      "Scale Chapati to 10 servings."
+    ],
+    "user_input": "Which recipe did we pick?",
+    "expected_route": "conversation",
+    "expected_recipe_ids": [],
+    "reference": "The selected recipe is Chapati (Whole Wheat Roti), with the batch scaled to 10 servings."
   }
 ]

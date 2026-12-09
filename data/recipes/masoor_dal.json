@@ -1,0 +1,115 @@
+{
+  "id": "masoor_dal",
+  "title": "Masoor Dal (Split Red Lentils)",
+  "cuisine": "Pakistani",
+  "servings": 4,
+  "cooking_time_min": 45,
+  "calories_per_serving": 350,
+  "dietary_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "split red lentils",
+      "quantity": 190,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 1005,
+      "unit": "ml"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 54,
+      "unit": "g"
+    },
+    {
+      "name": "cumin seeds",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 110,
+      "unit": "g"
+    },
+    {
+      "name": "garlic",
+      "quantity": 16,
+      "unit": "g"
+    },
+    {
+      "name": "ginger",
+      "quantity": 5,
+      "unit": "g"
+    },
+    {
+      "name": "tomatoes",
+      "quantity": 160,
+      "unit": "g"
+    },
+    {
+      "name": "green chili",
+      "quantity": 4,
+      "unit": "g"
+    },
+    {
+      "name": "ground cumin",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "ground coriander",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "cayenne",
+      "quantity": 0.5,
+      "unit": "g"
+    },
+    {
+      "name": "turmeric",
+      "quantity": 1.5,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 6,
+      "unit": "g"
+    },
+    {
+      "name": "butter",
+      "quantity": 14,
+      "unit": "g"
+    },
+    {
+      "name": "lemon juice",
+      "quantity": 5,
+      "unit": "ml"
+    },
+    {
+      "name": "cilantro",
+      "quantity": 3,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Rinse the lentils. Simmer in 770 ml of the water with the lid ajar for about 30 minutes until soft.",
+    "In another pan heat the oil and cumin seeds, then brown the chopped onion for 7 minutes. Briefly fry the minced garlic and ginger.",
+    "Cook the tomato, chili, ground spices and salt in the onion mixture for 3 minutes. Stir in the lentils and remaining water.",
+    "Simmer together for 5 minutes. Melt in the butter, then add lemon juice and chopped cilantro off the heat."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "butter",
+      "substitute": "vegetable oil",
+      "note": "For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead."
+    }
+  ]
+}

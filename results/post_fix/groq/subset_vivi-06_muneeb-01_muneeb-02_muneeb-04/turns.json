@@ -1,0 +1,690 @@
+[
+  {
+    "id": "vivi-06",
+    "author": "Vivi",
+    "category": "retrieval_then_tool",
+    "history": [
+      "What do I need for Bosnian grah?"
+    ],
+    "user_input": "Scale it to 8 servings.",
+    "expected_route": "mcp_tool",
+    "expected_recipe_ids": [
+      "bosnian_grah"
+    ],
+    "reference": "For 8 servings: 1000 g white beans, 600 g smoked beef, 4 onions, 2 carrots, 6 cloves garlic, 6 tbsp vegetable oil, 2 tbsp sweet paprika, 2 tbsp tomato paste, 4 bay leaves, 2 tsp salt, 1 tsp black pepper and 4 l water.",
+    "turns": [
+      {
+        "question": "What do I need for Bosnian grah?",
+        "request_question": "What do I need for Bosnian grah?",
+        "resolved_recipe_id": "bosnian_grah",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Bosnian Grah (Bean Stew with Smoked Beef) (4 servings)\n\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+        "last_source": "The answer used the saved recipe for Bosnian Grah (Bean Stew with Smoked Beef).",
+        "selected_recipe_id": "bosnian_grah",
+        "selected_recipe_title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "white beans",
+            "quantity": 500,
+            "unit": "g"
+          },
+          {
+            "name": "smoked beef",
+            "quantity": 300,
+            "unit": "g"
+          },
+          {
+            "name": "onion",
+            "quantity": 2,
+            "unit": "piece"
+          },
+          {
+            "name": "carrot",
+            "quantity": 1,
+            "unit": "piece"
+          },
+          {
+            "name": "garlic",
+            "quantity": 3,
+            "unit": "clove"
+          },
+          {
+            "name": "vegetable oil",
+            "quantity": 3,
+            "unit": "tbsp"
+          },
+          {
+            "name": "sweet paprika",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "name": "tomato paste",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "name": "bay leaf",
+            "quantity": 2,
+            "unit": "piece"
+          },
+          {
+            "name": "salt",
+            "quantity": 1,
+            "unit": "tsp"
+          },
+          {
+            "name": "black pepper",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "name": "water",
+            "quantity": 2,
+            "unit": "l"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": true,
+        "component_ms": {},
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Bosnian Grah (Bean Stew with Smoked Beef) (4 servings)\n\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 39.0,
+          "ttft_ms": null
+        }
+      },
+      {
+        "question": "Scale it to 8 servings.",
+        "request_question": "Scale it to 8 servings.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Bosnian Grah (Bean Stew with Smoked Beef) scaled to 8 servings\n- 1000 g white beans\n- 600 g smoked beef\n- 4 piece onion\n- 2 piece carrot\n- 6 clove garlic\n- 6 tbsp vegetable oil\n- 2 tbsp sweet paprika\n- 2 tbsp tomato paste\n- 4 piece bay leaf\n- 2 tsp salt\n- 1 tsp black pepper\n- 4 l water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Bosnian Grah (Bean Stew with Smoked Beef).",
+        "selected_recipe_id": "bosnian_grah",
+        "selected_recipe_title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+        "selected_recipe_servings": 8,
+        "selected_recipe_ingredients": [
+          {
+            "name": "white beans",
+            "quantity": 1000.0,
+            "unit": "g"
+          },
+          {
+            "name": "smoked beef",
+            "quantity": 600.0,
+            "unit": "g"
+          },
+          {
+            "name": "onion",
+            "quantity": 4.0,
+            "unit": "piece"
+          },
+          {
+            "name": "carrot",
+            "quantity": 2.0,
+            "unit": "piece"
+          },
+          {
+            "name": "garlic",
+            "quantity": 6.0,
+            "unit": "clove"
+          },
+          {
+            "name": "vegetable oil",
+            "quantity": 6.0,
+            "unit": "tbsp"
+          },
+          {
+            "name": "sweet paprika",
+            "quantity": 2.0,
+            "unit": "tbsp"
+          },
+          {
+            "name": "tomato paste",
+            "quantity": 2.0,
+            "unit": "tbsp"
+          },
+          {
+            "name": "bay leaf",
+            "quantity": 4.0,
+            "unit": "piece"
+          },
+          {
+            "name": "salt",
+            "quantity": 2.0,
+            "unit": "tsp"
+          },
+          {
+            "name": "black pepper",
+            "quantity": 1.0,
+            "unit": "tsp"
+          },
+          {
+            "name": "water",
+            "quantity": 4.0,
+            "unit": "l"
+          }
+        ],
+        "route": "mcp_tool",
+        "action": "mcp_tool",
+        "target_servings": 8.0,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "scale_recipe",
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 234.5
+        },
+        "tool_arguments": {
+          "recipe_id": "bosnian_grah",
+          "target_servings": 8
+        },
+        "tool_result": {
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "servings": 8,
+          "ingredients": [
+            {
+              "name": "white beans",
+              "quantity": 1000.0,
+              "unit": "g"
+            },
+            {
+              "name": "smoked beef",
+              "quantity": 600.0,
+              "unit": "g"
+            },
+            {
+              "name": "onion",
+              "quantity": 4.0,
+              "unit": "piece"
+            },
+            {
+              "name": "carrot",
+              "quantity": 2.0,
+              "unit": "piece"
+            },
+            {
+              "name": "garlic",
+              "quantity": 6.0,
+              "unit": "clove"
+            },
+            {
+              "name": "vegetable oil",
+              "quantity": 6.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "sweet paprika",
+              "quantity": 2.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "tomato paste",
+              "quantity": 2.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "bay leaf",
+              "quantity": 4.0,
+              "unit": "piece"
+            },
+            {
+              "name": "salt",
+              "quantity": 2.0,
+              "unit": "tsp"
+            },
+            {
+              "name": "black pepper",
+              "quantity": 1.0,
+              "unit": "tsp"
+            },
+            {
+              "name": "water",
+              "quantity": 4.0,
+              "unit": "l"
+            }
+          ]
+        },
+        "answer": "Bosnian Grah (Bean Stew with Smoked Beef) scaled to 8 servings\n- 1000 g white beans\n- 600 g smoked beef\n- 4 piece onion\n- 2 piece carrot\n- 6 clove garlic\n- 6 tbsp vegetable oil\n- 2 tbsp sweet paprika\n- 2 tbsp tomato paste\n- 4 piece bay leaf\n- 2 tsp salt\n- 1 tsp black pepper\n- 4 l water",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 269.3,
+          "ttft_ms": null
+        }
+      }
+    ],
+    "mode": "openai/gpt-oss-20b",
+    "checks": {
+      "route_correct": true,
+      "tool_correct": true,
+      "arguments_correct": true,
+      "numeric_correct": true
+    },
+    "passed_checks": true
+  },
+  {
+    "id": "muneeb-01",
+    "author": "Muneeb",
+    "category": "lookup",
+    "history": [],
+    "user_input": "How much spinach and potato go into Aloo Palak for three people?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "aloo_palak"
+    ],
+    "reference": "For three servings use 450 g spinach and 250 g potatoes.",
+    "turns": [
+      {
+        "question": "How much spinach and potato go into Aloo Palak for three people?",
+        "request_question": "How much spinach and potato go into Aloo Palak for three people?",
+        "resolved_recipe_id": "aloo_palak",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Aloo Palak (Spinach and Potatoes) (3 servings)\n\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.5 g cayenne\n- 4 g salt\n- 5 ml lemon",
+        "last_source": "The answer used the saved recipe for Aloo Palak (Spinach and Potatoes).",
+        "selected_recipe_id": "aloo_palak",
+        "selected_recipe_title": "Aloo Palak (Spinach and Potatoes)",
+        "selected_recipe_servings": 3,
+        "selected_recipe_ingredients": [
+          {
+            "name": "spinach",
+            "quantity": 450,
+            "unit": "g"
+          },
+          {
+            "name": "potatoes",
+            "quantity": 250,
+            "unit": "g"
+          },
+          {
+            "name": "vegetable oil",
+            "quantity": 54,
+            "unit": "g"
+          },
+          {
+            "name": "cumin seeds",
+            "quantity": 2,
+            "unit": "g"
+          },
+          {
+            "name": "onion",
+            "quantity": 150,
+            "unit": "g"
+          },
+          {
+            "name": "green chili",
+            "quantity": 5,
+            "unit": "g"
+          },
+          {
+            "name": "garlic",
+            "quantity": 12,
+            "unit": "g"
+          },
+          {
+            "name": "ginger",
+            "quantity": 5,
+            "unit": "g"
+          },
+          {
+            "name": "tomatoes",
+            "quantity": 125,
+            "unit": "g"
+          },
+          {
+            "name": "ground coriander",
+            "quantity": 2,
+            "unit": "g"
+          },
+          {
+            "name": "ground cumin",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "turmeric",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "cayenne",
+            "quantity": 0.5,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 4,
+            "unit": "g"
+          },
+          {
+            "name": "lemon",
+            "quantity": 5,
+            "unit": "ml"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": true,
+        "component_ms": {},
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Aloo Palak (Spinach and Potatoes) (3 servings)\n\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.5 g cayenne\n- 4 g salt\n- 5 ml lemon",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 34.3,
+          "ttft_ms": null
+        }
+      }
+    ],
+    "mode": "openai/gpt-oss-20b",
+    "checks": {
+      "route_correct": true,
+      "selected_recipe_correct": true
+    },
+    "passed_checks": true
+  },
+  {
+    "id": "muneeb-02",
+    "author": "Muneeb",
+    "category": "lookup",
+    "history": [],
+    "user_input": "Which allergens does Sooji ka Halwa list?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "sooji_halwa"
+    ],
+    "reference": "The recipe lists milk and gluten.",
+    "turns": [
+      {
+        "question": "Which allergens does Sooji ka Halwa list?",
+        "request_question": "Which allergens does Sooji ka Halwa list?",
+        "resolved_recipe_id": "sooji_halwa",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "**Allergens listed for Sooji ka Halwa (Semolina Pudding)** · gluten, milk.\n\nIngredient evidence · milk from butter; gluten from semolina.\n\nConfirm the actual ingredients and possible cross-contact before serving someone with an allergy.",
+        "last_source": "The answer used the saved recipe for Sooji ka Halwa (Semolina Pudding).",
+        "selected_recipe_id": "sooji_halwa",
+        "selected_recipe_title": "Sooji ka Halwa (Semolina Pudding)",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "butter",
+            "quantity": 113,
+            "unit": "g"
+          },
+          {
+            "name": "semolina",
+            "quantity": 165,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 590,
+            "unit": "ml"
+          },
+          {
+            "name": "sugar",
+            "quantity": 150,
+            "unit": "g"
+          },
+          {
+            "name": "green cardamom",
+            "quantity": 1,
+            "unit": "g"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": true,
+        "component_ms": {},
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "**Allergens listed for Sooji ka Halwa (Semolina Pudding)** · gluten, milk.\n\nIngredient evidence · milk from butter; gluten from semolina.\n\nConfirm the actual ingredients and possible cross-contact before serving someone with an allergy.",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 47.4,
+          "ttft_ms": null
+        }
+      }
+    ],
+    "mode": "openai/gpt-oss-20b",
+    "checks": {
+      "route_correct": true,
+      "selected_recipe_correct": true
+    },
+    "passed_checks": true
+  },
+  {
+    "id": "muneeb-04",
+    "author": "Muneeb",
+    "category": "substitution",
+    "history": [],
+    "user_input": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+    "expected_route": "retrieval",
+    "expected_recipe_ids": [
+      "mint_raita"
+    ],
+    "reference": "Use 1 g ground cumin and skip toasting and grinding the seeds.",
+    "turns": [
+      {
+        "question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "request_question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "resolved_recipe_id": "mint_raita",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Use 1 g of ground cumin and skip the toasting and grinding steps.",
+        "last_source": "Recipe passages from Mint Raita\n- substitutions\n- steps",
+        "selected_recipe_id": "mint_raita",
+        "selected_recipe_title": "Mint Raita",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "cumin seeds",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "cilantro",
+            "quantity": 8,
+            "unit": "g"
+          },
+          {
+            "name": "mint",
+            "quantity": 5,
+            "unit": "g"
+          },
+          {
+            "name": "green chili",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "garlic",
+            "quantity": 2,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 1.5,
+            "unit": "g"
+          },
+          {
+            "name": "lemon",
+            "quantity": 7.5,
+            "unit": "ml"
+          },
+          {
+            "name": "plain yogurt",
+            "quantity": 185,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 45,
+            "unit": "ml"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.802,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "generation_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.802,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "retrieval": 2019.8,
+          "generation": 1014.3
+        },
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Use 1 g of ground cumin and skip the toasting and grinding steps.",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 602,
+          "completion_tokens": 90,
+          "latency_ms": 3085.7,
+          "ttft_ms": null
+        }
+      }
+    ],
+    "mode": "openai/gpt-oss-20b",
+    "checks": {
+      "route_correct": true,
+      "selected_recipe_correct": true
+    },
+    "passed_checks": true
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "id": "muneeb-04",
+  "author": "Muneeb",
+  "category": "substitution",
+  "history": [],
+  "user_input": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "mint_raita"
+  ],
+  "reference": "Use 1 g ground cumin and skip toasting and grinding the seeds.",
+  "strategy": "fixed",
+  "rerank": true,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.\n\nSubstitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+      "score": 4.062,
+      "recipe_id": "mint_raita",
+      "title": "Mint Raita",
+      "section": "chunk 2",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "Dietary: vegetarian, gluten-free. Allergens: milk.\n\nIngredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon\n- 185 g plain yogurt\n- 45 ml water\n\nSteps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2.",
+      "score": -0.206,
+      "recipe_id": "mint_raita",
+      "title": "Mint Raita",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "5 g turmeric\n- 0.5 g cayenne\n- 0.5 g black pepper\n- 6 g salt\n- 450 g cauliflower\n- 250 g potatoes\n- 4 g green chili\n- 5 ml lemon\n- 4 g cilantro\n\nSteps for Aloo Gobi (Cauliflower and Potatoes):\n1. Heat the oil with the cumin seeds and brown the chopped onion for 7 minutes. Briefly fry the garlic and ginger.\n2. Add tomato, ground spices and salt and cook for 5 minutes.",
+      "score": -6.283,
+      "recipe_id": "aloo_gobi",
+      "title": "Aloo Gobi (Cauliflower and Potatoes)",
+      "section": "chunk 2",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "2 g bay leaf\n- 2 g cumin seeds\n- 2 g coriander seeds\n- 2 g cinnamon stick\n- 80 g tomatoes\n- 0.5 g black pepper\n- 6 g salt\n- 145 g green peas\n- 650 ml water\n\nSteps for Matar Pulao (Pea Pilaf):\n1. Rinse the rice and leave it submerged while preparing the onion.\n2. Brown the sliced onion in the oil for about 10 minutes. Stir in minced garlic, ginger and the whole spices for another minute.\n3.",
+      "score": -7.384,
+      "recipe_id": "matar_pulao",
+      "title": "Matar Pulao (Pea Pilaf)",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": true
+    }
+  ],
+  "retrieved_contexts": [
+    "Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.\n\nSubstitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+    "Dietary: vegetarian, gluten-free. Allergens: milk.\n\nIngredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon\n- 185 g plain yogurt\n- 45 ml water\n\nSteps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2.",
+    "5 g turmeric\n- 0.5 g cayenne\n- 0.5 g black pepper\n- 6 g salt\n- 450 g cauliflower\n- 250 g potatoes\n- 4 g green chili\n- 5 ml lemon\n- 4 g cilantro\n\nSteps for Aloo Gobi (Cauliflower and Potatoes):\n1. Heat the oil with the cumin seeds and brown the chopped onion for 7 minutes. Briefly fry the garlic and ginger.\n2. Add tomato, ground spices and salt and cook for 5 minutes.",
+    "2 g bay leaf\n- 2 g cumin seeds\n- 2 g coriander seeds\n- 2 g cinnamon stick\n- 80 g tomatoes\n- 0.5 g black pepper\n- 6 g salt\n- 145 g green peas\n- 650 ml water\n\nSteps for Matar Pulao (Pea Pilaf):\n1. Rinse the rice and leave it submerged while preparing the onion.\n2. Brown the sliced onion in the oil for about 10 minutes. Stir in minced garlic, ginger and the whole spices for another minute.\n3."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 444,
+  "retrieval_ms": 231.7,
+  "source_ids": [
+    1
+  ],
+  "response": "Use 1 g of ground cumin and skip the toasting and grinding steps.",
+  "generation_status": "answered",
+  "generation_ms": 494.5,
+  "groq_calls": 1,
+  "prompt_tokens": 851,
+  "completion_tokens": 55,
+  "context_precision": 0.9166666666361111,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

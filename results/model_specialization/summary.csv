@@ -1,0 +1,4 @@
+preset,attempted,planned,route_matches,passed_checks,model_calls,failed_model_calls,validated_answers,fallback_answers,median_final_turn_ms,first_content_observations,median_first_content_ms,rate_limited
+baseline,8,8,8,8,4,0,2,0,387.2,2,802.6500000000001,False
+specialized,8,8,6,6,3,0,1,0,191.6,1,899.7,False
+alternate,2,8,0,0,2,1,0,0,256.25,0,,True

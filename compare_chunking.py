@@ -6,7 +6,7 @@ Ragas is run on the same questions afterwards for the full pipeline.
 
 For every setup it measures:
   hit@1       the top chunk comes from the correct recipe
-  recall@k    at least one of the top-k chunks comes from the correct recipe
+  hit@k       at least one of the top-k chunks comes from the correct recipe
   MRR         mean reciprocal rank of the first correct chunk (1.0 = always first)
   ctx_tokens  average tokens in the top-k chunks = what the LLM has to read (cost / latency)
 
@@ -36,7 +36,7 @@ def rebuild(strategy: str, chunk_size: int | None = None) -> int:
 
 
 def evaluate(cases: list[dict], strategy: str, top_k: int, label: str, show_misses: bool):
-    hit1 = recall = mrr = tokens = 0
+    hit1 = hit_k = mrr = tokens = 0
     rows = []
     for case in cases:
         hits = retrieve(case["user_input"], strategy=strategy, top_k=top_k)
@@ -45,7 +45,7 @@ def evaluate(cases: list[dict], strategy: str, top_k: int, label: str, show_miss
         ctx = sum(len(count_tokens(h["text"])) for h in hits)
 
         hit1 += rank == 1
-        recall += rank is not None
+        hit_k += rank is not None
         mrr += 1 / rank if rank else 0
         tokens += ctx
         rows.append({"setup": label, "case": case["id"], "question": case["user_input"],
@@ -57,7 +57,7 @@ def evaluate(cases: list[dict], strategy: str, top_k: int, label: str, show_miss
                 print(f"       {h['score']:.3f} {h['recipe_id']} [{h['section']}]")
 
     n = len(cases)
-    summary = {"setup": label, "hit@1": hit1 / n, f"recall@{top_k}": recall / n,
+    summary = {"setup": label, "hit@1": hit1 / n, f"hit@{top_k}": hit_k / n,
                "MRR": mrr / n, "ctx_tokens": tokens / n}
     return summary, rows
 

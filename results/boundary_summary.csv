@@ -1,0 +1,4 @@
+strategy,chunks,stored_tokens,ingredients_total,ingredients_intact,steps_total,steps_intact,substitutions_total,substitutions_intact
+fixed,174,15874,457,450,241,221,72,67
+section,180,14803,457,457,241,241,72,72
+fixed_line_first,160,16020,457,457,241,241,72,72

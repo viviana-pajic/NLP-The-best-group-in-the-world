@@ -1,0 +1,77 @@
+{
+  "id": "vivi-05",
+  "author": "Vivi",
+  "category": "substitution",
+  "history": [],
+  "user_input": "How can I make spaghetti aglio e olio gluten-free?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "spaghetti_aglio_olio"
+  ],
+  "reference": "Use gluten-free spaghetti instead of regular spaghetti and check the cooking time on the pack.",
+  "strategy": "section",
+  "rerank": true,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Substitutions for Spaghetti Aglio e Olio:\n- Instead of spaghetti use gluten-free spaghetti. Makes the dish gluten-free; check the cooking time on the pack.\n- Instead of chili flakes use fresh red chili. Use 1 small chili, thinly sliced, added with the garlic.",
+      "score": 7.58,
+      "recipe_id": "spaghetti_aglio_olio",
+      "title": "Spaghetti Aglio e Olio",
+      "section": "substitutions",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Steps for Spaghetti Aglio e Olio:\n1. Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.",
+      "score": 5.931,
+      "recipe_id": "spaghetti_aglio_olio",
+      "title": "Spaghetti Aglio e Olio",
+      "section": "steps",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Spaghetti Aglio e Olio. Italian dish. Serves 2. Cooking time: 17 minutes. About 650 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.",
+      "score": 4.231,
+      "recipe_id": "spaghetti_aglio_olio",
+      "title": "Spaghetti Aglio e Olio",
+      "section": "overview",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Ingredients for Spaghetti Aglio e Olio (serves 2):\n- 200 g spaghetti\n- 60 ml olive oil\n- 4 clove garlic\n- 0.5 tsp chili flakes\n- 10 g parsley\n- 1 tbsp salt",
+      "score": 1.992,
+      "recipe_id": "spaghetti_aglio_olio",
+      "title": "Spaghetti Aglio e Olio",
+      "section": "ingredients",
+      "strategy": "section",
+      "reranked": true
+    }
+  ],
+  "retrieved_contexts": [
+    "Substitutions for Spaghetti Aglio e Olio:\n- Instead of spaghetti use gluten-free spaghetti. Makes the dish gluten-free; check the cooking time on the pack.\n- Instead of chili flakes use fresh red chili. Use 1 small chili, thinly sliced, added with the garlic.",
+    "Steps for Spaghetti Aglio e Olio:\n1. Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.",
+    "Spaghetti Aglio e Olio. Italian dish. Serves 2. Cooking time: 17 minutes. About 650 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.",
+    "Ingredients for Spaghetti Aglio e Olio (serves 2):\n- 200 g spaghetti\n- 60 ml olive oil\n- 4 clove garlic\n- 0.5 tsp chili flakes\n- 10 g parsley\n- 1 tbsp salt"
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 272,
+  "retrieval_ms": 396.32,
+  "source_ids": [
+    1,
+    2
+  ],
+  "response": "Use gluten‑free spaghetti in place of the regular 200 g of spaghetti. Cook it in salted boiling water until al dente, about 10 minutes, keeping 100 ml of pasta water. Warm 60 ml of olive oil over low heat and cook 4 cloves of sliced garlic for 3–4 minutes until pale golden. Add the chili flakes (or fresh red chili if you prefer) and remove the pan from the heat. Drain the gluten‑free spaghetti, add a splash of the reserved pasta water, and toss for 1 minute until glossy. Finish with 10 g of chopped parsley and serve immediately.",
+  "generation_status": "answered",
+  "generation_ms": 430.25,
+  "groq_calls": 1,
+  "prompt_tokens": 672,
+  "completion_tokens": 176,
+  "context_precision": 0.8055555555287036,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

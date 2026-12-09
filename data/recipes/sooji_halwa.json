@@ -1,0 +1,54 @@
+{
+  "id": "sooji_halwa",
+  "title": "Sooji ka Halwa (Semolina Pudding)",
+  "cuisine": "Pakistani",
+  "servings": 4,
+  "cooking_time_min": 20,
+  "calories_per_serving": 500,
+  "dietary_tags": [
+    "vegetarian"
+  ],
+  "allergens": [
+    "milk",
+    "gluten"
+  ],
+  "ingredients": [
+    {
+      "name": "butter",
+      "quantity": 113,
+      "unit": "g"
+    },
+    {
+      "name": "semolina",
+      "quantity": 165,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 590,
+      "unit": "ml"
+    },
+    {
+      "name": "sugar",
+      "quantity": 150,
+      "unit": "g"
+    },
+    {
+      "name": "green cardamom",
+      "quantity": 1,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.",
+    "Meanwhile crack the cardamom pods and heat them with the water and sugar until dissolved.",
+    "Gradually stir the hot syrup into the toasted semolina, taking care with splashes. Stir over low heat for 3 to 4 minutes until thick. Lift out the pods before serving."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "butter",
+      "substitute": "ghee",
+      "note": "Toast the semolina in the same weight of ghee. Both fats are milk-derived."
+    }
+  ]
+}

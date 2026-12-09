@@ -1,0 +1,77 @@
+{
+  "id": "muneeb-05",
+  "author": "Muneeb",
+  "category": "substitution",
+  "history": [],
+  "user_input": "How can I finish Masoor Dal without butter?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "masoor_dal"
+  ],
+  "reference": "Omit the finishing butter or use 14 g vegetable oil for a dairy-free batch.",
+  "strategy": "section",
+  "rerank": false,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.",
+      "score": 0.822,
+      "recipe_id": "masoor_dal",
+      "title": "Masoor Dal (Split Red Lentils)",
+      "section": "substitutions",
+      "strategy": "section",
+      "reranked": false
+    },
+    {
+      "text": "Steps for Masoor Dal (Split Red Lentils):\n1. Rinse the lentils. Simmer in 770 ml of the water with the lid ajar for about 30 minutes until soft.\n2. In another pan heat the oil and cumin seeds, then brown the chopped onion for 7 minutes. Briefly fry the minced garlic and ginger.\n3. Cook the tomato, chili, ground spices and salt in the onion mixture for 3 minutes. Stir in the lentils and remaining water.\n4. Simmer together for 5 minutes. Melt in the butter, then add lemon juice and chopped cilantro off the heat.",
+      "score": 0.774,
+      "recipe_id": "masoor_dal",
+      "title": "Masoor Dal (Split Red Lentils)",
+      "section": "steps",
+      "strategy": "section",
+      "reranked": false
+    },
+    {
+      "text": "Masoor Dal (Split Red Lentils). Pakistani dish. Serves 4. Cooking time: 45 minutes. About 350 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+      "score": 0.76,
+      "recipe_id": "masoor_dal",
+      "title": "Masoor Dal (Split Red Lentils)",
+      "section": "overview",
+      "strategy": "section",
+      "reranked": false
+    },
+    {
+      "text": "Ingredients for Masoor Dal (Split Red Lentils) (serves 4):\n- 190 g split red lentils\n- 1005 ml water\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 110 g onion\n- 16 g garlic\n- 5 g ginger\n- 160 g tomatoes\n- 4 g green chili\n- 2 g ground cumin\n- 2 g ground coriander\n- 0.5 g cayenne\n- 1.5 g turmeric\n- 6 g salt\n- 14 g butter\n- 5 ml lemon\n- 3 g cilantro",
+      "score": 0.755,
+      "recipe_id": "masoor_dal",
+      "title": "Masoor Dal (Split Red Lentils)",
+      "section": "ingredients",
+      "strategy": "section",
+      "reranked": false
+    }
+  ],
+  "retrieved_contexts": [
+    "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.",
+    "Steps for Masoor Dal (Split Red Lentils):\n1. Rinse the lentils. Simmer in 770 ml of the water with the lid ajar for about 30 minutes until soft.\n2. In another pan heat the oil and cumin seeds, then brown the chopped onion for 7 minutes. Briefly fry the minced garlic and ginger.\n3. Cook the tomato, chili, ground spices and salt in the onion mixture for 3 minutes. Stir in the lentils and remaining water.\n4. Simmer together for 5 minutes. Melt in the butter, then add lemon juice and chopped cilantro off the heat.",
+    "Masoor Dal (Split Red Lentils). Pakistani dish. Serves 4. Cooking time: 45 minutes. About 350 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+    "Ingredients for Masoor Dal (Split Red Lentils) (serves 4):\n- 190 g split red lentils\n- 1005 ml water\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 110 g onion\n- 16 g garlic\n- 5 g ginger\n- 160 g tomatoes\n- 4 g green chili\n- 2 g ground cumin\n- 2 g ground coriander\n- 0.5 g cayenne\n- 1.5 g turmeric\n- 6 g salt\n- 14 g butter\n- 5 ml lemon\n- 3 g cilantro"
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 352,
+  "retrieval_ms": 24.36,
+  "source_ids": [
+    1,
+    2
+  ],
+  "response": "To finish Masoor Dal without butter, simply omit the butter and instead stir in 14 g of vegetable oil.",
+  "generation_status": "answered",
+  "generation_ms": 262.93,
+  "groq_calls": 1,
+  "prompt_tokens": 735,
+  "completion_tokens": 65,
+  "context_precision": 0.9166666666361111,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

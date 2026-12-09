@@ -1,0 +1,76 @@
+{
+  "id": "muneeb-03",
+  "author": "Muneeb",
+  "category": "lookup",
+  "history": [],
+  "user_input": "How long does Matar Pulao steam on low, and when do I fluff it?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "matar_pulao"
+  ],
+  "reference": "Cook covered on low for 15 minutes, then rest off the heat for 10 minutes before fluffing.",
+  "strategy": "section",
+  "rerank": false,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Steps for Matar Pulao (Pea Pilaf):\n1. Rinse the rice and leave it submerged while preparing the onion.\n2. Brown the sliced onion in the oil for about 10 minutes. Stir in minced garlic, ginger and the whole spices for another minute.\n3. Cook the chopped tomato down for 4 minutes. Add peas, salt, pepper and the measured water and bring to a boil.\n4. Drain the rice, add it to the pot and simmer partially covered for 5 minutes. Cover tightly and cook on low for 15 minutes.\n5. Rest off the heat for 10 minutes before fluffing. Remove the bay leaf and cinnamon.",
+      "score": 0.749,
+      "recipe_id": "matar_pulao",
+      "title": "Matar Pulao (Pea Pilaf)",
+      "section": "steps",
+      "strategy": "section",
+      "reranked": false
+    },
+    {
+      "text": "Matar Pulao (Pea Pilaf). Pakistani dish. Serves 4. Cooking time: 55 minutes. About 400 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+      "score": 0.744,
+      "recipe_id": "matar_pulao",
+      "title": "Matar Pulao (Pea Pilaf)",
+      "section": "overview",
+      "strategy": "section",
+      "reranked": false
+    },
+    {
+      "text": "Ingredients for Matar Pulao (Pea Pilaf) (serves 4):\n- 285 g basmati rice\n- 40 g vegetable oil\n- 90 g onion\n- 12 g garlic\n- 7 g ginger\n- 0.2 g bay leaf\n- 2 g cumin seeds\n- 2 g coriander seeds\n- 2 g cinnamon stick\n- 80 g tomatoes\n- 0.5 g black pepper\n- 6 g salt\n- 145 g green peas\n- 650 ml water",
+      "score": 0.721,
+      "recipe_id": "matar_pulao",
+      "title": "Matar Pulao (Pea Pilaf)",
+      "section": "ingredients",
+      "strategy": "section",
+      "reranked": false
+    },
+    {
+      "text": "Substitutions for Matar Pulao (Pea Pilaf):\n- Instead of vegetable oil use butter. Replace part of the oil with butter for a richer pilaf. This introduces milk.",
+      "score": 0.706,
+      "recipe_id": "matar_pulao",
+      "title": "Matar Pulao (Pea Pilaf)",
+      "section": "substitutions",
+      "strategy": "section",
+      "reranked": false
+    }
+  ],
+  "retrieved_contexts": [
+    "Steps for Matar Pulao (Pea Pilaf):\n1. Rinse the rice and leave it submerged while preparing the onion.\n2. Brown the sliced onion in the oil for about 10 minutes. Stir in minced garlic, ginger and the whole spices for another minute.\n3. Cook the chopped tomato down for 4 minutes. Add peas, salt, pepper and the measured water and bring to a boil.\n4. Drain the rice, add it to the pot and simmer partially covered for 5 minutes. Cover tightly and cook on low for 15 minutes.\n5. Rest off the heat for 10 minutes before fluffing. Remove the bay leaf and cinnamon.",
+    "Matar Pulao (Pea Pilaf). Pakistani dish. Serves 4. Cooking time: 55 minutes. About 400 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+    "Ingredients for Matar Pulao (Pea Pilaf) (serves 4):\n- 285 g basmati rice\n- 40 g vegetable oil\n- 90 g onion\n- 12 g garlic\n- 7 g ginger\n- 0.2 g bay leaf\n- 2 g cumin seeds\n- 2 g coriander seeds\n- 2 g cinnamon stick\n- 80 g tomatoes\n- 0.5 g black pepper\n- 6 g salt\n- 145 g green peas\n- 650 ml water",
+    "Substitutions for Matar Pulao (Pea Pilaf):\n- Instead of vegetable oil use butter. Replace part of the oil with butter for a richer pilaf. This introduces milk."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 343,
+  "retrieval_ms": 29.41,
+  "source_ids": [
+    1
+  ],
+  "response": "The rice is covered tightly and cooked on low for 15 minutes. After turning off the heat, let it rest for 10 minutes before fluffing the pulao.",
+  "generation_status": "answered",
+  "generation_ms": 517.98,
+  "groq_calls": 1,
+  "prompt_tokens": 745,
+  "completion_tokens": 79,
+  "context_precision": 0.9999999999,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

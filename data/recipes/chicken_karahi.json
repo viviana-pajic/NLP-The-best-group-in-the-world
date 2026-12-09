@@ -1,0 +1,102 @@
+{
+  "id": "chicken_karahi",
+  "title": "Chicken Karahi",
+  "cuisine": "Pakistani",
+  "servings": 6,
+  "cooking_time_min": 50,
+  "calories_per_serving": 260,
+  "dietary_tags": [],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "chicken",
+      "quantity": 920,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 54,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 90,
+      "unit": "g"
+    },
+    {
+      "name": "garlic",
+      "quantity": 32,
+      "unit": "g"
+    },
+    {
+      "name": "ginger",
+      "quantity": 16,
+      "unit": "g"
+    },
+    {
+      "name": "green chili",
+      "quantity": 12,
+      "unit": "g"
+    },
+    {
+      "name": "tomatoes",
+      "quantity": 650,
+      "unit": "g"
+    },
+    {
+      "name": "ground coriander",
+      "quantity": 4,
+      "unit": "g"
+    },
+    {
+      "name": "ground cumin",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "cayenne",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 7,
+      "unit": "g"
+    },
+    {
+      "name": "plain yogurt",
+      "quantity": 60,
+      "unit": "g"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "garam masala",
+      "quantity": 1,
+      "unit": "g"
+    },
+    {
+      "name": "cilantro",
+      "quantity": 3,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Brown the chopped onion in the oil for 5 minutes. Add garlic, half the ginger and half the chilies for a minute.",
+    "Brown small skinless bone-in chicken pieces for 5 minutes, then add tomatoes, coriander, cumin, cayenne and salt.",
+    "Cover and cook over medium heat for 20 minutes. Uncover and reduce the tomato juices for about 10 minutes, until the chicken reaches 74 °C.",
+    "Lower the heat and stir in the whisked yogurt for 2 minutes. Finish with black pepper, garam masala, cilantro, and the remaining sliced ginger and chili."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "vegetable oil",
+      "substitute": "ghee",
+      "note": "Replace half the oil with ghee for the publisher's richer base."
+    }
+  ]
+}

@@ -15,6 +15,7 @@ precise). Only the best top_k are returned.
 """
 from functools import lru_cache
 from pathlib import Path
+from time import perf_counter
 
 import chromadb
 from llama_index.core import StorageContext, VectorStoreIndex
@@ -54,6 +55,7 @@ def recipe_metadata(recipe: dict) -> dict:
         "title": recipe["title"],
         "cuisine": recipe["cuisine"],
         "cooking_time_min": recipe["cooking_time_min"],
+        "timing_has_unmeasured_prerequisite": int(bool(recipe.get("time_prerequisite"))),
         "calories_per_serving": recipe["calories_per_serving"],
     }
     for tag in DIETARY_TAGS:
@@ -105,7 +107,7 @@ _loaded = {}
 
 def retrieve(question: str, strategy: str = "section", top_k: int = 4,
              diet: list[str] | None = None, max_time: int | None = None,
-             rerank: bool = False) -> list[dict]:
+             rerank: bool = False, timings: dict | None = None) -> list[dict]:
     """Find the chunks most similar to the question.
 
     diet      e.g. ["vegan"]  -> only recipes with all these tags
@@ -116,6 +118,7 @@ def retrieve(question: str, strategy: str = "section", top_k: int = 4,
       {"text", "score", "recipe_id", "title", "section", "strategy", "reranked"}
     "score" is the cosine similarity, or the reranker's relevance score (0-1) when rerank=True.
     """
+    start = perf_counter()
     if strategy not in _loaded:
         store = ChromaVectorStore(chroma_collection=_chroma_collection(strategy))
         _loaded[strategy] = VectorStoreIndex.from_vector_store(store, embed_model=get_embed_model())
@@ -123,13 +126,19 @@ def retrieve(question: str, strategy: str = "section", top_k: int = 4,
     filters = [MetadataFilter(key="is_" + d.replace("-", "_"), value=1) for d in (diet or [])]
     if max_time is not None:
         filters.append(MetadataFilter(key="cooking_time_min", value=max_time, operator=FilterOperator.LTE))
+        filters.append(MetadataFilter(key="timing_has_unmeasured_prerequisite", value=0))
 
     retriever = _loaded[strategy].as_retriever(
         similarity_top_k=max(top_k, RERANK_CANDIDATES) if rerank else top_k,
         filters=MetadataFilters(filters=filters) if filters else None)
     hits = retriever.retrieve(question)
+    if timings is not None:
+        timings["vector search"] = round((perf_counter() - start) * 1000, 1)
     if rerank and hits:
+        start = perf_counter()
         hits = get_reranker().postprocess_nodes(hits, query_str=question)
+        if timings is not None:
+            timings["reranking"] = round((perf_counter() - start) * 1000, 1)
     return [
         {
             "text": hit.node.get_content(),

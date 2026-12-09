@@ -1,0 +1,77 @@
+{
+  "id": "vivi-03",
+  "author": "Vivi",
+  "category": "lookup",
+  "history": [],
+  "user_input": "Is the Bosnian grah suitable for vegetarians?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "bosnian_grah"
+  ],
+  "reference": "No. Bosnian Grah contains smoked beef. It can be made vegan by replacing the smoked beef with smoked tofu added in the last 15 minutes.",
+  "strategy": "fixed",
+  "rerank": false,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. About 740 kcal per serving. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
+      "score": 0.8,
+      "recipe_id": "bosnian_grah",
+      "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+      "section": "chunk 0",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water\n\nSteps for Bosnian Grah (Bean Stew with Smoked Beef):\n1.",
+      "score": 0.755,
+      "recipe_id": "bosnian_grah",
+      "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Tufahije (Walnut-Stuffed Poached Apples). Bosnian dish. Serves 6. Cooking time: 120 minutes. About 690 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: nuts, milk.",
+      "score": 0.743,
+      "recipe_id": "tufahije",
+      "title": "Tufahije (Walnut-Stuffed Poached Apples)",
+      "section": "chunk 0",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Burek (Bosnian Meat Pie). Bosnian dish. Serves 6. Cooking time: 75 minutes. About 790 kcal per serving. Dietary: high-protein. Allergens: gluten, milk.",
+      "score": 0.726,
+      "recipe_id": "burek",
+      "title": "Burek (Bosnian Meat Pie)",
+      "section": "chunk 0",
+      "strategy": "fixed",
+      "reranked": false
+    }
+  ],
+  "retrieved_contexts": [
+    "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. About 740 kcal per serving. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
+    "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water\n\nSteps for Bosnian Grah (Bean Stew with Smoked Beef):\n1.",
+    "Tufahije (Walnut-Stuffed Poached Apples). Bosnian dish. Serves 6. Cooking time: 120 minutes. About 690 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: nuts, milk.",
+    "Burek (Bosnian Meat Pie). Bosnian dish. Serves 6. Cooking time: 75 minutes. About 790 kcal per serving. Dietary: high-protein. Allergens: gluten, milk."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 282,
+  "retrieval_ms": 25.88,
+  "source_ids": [
+    1,
+    2
+  ],
+  "response": "No, Bosnian Grah is not suitable for vegetarians because it contains smoked beef.",
+  "generation_status": "answered",
+  "generation_ms": 399.68,
+  "groq_calls": 1,
+  "prompt_tokens": 664,
+  "completion_tokens": 75,
+  "context_precision": 0.99999999995,
+  "context_recall": 0.6666666666666666,
+  "faithfulness": 1.0
+}

@@ -1,0 +1,105 @@
+{
+  "id": "aloo_palak",
+  "title": "Aloo Palak (Spinach and Potatoes)",
+  "cuisine": "Pakistani",
+  "servings": 3,
+  "cooking_time_min": 35,
+  "calories_per_serving": 300,
+  "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "spinach",
+      "quantity": 450,
+      "unit": "g"
+    },
+    {
+      "name": "potatoes",
+      "quantity": 250,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 54,
+      "unit": "g"
+    },
+    {
+      "name": "cumin seeds",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 150,
+      "unit": "g"
+    },
+    {
+      "name": "green chili",
+      "quantity": 5,
+      "unit": "g"
+    },
+    {
+      "name": "garlic",
+      "quantity": 12,
+      "unit": "g"
+    },
+    {
+      "name": "ginger",
+      "quantity": 5,
+      "unit": "g"
+    },
+    {
+      "name": "tomatoes",
+      "quantity": 125,
+      "unit": "g"
+    },
+    {
+      "name": "ground coriander",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "ground cumin",
+      "quantity": 1,
+      "unit": "g"
+    },
+    {
+      "name": "turmeric",
+      "quantity": 1,
+      "unit": "g"
+    },
+    {
+      "name": "cayenne",
+      "quantity": 0.5,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 4,
+      "unit": "g"
+    },
+    {
+      "name": "lemon juice",
+      "quantity": 5,
+      "unit": "ml"
+    }
+  ],
+  "steps": [
+    "Boil the diced potato until tender, about 12 minutes, and drain. Finely chop the spinach.",
+    "While the potato cooks, heat oil and cumin seeds and fry the onion for 6 minutes. Add the crushed garlic, ginger and slit chili.",
+    "Stir in the chopped tomato, ground spices and salt. Cook for 3 minutes, then fry the spinach until the excess liquid evaporates, about 10 minutes.",
+    "Fold the potato into the spinach and finish with lemon juice."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "spinach",
+      "substitute": "frozen chopped spinach",
+      "note": "Thaw and drain before frying. Cook off excess moisture before folding in the potatoes."
+    }
+  ]
+}

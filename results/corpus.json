@@ -1,0 +1,73 @@
+{
+  "recipes": 45,
+  "cuisines": {
+    "Argentinian": 15,
+    "Pakistani": 15,
+    "Bosnian": 8,
+    "Italian": 7
+  },
+  "dietary_tags": {
+    "vegetarian": 25,
+    "gluten-free": 23,
+    "dairy-free": 19,
+    "vegan": 11,
+    "high-protein": 7
+  },
+  "minutes": {
+    "min": 5,
+    "median": 50,
+    "max": 860,
+    "under_20": 7
+  },
+  "distinct_ingredients": 124,
+  "shared_by_multiple": 60,
+  "most_shared": [
+    [
+      "salt",
+      36
+    ],
+    [
+      "onion",
+      25
+    ],
+    [
+      "black pepper",
+      23
+    ],
+    [
+      "water",
+      21
+    ],
+    [
+      "vegetable oil",
+      17
+    ],
+    [
+      "garlic",
+      16
+    ],
+    [
+      "tomatoes",
+      12
+    ],
+    [
+      "eggs",
+      11
+    ],
+    [
+      "olive oil",
+      10
+    ],
+    [
+      "cumin seeds",
+      9
+    ]
+  ],
+  "cases": {
+    "lookup": 6,
+    "substitution": 4,
+    "retrieval_then_tool": 2,
+    "conversion": 4,
+    "conversational": 2
+  }
+}

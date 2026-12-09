@@ -1,0 +1,19 @@
+id,category,expected_route,mode,passed_checks,route,tool,checks,error,groq_calls,prompt_tokens,completion_tokens,latency_ms
+vivi-01,lookup,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,0,0,0,68.2
+vivi-02,lookup,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,1,1270,78,620.1
+vivi-03,lookup,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,2,1938,124,3545.4
+vivi-04,substitution,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,2,2150,153,1228.8
+vivi-05,substitution,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,2,1985,235,1261.2
+vivi-06,retrieval_then_tool,mcp_tool,openai/gpt-oss-20b,True,mcp_tool,scale_recipe,"{'route_correct': True, 'tool_correct': True, 'arguments_correct': True, 'numeric_correct': True}",,0,0,0,313.0
+tommy-01,conversion,mcp_tool,openai/gpt-oss-20b,True,mcp_tool,convert_units,"{'route_correct': True, 'tool_correct': True, 'arguments_correct': True, 'numeric_correct': True}",,0,0,0,37.5
+tommy-02,conversion,mcp_tool,openai/gpt-oss-20b,True,mcp_tool,convert_units,"{'route_correct': True, 'tool_correct': True, 'arguments_correct': True, 'numeric_correct': True}",,0,0,0,35.7
+tommy-03,conversion,mcp_tool,openai/gpt-oss-20b,True,mcp_tool,scale_recipe,"{'route_correct': True, 'tool_correct': True, 'arguments_correct': True, 'numeric_correct': True}",,0,0,0,77.8
+tommy-04,conversion,mcp_tool,openai/gpt-oss-20b,True,mcp_tool,scale_recipe,"{'route_correct': True, 'tool_correct': True, 'arguments_correct': True, 'numeric_correct': True}",,0,0,0,75.3
+tommy-05,retrieval_then_tool,mcp_tool,openai/gpt-oss-20b,True,mcp_tool,scale_recipe,"{'route_correct': True, 'tool_correct': True, 'arguments_correct': True, 'numeric_correct': True}",,0,0,0,74.1
+tommy-06,conversational,conversation,openai/gpt-oss-20b,True,conversation,,"{'route_correct': True, 'acknowledged': True, 'no_tool_or_retrieval': True}",,0,0,0,3.0
+muneeb-01,lookup,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,0,0,0,60.6
+muneeb-02,lookup,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,0,0,0,59.9
+muneeb-03,lookup,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,1,1269,72,3352.2
+muneeb-04,substitution,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,1,,,443.5
+muneeb-05,substitution,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,1,,,420.7
+muneeb-06,conversational,conversation,openai/gpt-oss-20b,True,conversation,,"{'route_correct': True, 'remembered_batch': True, 'no_tool_or_retrieval': True}",,0,0,0,2.9

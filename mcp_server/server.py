@@ -4,12 +4,16 @@ from fastmcp import FastMCP
 from pydantic import StrictFloat
 
 from flavor_data import find_recipes_for_pantry
+from flavor_data.semantics import replacement_for
+from flavor_data.neo4j_graph import substitution_paths
 
 from .conversions import convert_units as convert_amount
 from .scaling import scale_recipe
 
 mcp = FastMCP("Flavor Chef")
 mcp.tool(scale_recipe)
+mcp.tool(replacement_for, name="plan_substitution")
+mcp.tool(substitution_paths, name="substitution_paths")
 
 
 @mcp.tool

@@ -1,0 +1,100 @@
+{
+  "id": "bhindi_masala",
+  "title": "Bhindi Masala (Fresh Okra Curry)",
+  "cuisine": "Pakistani",
+  "servings": 4,
+  "cooking_time_min": 40,
+  "calories_per_serving": 240,
+  "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "fresh okra",
+      "quantity": 454,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 75,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 180,
+      "unit": "g"
+    },
+    {
+      "name": "garlic",
+      "quantity": 8,
+      "unit": "g"
+    },
+    {
+      "name": "ginger",
+      "quantity": 4,
+      "unit": "g"
+    },
+    {
+      "name": "tomatoes",
+      "quantity": 240,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 5,
+      "unit": "g"
+    },
+    {
+      "name": "cumin seeds",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "ground coriander",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "ground cumin",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "turmeric",
+      "quantity": 1.5,
+      "unit": "g"
+    },
+    {
+      "name": "cayenne",
+      "quantity": 0.5,
+      "unit": "g"
+    },
+    {
+      "name": "green chili",
+      "quantity": 4,
+      "unit": "g"
+    },
+    {
+      "name": "lemon juice",
+      "quantity": 2.5,
+      "unit": "ml"
+    }
+  ],
+  "steps": [
+    "Dry the washed okra thoroughly, trim and slice into short rounds. Salt lightly.",
+    "Fry in two batches for 4 to 5 minutes each using two thirds of the oil. Lift the browned okra from the pan.",
+    "In the remaining oil brown the sliced onion for 10 minutes. Add garlic and ginger, followed by tomato, the remaining salt and spices.",
+    "Cook the tomato for 3 minutes, then fold in the okra and sliced chili. Heat through for a few minutes and add lemon juice."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "onion",
+      "substitute": "red onion",
+      "note": "Use the same weight, thinly sliced."
+    }
+  ]
+}

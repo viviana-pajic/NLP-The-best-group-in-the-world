@@ -10,13 +10,14 @@ the LLM explains the result, it does not decide it.
 from .index import retrieve
 from .ingredients import normalize
 from .recipes import get_recipe
+from .semantics import ingredient_form
 
 # Assumed to be in every kitchen, so never reported as missing.
 STAPLES = {"salt", "black pepper", "water"}
 
 # A recipe ingredient that is covered when the pantry has another ingredient.
 # Example: whoever has eggs also has egg yolks.
-COVERED_BY = {"egg yolk": "eggs"}
+COVERED_BY = {"egg yolk": "eggs", "lemon juice": "lemon"}
 
 
 def clean_pantry(pantry: list[str]) -> tuple[set[str], list[str]]:
@@ -46,7 +47,7 @@ def match_pantry(recipe_id: str, pantry: list[str]) -> dict:
     have_names, unknown = clean_pantry(pantry)
     have, missing = [], []
     for ingredient in recipe["ingredients"]:
-        name = ingredient["name"]
+        name = ingredient_form(ingredient["name"], ingredient["unit"])
         if name in STAPLES:
             continue
         if name in have_names or COVERED_BY.get(name) in have_names:

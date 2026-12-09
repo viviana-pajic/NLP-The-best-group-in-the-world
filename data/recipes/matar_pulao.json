@@ -1,0 +1,101 @@
+{
+  "id": "matar_pulao",
+  "title": "Matar Pulao (Pea Pilaf)",
+  "cuisine": "Pakistani",
+  "servings": 4,
+  "cooking_time_min": 55,
+  "calories_per_serving": 400,
+  "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "basmati rice",
+      "quantity": 285,
+      "unit": "g"
+    },
+    {
+      "name": "vegetable oil",
+      "quantity": 40,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 90,
+      "unit": "g"
+    },
+    {
+      "name": "garlic",
+      "quantity": 12,
+      "unit": "g"
+    },
+    {
+      "name": "ginger",
+      "quantity": 7,
+      "unit": "g"
+    },
+    {
+      "name": "bay leaf",
+      "quantity": 0.2,
+      "unit": "g"
+    },
+    {
+      "name": "cumin seeds",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "coriander seeds",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "cinnamon stick",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "tomatoes",
+      "quantity": 80,
+      "unit": "g"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.5,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 6,
+      "unit": "g"
+    },
+    {
+      "name": "green peas",
+      "quantity": 145,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 650,
+      "unit": "ml"
+    }
+  ],
+  "steps": [
+    "Rinse the rice and leave it submerged while preparing the onion.",
+    "Brown the sliced onion in the oil for about 10 minutes. Stir in minced garlic, ginger and the whole spices for another minute.",
+    "Cook the chopped tomato down for 4 minutes. Add peas, salt, pepper and the measured water and bring to a boil.",
+    "Drain the rice, add it to the pot and simmer partially covered for 5 minutes. Cover tightly and cook on low for 15 minutes.",
+    "Rest off the heat for 10 minutes before fluffing. Remove the bay leaf and cinnamon."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "vegetable oil",
+      "substitute": "butter",
+      "note": "Replace part of the oil with butter for a richer pilaf. This introduces milk."
+    }
+  ]
+}

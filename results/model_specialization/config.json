@@ -1,0 +1,118 @@
+{
+  "corpus_sha256": "03412749bd9d614a93923487af897f1331fea476f8e02fca055d59c713541889",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.7",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "system_ram_gib": null,
+    "nvidia_gpu_name_vram_mib_driver": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 581.29"
+  },
+  "cases": [
+    {
+      "id": "vivi-02",
+      "author": "Vivi",
+      "category": "lookup",
+      "history": [],
+      "user_input": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+      "expected_route": "retrieval",
+      "expected_recipe_ids": [
+        "spaghetti_aglio_olio"
+      ],
+      "reference": "Cook the sliced garlic in the olive oil over low heat for 3 to 4 minutes until pale golden, not brown."
+    },
+    {
+      "id": "vivi-03",
+      "author": "Vivi",
+      "category": "lookup",
+      "history": [],
+      "user_input": "Is the Bosnian grah suitable for vegetarians?",
+      "expected_route": "retrieval",
+      "expected_recipe_ids": [
+        "bosnian_grah"
+      ],
+      "reference": "No. Bosnian Grah contains smoked beef. It can be made vegan by replacing the smoked beef with smoked tofu added in the last 15 minutes."
+    },
+    {
+      "id": "vivi-06",
+      "author": "Vivi",
+      "category": "retrieval_then_tool",
+      "history": [
+        "What do I need for Bosnian grah?"
+      ],
+      "user_input": "Scale it to 8 servings.",
+      "expected_route": "mcp_tool",
+      "expected_recipe_ids": [
+        "bosnian_grah"
+      ],
+      "reference": "For 8 servings: 1000 g white beans, 600 g smoked beef, 4 onions, 2 carrots, 6 cloves garlic, 6 tbsp vegetable oil, 2 tbsp sweet paprika, 2 tbsp tomato paste, 4 bay leaves, 2 tsp salt, 1 tsp black pepper and 4 l water."
+    },
+    {
+      "id": "tommy-01",
+      "author": "Tommy",
+      "category": "conversion",
+      "history": [],
+      "user_input": "Convert 300 g to kilograms.",
+      "expected_route": "mcp_tool",
+      "expected_recipe_ids": [],
+      "reference": "300 g = 0.3 kg."
+    },
+    {
+      "id": "muneeb-04",
+      "author": "Muneeb",
+      "category": "substitution",
+      "history": [],
+      "user_input": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+      "expected_route": "retrieval",
+      "expected_recipe_ids": [
+        "mint_raita"
+      ],
+      "reference": "Use 1 g ground cumin and skip toasting and grinding the seeds."
+    },
+    {
+      "id": "muneeb-06",
+      "author": "Muneeb",
+      "category": "conversational",
+      "history": [
+        "Scale Chapati to 10 servings."
+      ],
+      "user_input": "Which recipe did we pick?",
+      "expected_route": "conversation",
+      "expected_recipe_ids": [],
+      "reference": "The selected recipe is Chapati (Whole Wheat Roti), with the batch scaled to 10 servings."
+    },
+    {
+      "id": "unseen-allergen",
+      "history": [],
+      "user_input": "Which allergens are listed for Sweet Lassi?",
+      "expected_route": "retrieval",
+      "expected_recipe_ids": [
+        "sweet_lassi"
+      ]
+    },
+    {
+      "id": "unseen-pantry",
+      "history": [],
+      "user_input": "What can I cook in 15 minutes with tomatoes, cucumber, onion and lemon?",
+      "expected_route": "mcp_tool",
+      "expected_recipe_ids": []
+    }
+  ],
+  "strategy": "section",
+  "rerank": false,
+  "presets": [
+    "baseline",
+    "specialized",
+    "alternate"
+  ],
+  "repeats": 1,
+  "overrides": {
+    "router": null,
+    "answerer": null
+  },
+  "local_settings": {
+    "CONTEXT": null,
+    "MAX_TOKENS": null,
+    "KEEP_ALIVE": null,
+    "TEMPERATURE": null
+  }
+}

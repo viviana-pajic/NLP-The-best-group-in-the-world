@@ -1,0 +1,63 @@
+{
+  "id": "kachumber",
+  "title": "Kachumber Salad",
+  "cuisine": "Pakistani",
+  "servings": 4,
+  "cooking_time_min": 5,
+  "calories_per_serving": 10,
+  "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "gluten-free",
+    "dairy-free"
+  ],
+  "allergens": [],
+  "ingredients": [
+    {
+      "name": "tomatoes",
+      "quantity": 120,
+      "unit": "g"
+    },
+    {
+      "name": "cucumber",
+      "quantity": 120,
+      "unit": "g"
+    },
+    {
+      "name": "onion",
+      "quantity": 35,
+      "unit": "g"
+    },
+    {
+      "name": "cilantro",
+      "quantity": 4,
+      "unit": "g"
+    },
+    {
+      "name": "lemon juice",
+      "quantity": 10,
+      "unit": "ml"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.5,
+      "unit": "g"
+    },
+    {
+      "name": "black pepper",
+      "quantity": 0.5,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Dice the tomato, cucumber and onion finely and chop the cilantro.",
+    "Toss with the lemon juice, salt and black pepper just before serving."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "lemon juice",
+      "substitute": "lime juice",
+      "note": "Use 10 ml freshly squeezed lime juice for the same batch."
+    }
+  ]
+}

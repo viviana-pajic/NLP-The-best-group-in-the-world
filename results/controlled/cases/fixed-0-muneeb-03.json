@@ -1,0 +1,76 @@
+{
+  "id": "muneeb-03",
+  "author": "Muneeb",
+  "category": "lookup",
+  "history": [],
+  "user_input": "How long does Matar Pulao steam on low, and when do I fluff it?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "matar_pulao"
+  ],
+  "reference": "Cook covered on low for 15 minutes, then rest off the heat for 10 minutes before fluffing.",
+  "strategy": "fixed",
+  "rerank": false,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Stir in minced garlic, ginger and the whole spices for another minute.\n3. Cook the chopped tomato down for 4 minutes. Add peas, salt, pepper and the measured water and bring to a boil.\n4. Drain the rice, add it to the pot and simmer partially covered for 5 minutes. Cover tightly and cook on low for 15 minutes.\n5. Rest off the heat for 10 minutes before fluffing. Remove the bay leaf and cinnamon.\n\nSubstitutions for Matar Pulao (Pea Pilaf):\n- Instead of vegetable oil use butter.",
+      "score": 0.759,
+      "recipe_id": "matar_pulao",
+      "title": "Matar Pulao (Pea Pilaf)",
+      "section": "chunk 2",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Matar Pulao (Pea Pilaf). Pakistani dish. Serves 4. Cooking time: 55 minutes. About 400 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.\n\nIngredients for Matar Pulao (Pea Pilaf) (serves 4):\n- 285 g basmati rice\n- 40 g vegetable oil\n- 90 g onion\n- 12 g garlic\n- 7 g ginger\n- 0.",
+      "score": 0.737,
+      "recipe_id": "matar_pulao",
+      "title": "Matar Pulao (Pea Pilaf)",
+      "section": "chunk 0",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "2 g bay leaf\n- 2 g cumin seeds\n- 2 g coriander seeds\n- 2 g cinnamon stick\n- 80 g tomatoes\n- 0.5 g black pepper\n- 6 g salt\n- 145 g green peas\n- 650 ml water\n\nSteps for Matar Pulao (Pea Pilaf):\n1. Rinse the rice and leave it submerged while preparing the onion.\n2. Brown the sliced onion in the oil for about 10 minutes. Stir in minced garlic, ginger and the whole spices for another minute.\n3.",
+      "score": 0.73,
+      "recipe_id": "matar_pulao",
+      "title": "Matar Pulao (Pea Pilaf)",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Combine the flour, salt, melted and cooled lard, and yeast mixture.\n3. Knead the dough until smooth.\n4. Divide it into 25 balls and rest them for 15 minutes.\n5. Flatten each ball and make a small opening in the center.\n6. Fry batches at roughly 175 C until both sides are golden.\n7. Drain the fried rounds on paper.\n\nSubstitutions for Tortas Fritas (Argentinian Fried Dough):\n- Instead of pork lard use vegetable oil.",
+      "score": 0.701,
+      "recipe_id": "tortas_fritas",
+      "title": "Tortas Fritas (Argentinian Fried Dough)",
+      "section": "chunk 2",
+      "strategy": "fixed",
+      "reranked": false
+    }
+  ],
+  "retrieved_contexts": [
+    "Stir in minced garlic, ginger and the whole spices for another minute.\n3. Cook the chopped tomato down for 4 minutes. Add peas, salt, pepper and the measured water and bring to a boil.\n4. Drain the rice, add it to the pot and simmer partially covered for 5 minutes. Cover tightly and cook on low for 15 minutes.\n5. Rest off the heat for 10 minutes before fluffing. Remove the bay leaf and cinnamon.\n\nSubstitutions for Matar Pulao (Pea Pilaf):\n- Instead of vegetable oil use butter.",
+    "Matar Pulao (Pea Pilaf). Pakistani dish. Serves 4. Cooking time: 55 minutes. About 400 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.\n\nIngredients for Matar Pulao (Pea Pilaf) (serves 4):\n- 285 g basmati rice\n- 40 g vegetable oil\n- 90 g onion\n- 12 g garlic\n- 7 g ginger\n- 0.",
+    "2 g bay leaf\n- 2 g cumin seeds\n- 2 g coriander seeds\n- 2 g cinnamon stick\n- 80 g tomatoes\n- 0.5 g black pepper\n- 6 g salt\n- 145 g green peas\n- 650 ml water\n\nSteps for Matar Pulao (Pea Pilaf):\n1. Rinse the rice and leave it submerged while preparing the onion.\n2. Brown the sliced onion in the oil for about 10 minutes. Stir in minced garlic, ginger and the whole spices for another minute.\n3.",
+    "Combine the flour, salt, melted and cooled lard, and yeast mixture.\n3. Knead the dough until smooth.\n4. Divide it into 25 balls and rest them for 15 minutes.\n5. Flatten each ball and make a small opening in the center.\n6. Fry batches at roughly 175 C until both sides are golden.\n7. Drain the fried rounds on paper.\n\nSubstitutions for Tortas Fritas (Argentinian Fried Dough):\n- Instead of pork lard use vegetable oil."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 449,
+  "retrieval_ms": 20.01,
+  "source_ids": [
+    1
+  ],
+  "response": "The rice is covered tightly and cooked on low for 15 minutes. After turning off the heat, let it rest for 10 minutes before fluffing.",
+  "generation_status": "answered",
+  "generation_ms": 245.96,
+  "groq_calls": 1,
+  "prompt_tokens": 872,
+  "completion_tokens": 76,
+  "context_precision": 0.9999999999,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

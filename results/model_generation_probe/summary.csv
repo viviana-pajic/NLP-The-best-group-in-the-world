@@ -1,0 +1,2 @@
+preset,attempted,planned,route_matches,passed_checks,model_calls,failed_model_calls,validated_answers,fallback_answers,median_final_turn_ms,first_content_observations,median_first_content_ms,rate_limited
+alternate,1,1,1,1,1,0,1,0,3796.2,1,561.7,False

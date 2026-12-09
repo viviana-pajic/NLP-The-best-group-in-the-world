@@ -1,0 +1,74 @@
+{
+  "id": "mint_raita",
+  "title": "Mint Raita",
+  "cuisine": "Pakistani",
+  "servings": 4,
+  "cooking_time_min": 10,
+  "calories_per_serving": 30,
+  "dietary_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "cumin seeds",
+      "quantity": 1,
+      "unit": "g"
+    },
+    {
+      "name": "cilantro",
+      "quantity": 8,
+      "unit": "g"
+    },
+    {
+      "name": "mint",
+      "quantity": 5,
+      "unit": "g"
+    },
+    {
+      "name": "green chili",
+      "quantity": 1,
+      "unit": "g"
+    },
+    {
+      "name": "garlic",
+      "quantity": 2,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.5,
+      "unit": "g"
+    },
+    {
+      "name": "lemon juice",
+      "quantity": 7.5,
+      "unit": "ml"
+    },
+    {
+      "name": "plain yogurt",
+      "quantity": 185,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 45,
+      "unit": "ml"
+    }
+  ],
+  "steps": [
+    "Toast the cumin seeds for 1 to 2 minutes, then grind them.",
+    "Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.",
+    "Whisk the yogurt smooth and stir in the green paste."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "cumin seeds",
+      "substitute": "ground cumin",
+      "note": "Use 1 g ground cumin and skip toasting and grinding."
+    }
+  ]
+}

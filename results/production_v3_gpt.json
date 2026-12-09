@@ -1,0 +1,435 @@
+{
+  "writer": "groq:openai/gpt-oss-20b",
+  "rows": [
+    {
+      "id": "p03",
+      "question": "What can I replace the cumin seeds with in Mint Raita, and what steps can I skip?",
+      "route_correct": true,
+      "recipe_correct": true,
+      "expected_fact_checks": {
+        "1\\s*g": true,
+        "ground cumin": true,
+        "toast": true,
+        "grind": true
+      },
+      "numeric_tool": null,
+      "batch_servings": 4,
+      "generation_outcome": "validated and cited",
+      "citation": "Recipe passages from Mint Raita\n- substitutions\n- steps",
+      "qualitative_review": "Pending independent review",
+      "turns": [
+        {
+          "question": "What can I replace the cumin seeds with in Mint Raita, and what steps can I skip?",
+          "request_question": "What can I replace the cumin seeds with in Mint Raita, and what steps can I skip?",
+          "resolved_recipe_id": "mint_raita",
+          "pending_request": null,
+          "pantry_items": [],
+          "conversation_intent": null,
+          "conversation_message": null,
+          "last_answer": "Replace the cumin seeds with 1 g of ground cumin and skip the toasting and grinding steps.",
+          "last_source": "Recipe passages from Mint Raita\n- substitutions\n- steps",
+          "selected_recipe_id": "mint_raita",
+          "selected_recipe_title": "Mint Raita",
+          "selected_recipe_servings": 4,
+          "selected_recipe_ingredients": [
+            {
+              "name": "cumin seeds",
+              "quantity": 1,
+              "unit": "g"
+            },
+            {
+              "name": "cilantro",
+              "quantity": 8,
+              "unit": "g"
+            },
+            {
+              "name": "mint",
+              "quantity": 5,
+              "unit": "g"
+            },
+            {
+              "name": "green chili",
+              "quantity": 1,
+              "unit": "g"
+            },
+            {
+              "name": "garlic",
+              "quantity": 2,
+              "unit": "g"
+            },
+            {
+              "name": "salt",
+              "quantity": 1.5,
+              "unit": "g"
+            },
+            {
+              "name": "lemon juice",
+              "quantity": 7.5,
+              "unit": "ml"
+            },
+            {
+              "name": "plain yogurt",
+              "quantity": 185,
+              "unit": "g"
+            },
+            {
+              "name": "water",
+              "quantity": 45,
+              "unit": "ml"
+            }
+          ],
+          "route": "retrieval",
+          "action": "retrieval",
+          "target_servings": null,
+          "requested_recipe": null,
+          "conversion": null,
+          "retrieved_chunks": [
+            {
+              "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+              "score": 0.904,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+              "score": 0.836,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "steps",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+              "score": 0.805,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "ingredients",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+              "score": 0.727,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "overview",
+              "strategy": "section",
+              "reranked": false
+            }
+          ],
+          "generation_chunks": [
+            {
+              "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+              "score": 0.904,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+              "score": 0.836,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "steps",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+              "score": 0.805,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "ingredients",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+              "score": 0.727,
+              "recipe_id": "mint_raita",
+              "title": "Mint Raita",
+              "section": "overview",
+              "strategy": "section",
+              "reranked": false
+            }
+          ],
+          "tool_name": null,
+          "tool_error": null,
+          "model_error": null,
+          "direct_answer": false,
+          "component_ms": {
+            "vector search": 2739.8,
+            "retrieval": 2739.9,
+            "generation": 691.5,
+            "output guardrail": 0.1
+          },
+          "substitution_ingredient": null,
+          "guardrail": null,
+          "nemo_input_passed": false,
+          "generation_outcome": "validated and cited",
+          "tool_arguments": null,
+          "tool_result": null,
+          "answer": "Replace the cumin seeds with 1 g of ground cumin and skip the toasting and grinding steps.",
+          "telemetry": {
+            "groq_calls": 1,
+            "model_call_count": 1,
+            "prompt_tokens": 649,
+            "completion_tokens": 77,
+            "latency_ms": 3513.0,
+            "ttft_ms": 688.7
+          },
+          "model_calls": [
+            {
+              "stage": "answerer",
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "mode": "streaming JSON",
+              "first_content_ms": 688.7,
+              "prompt_tokens": 649,
+              "completion_tokens": 77,
+              "finish_reason": "stop",
+              "latency_ms": 690.7
+            }
+          ],
+          "graph_stages": [
+            "plan_request",
+            "retrieve_recipe",
+            "answer_retrieval",
+            "finalize_response"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "question": "Can I replace butter with oil in Masoor Dal, and how much?",
+      "route_correct": true,
+      "recipe_correct": true,
+      "expected_fact_checks": {
+        "14\\s*g": true,
+        "vegetable oil": true
+      },
+      "numeric_tool": null,
+      "batch_servings": 4,
+      "generation_outcome": "validated and cited",
+      "citation": "Recipe passages from Masoor Dal (Split Red Lentils)\n- substitutions\n- ingredients",
+      "qualitative_review": "Pending independent review",
+      "turns": [
+        {
+          "question": "Can I replace butter with oil in Masoor Dal, and how much?",
+          "request_question": "Can I replace butter with oil in Masoor Dal, and how much?",
+          "resolved_recipe_id": "masoor_dal",
+          "pending_request": null,
+          "pantry_items": [],
+          "conversation_intent": null,
+          "conversation_message": null,
+          "last_answer": "Yes – replace the 14 g of butter with 14 g of vegetable oil.",
+          "last_source": "Recipe passages from Masoor Dal (Split Red Lentils)\n- substitutions\n- ingredients",
+          "selected_recipe_id": "masoor_dal",
+          "selected_recipe_title": "Masoor Dal (Split Red Lentils)",
+          "selected_recipe_servings": 4,
+          "selected_recipe_ingredients": [
+            {
+              "name": "split red lentils",
+              "quantity": 190,
+              "unit": "g"
+            },
+            {
+              "name": "water",
+              "quantity": 1005,
+              "unit": "ml"
+            },
+            {
+              "name": "vegetable oil",
+              "quantity": 54,
+              "unit": "g"
+            },
+            {
+              "name": "cumin seeds",
+              "quantity": 2,
+              "unit": "g"
+            },
+            {
+              "name": "onion",
+              "quantity": 110,
+              "unit": "g"
+            },
+            {
+              "name": "garlic",
+              "quantity": 16,
+              "unit": "g"
+            },
+            {
+              "name": "ginger",
+              "quantity": 5,
+              "unit": "g"
+            },
+            {
+              "name": "tomatoes",
+              "quantity": 160,
+              "unit": "g"
+            },
+            {
+              "name": "green chili",
+              "quantity": 4,
+              "unit": "g"
+            },
+            {
+              "name": "ground cumin",
+              "quantity": 2,
+              "unit": "g"
+            },
+            {
+              "name": "ground coriander",
+              "quantity": 2,
+              "unit": "g"
+            },
+            {
+              "name": "cayenne",
+              "quantity": 0.5,
+              "unit": "g"
+            },
+            {
+              "name": "turmeric",
+              "quantity": 1.5,
+              "unit": "g"
+            },
+            {
+              "name": "salt",
+              "quantity": 6,
+              "unit": "g"
+            },
+            {
+              "name": "butter",
+              "quantity": 14,
+              "unit": "g"
+            },
+            {
+              "name": "lemon juice",
+              "quantity": 5,
+              "unit": "ml"
+            },
+            {
+              "name": "cilantro",
+              "quantity": 3,
+              "unit": "g"
+            }
+          ],
+          "route": "retrieval",
+          "action": "retrieval",
+          "target_servings": null,
+          "requested_recipe": null,
+          "conversion": null,
+          "retrieved_chunks": [
+            {
+              "text": "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.",
+              "score": 0.856,
+              "recipe_id": "masoor_dal",
+              "title": "Masoor Dal (Split Red Lentils)",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Substitutions for Matar Pulao (Pea Pilaf):\n- Instead of vegetable oil use butter. Replace part of the oil with butter for a richer pilaf. This introduces milk.",
+              "score": 0.778,
+              "recipe_id": "matar_pulao",
+              "title": "Matar Pulao (Pea Pilaf)",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Ingredients for Masoor Dal (Split Red Lentils) (serves 4):\n- 190 g split red lentils\n- 1005 ml water\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 110 g onion\n- 16 g garlic\n- 5 g ginger\n- 160 g tomatoes\n- 4 g green chili\n- 2 g ground cumin\n- 2 g ground coriander\n- 0.5 g cayenne\n- 1.5 g turmeric\n- 6 g salt\n- 14 g butter\n- 5 ml lemon juice\n- 3 g cilantro",
+              "score": 0.76,
+              "recipe_id": "masoor_dal",
+              "title": "Masoor Dal (Split Red Lentils)",
+              "section": "ingredients",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Substitutions for Chicken Karahi:\n- Instead of vegetable oil use ghee. Replace half the oil with ghee for the publisher's richer base.",
+              "score": 0.739,
+              "recipe_id": "chicken_karahi",
+              "title": "Chicken Karahi",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            }
+          ],
+          "generation_chunks": [
+            {
+              "text": "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.",
+              "score": 0.856,
+              "recipe_id": "masoor_dal",
+              "title": "Masoor Dal (Split Red Lentils)",
+              "section": "substitutions",
+              "strategy": "section",
+              "reranked": false
+            },
+            {
+              "text": "Ingredients for Masoor Dal (Split Red Lentils) (serves 4):\n- 190 g split red lentils\n- 1005 ml water\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 110 g onion\n- 16 g garlic\n- 5 g ginger\n- 160 g tomatoes\n- 4 g green chili\n- 2 g ground cumin\n- 2 g ground coriander\n- 0.5 g cayenne\n- 1.5 g turmeric\n- 6 g salt\n- 14 g butter\n- 5 ml lemon juice\n- 3 g cilantro",
+              "score": 0.76,
+              "recipe_id": "masoor_dal",
+              "title": "Masoor Dal (Split Red Lentils)",
+              "section": "ingredients",
+              "strategy": "section",
+              "reranked": false
+            }
+          ],
+          "tool_name": null,
+          "tool_error": null,
+          "model_error": null,
+          "direct_answer": false,
+          "component_ms": {
+            "vector search": 26.0,
+            "retrieval": 26.0,
+            "generation": 743.7,
+            "output guardrail": 0.0
+          },
+          "substitution_ingredient": null,
+          "guardrail": null,
+          "nemo_input_passed": false,
+          "generation_outcome": "validated and cited",
+          "tool_arguments": null,
+          "tool_result": null,
+          "answer": "Yes – replace the 14 g of butter with 14 g of vegetable oil.",
+          "telemetry": {
+            "groq_calls": 1,
+            "model_call_count": 1,
+            "prompt_tokens": 581,
+            "completion_tokens": 86,
+            "latency_ms": 853.9,
+            "ttft_ms": 742.4
+          },
+          "model_calls": [
+            {
+              "stage": "answerer",
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "mode": "streaming JSON",
+              "first_content_ms": 742.4,
+              "prompt_tokens": 581,
+              "completion_tokens": 86,
+              "finish_reason": "stop",
+              "latency_ms": 743.3
+            }
+          ],
+          "graph_stages": [
+            "plan_request",
+            "retrieve_recipe",
+            "answer_retrieval",
+            "finalize_response"
+          ]
+        }
+      ]
+    }
+  ]
+}

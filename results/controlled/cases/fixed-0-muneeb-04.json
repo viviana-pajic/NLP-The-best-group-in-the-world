@@ -1,0 +1,76 @@
+{
+  "id": "muneeb-04",
+  "author": "Muneeb",
+  "category": "substitution",
+  "history": [],
+  "user_input": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "mint_raita"
+  ],
+  "reference": "Use 1 g ground cumin and skip toasting and grinding the seeds.",
+  "strategy": "fixed",
+  "rerank": false,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.\n\nSubstitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+      "score": 0.861,
+      "recipe_id": "mint_raita",
+      "title": "Mint Raita",
+      "section": "chunk 2",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Dietary: vegetarian, gluten-free. Allergens: milk.\n\nIngredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon\n- 185 g plain yogurt\n- 45 ml water\n\nSteps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2.",
+      "score": 0.798,
+      "recipe_id": "mint_raita",
+      "title": "Mint Raita",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "5 g turmeric\n- 6 g salt\n- 6 piece eggs\n- 5 g cilantro\n- 5 g green chili\n\nSteps for Aloo Anday ki Bhujia (Potatoes and Eggs):\n1. Fry the cumin seeds and chopped onion in oil for 8 minutes. Add the chopped tomato, small potato cubes, spice powders and half the salt.\n2. Cover and cook gently for around 20 minutes, stirring occasionally, until the potato is tender.\n3. Beat the eggs with chopped chili, cilantro and remaining salt.",
+      "score": 0.742,
+      "recipe_id": "aloo_anday",
+      "title": "Aloo Anday ki Bhujia (Potatoes and Eggs)",
+      "section": "chunk 2",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+      "score": 0.739,
+      "recipe_id": "mint_raita",
+      "title": "Mint Raita",
+      "section": "chunk 0",
+      "strategy": "fixed",
+      "reranked": false
+    }
+  ],
+  "retrieved_contexts": [
+    "Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.\n\nSubstitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+    "Dietary: vegetarian, gluten-free. Allergens: milk.\n\nIngredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon\n- 185 g plain yogurt\n- 45 ml water\n\nSteps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2.",
+    "5 g turmeric\n- 6 g salt\n- 6 piece eggs\n- 5 g cilantro\n- 5 g green chili\n\nSteps for Aloo Anday ki Bhujia (Potatoes and Eggs):\n1. Fry the cumin seeds and chopped onion in oil for 8 minutes. Add the chopped tomato, small potato cubes, spice powders and half the salt.\n2. Cover and cook gently for around 20 minutes, stirring occasionally, until the potato is tender.\n3. Beat the eggs with chopped chili, cilantro and remaining salt.",
+    "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 361,
+  "retrieval_ms": 20.75,
+  "source_ids": [
+    1
+  ],
+  "response": "Use 1 g of ground cumin and skip the toasting and grinding steps.",
+  "generation_status": "answered",
+  "generation_ms": 449.64,
+  "groq_calls": 1,
+  "prompt_tokens": 763,
+  "completion_tokens": 63,
+  "context_precision": 0.9999999999666667,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

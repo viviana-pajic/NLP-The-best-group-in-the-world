@@ -1,0 +1,815 @@
+[
+  {
+    "question": "In chapati, what can replace atta flour if I avoid gluten?",
+    "expected": {
+      "replacement": true,
+      "remaining": false,
+      "parts": {
+        "flour": 0.3,
+        "white whole wheat flour": 0.7
+      }
+    },
+    "expected_target": "white whole wheat flour and plain flour",
+    "graph_checks": {
+      "documented_target": true,
+      "replacement": true,
+      "remaining": true,
+      "parts": true
+    },
+    "vector_target_text": true,
+    "vector_ms": 26.25,
+    "mcp_graph_ms": 631.51,
+    "graph_paths": [
+      {
+        "recipe": "Chapati (Whole Wheat Roti)",
+        "original": "atta flour",
+        "target": "white whole wheat flour and plain flour",
+        "note": "For 280 g atta, mix 196 g white whole wheat flour and 84 g plain flour. Adjust water as the dough forms.",
+        "unit": "g",
+        "source": "https://www.teaforturmeric.com/roti-chapati/",
+        "parts": [
+          {
+            "name": "flour",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "gluten"
+            ],
+            "ratio": 0.3
+          },
+          {
+            "name": "white whole wheat flour",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "gluten"
+            ],
+            "ratio": 0.7
+          }
+        ],
+        "untouched": [
+          {
+            "name": "salt",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "water",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          }
+        ],
+        "declared_diet": [
+          "vegan",
+          "vegetarian",
+          "dairy-free"
+        ],
+        "conflicts": true,
+        "label_check": false,
+        "remaining_conflicts": [],
+        "uncertain_ingredients": [],
+        "known_animal_conflicts": []
+      }
+    ],
+    "vector_hits": [
+      {
+        "text": "Substitutions for Chapati (Whole Wheat Roti):\n- Instead of atta flour use white whole wheat flour and plain flour. For 280 g atta, mix 196 g white whole wheat flour and 84 g plain flour. Adjust water as the dough forms.",
+        "score": 0.873,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Chapati (Whole Wheat Roti) (serves 5):\n- 280 g atta flour\n- 1.5 g salt\n- 227 ml water",
+        "score": 0.837,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Chapati (Whole Wheat Roti):\n1. Combine the atta and salt, gradually working in the water. Knead for about 8 minutes until smooth.\n2. Cover for 10 to 15 minutes. Divide into five balls and roll each into a thin circle, dusting lightly as needed.\n3. Cook on a hot dry griddle. Turn as soon as the surface sets, then turn again once brown spots form. Press the edges lightly to help the bread puff.\n4. Wrap the finished rounds in a clean cloth while cooking the rest.",
+        "score": 0.769,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Chapati (Whole Wheat Roti). Pakistani dish. Serves 5. Cooking time: 40 minutes. About 190 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.",
+        "score": 0.762,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      }
+    ]
+  },
+  {
+    "question": "In sweet lassi, what can replace liquid whipping cream if I avoid milk?",
+    "expected": {
+      "replacement": true,
+      "remaining": true
+    },
+    "expected_target": "half-and-half",
+    "graph_checks": {
+      "documented_target": true,
+      "replacement": true,
+      "remaining": true
+    },
+    "vector_target_text": true,
+    "vector_ms": 30.86,
+    "mcp_graph_ms": 373.83,
+    "graph_paths": [
+      {
+        "recipe": "Sweet Lassi",
+        "original": "liquid whipping cream",
+        "target": "half-and-half",
+        "note": "Use the same volume for a lighter drink that still contains milk.",
+        "unit": "ml",
+        "source": "https://www.teaforturmeric.com/lassi/",
+        "parts": [
+          {
+            "name": "half-and-half",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "milk"
+            ],
+            "ratio": 1.0
+          }
+        ],
+        "untouched": [
+          {
+            "name": "plain yogurt",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "milk"
+            ]
+          },
+          {
+            "name": "sugar",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "ice cubes",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "milk",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "milk"
+            ]
+          }
+        ],
+        "declared_diet": [
+          "vegetarian",
+          "gluten-free"
+        ],
+        "conflicts": true,
+        "label_check": false,
+        "remaining_conflicts": [
+          {
+            "name": "plain yogurt",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "milk"
+            ]
+          },
+          {
+            "name": "milk",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "milk"
+            ]
+          }
+        ],
+        "uncertain_ingredients": [],
+        "known_animal_conflicts": []
+      }
+    ],
+    "vector_hits": [
+      {
+        "text": "Substitutions for Sweet Lassi:\n- Instead of liquid whipping cream use half-and-half. Use the same volume for a lighter drink that still contains milk.",
+        "score": 0.892,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Sweet Lassi (serves 2):\n- 365 g plain yogurt\n- 180 ml milk\n- 100 g ice cubes\n- 58 g sugar\n- 45 ml liquid whipping cream",
+        "score": 0.798,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Sweet Lassi:\n1. Have 100 g of ready-made ice cubes on hand. The five-minute preparation starts with the ice ready.\n2. Blend the ice, yogurt, milk, sugar and liquid whipping cream on high for about a minute until foamy. Divide between two glasses.",
+        "score": 0.781,
+        "recipe_id": "sweet_lassi",
+        "title": "Sweet Lassi",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Chipa (Cassava Cheese Buns):\n- Instead of orange juice use milk. Replace the orange juice with the same volume of milk.",
+        "score": 0.729,
+        "recipe_id": "chipa",
+        "title": "Chipa (Cassava Cheese Buns)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      }
+    ]
+  },
+  {
+    "question": "In risotto ai funghi, what can replace parmesan if I avoid milk?",
+    "expected": {
+      "replacement": true,
+      "remaining": true
+    },
+    "expected_target": "vegetarian hard cheese",
+    "graph_checks": {
+      "documented_target": true,
+      "replacement": true,
+      "remaining": true
+    },
+    "vector_target_text": true,
+    "vector_ms": 39.31,
+    "mcp_graph_ms": 26.28,
+    "graph_paths": [
+      {
+        "recipe": "Risotto ai Funghi (Mushroom Risotto)",
+        "original": "parmesan",
+        "target": "vegetarian hard cheese",
+        "note": "Traditional Parmigiano Reggiano is made with animal rennet, so strict vegetarians should use a vegetarian hard cheese.",
+        "unit": null,
+        "source": null,
+        "parts": [
+          {
+            "name": "vegetarian hard cheese",
+            "label_flags": [],
+            "check_label": true,
+            "allergens": [
+              "milk"
+            ],
+            "ratio": null
+          }
+        ],
+        "untouched": [
+          {
+            "name": "mushrooms",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "dry white wine",
+            "label_flags": [
+              "sulphites"
+            ],
+            "check_label": true,
+            "allergens": []
+          },
+          {
+            "name": "black pepper",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "vegetable stock",
+            "label_flags": [
+              "celery"
+            ],
+            "check_label": true,
+            "allergens": []
+          },
+          {
+            "name": "butter",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "milk"
+            ]
+          },
+          {
+            "name": "arborio rice",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "onion",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "salt",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "olive oil",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "parsley",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "dried porcini",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          }
+        ],
+        "declared_diet": [
+          "gluten-free"
+        ],
+        "conflicts": true,
+        "label_check": true,
+        "remaining_conflicts": [
+          {
+            "name": "butter",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "milk"
+            ]
+          }
+        ],
+        "uncertain_ingredients": [
+          {
+            "name": "vegetarian hard cheese",
+            "label_flags": [],
+            "check_label": true,
+            "allergens": [
+              "milk"
+            ],
+            "ratio": null
+          }
+        ],
+        "known_animal_conflicts": []
+      }
+    ],
+    "vector_hits": [
+      {
+        "text": "Substitutions for Risotto ai Funghi (Mushroom Risotto):\n- Instead of arborio rice use carnaroli rice. Use the same amount; carnaroli stays creamy and is more forgiving.\n- Instead of parmesan use vegetarian hard cheese. Traditional Parmigiano Reggiano is made with animal rennet, so strict vegetarians should use a vegetarian hard cheese.\n- Instead of dry white wine use vegetable stock. Use the same amount of stock and a squeeze of lemon at the end.",
+        "score": 0.809,
+        "recipe_id": "risotto_ai_funghi",
+        "title": "Risotto ai Funghi (Mushroom Risotto)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Risotto ai Funghi (Mushroom Risotto) (serves 4):\n- 320 g arborio rice\n- 20 g dried porcini\n- 300 g mushrooms\n- 1.2 l vegetable stock\n- 1 piece onion\n- 2 tbsp olive oil\n- 100 ml dry white wine\n- 40 g butter\n- 50 g parmesan\n- 10 g parsley\n- 1 tsp salt\n- 0.5 tsp black pepper",
+        "score": 0.759,
+        "recipe_id": "risotto_ai_funghi",
+        "title": "Risotto ai Funghi (Mushroom Risotto)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Risotto ai Funghi (Mushroom Risotto). Italian dish. Serves 4. Cooking time: 45 minutes. About 550 kcal per serving. Dietary: gluten-free. Allergens: milk, celery.",
+        "score": 0.744,
+        "recipe_id": "risotto_ai_funghi",
+        "title": "Risotto ai Funghi (Mushroom Risotto)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Risotto ai Funghi (Mushroom Risotto):\n1. Soak the dried porcini in 200 ml warm water for 20 minutes. Chop them and add the strained soaking water to the stock.\n2. Heat the stock and keep it at a gentle simmer.\n3. Heat the olive oil in a wide pan and fry the sliced mushrooms and chopped porcini over high heat for 5 minutes. Take them out.\n4. In the same pan cook the finely chopped onion over medium heat for 4 minutes, add the arborio rice and stir for 2 minutes until the grains are translucent.\n5. Pour in the white wine and stir until it has evaporated.\n6. Add the hot stock one ladle at a time, stirring and waiting until each ladle is almost absorbed, for about 18 minutes until the rice is creamy and just tender. Stir the mushrooms back in.\n7. Take the pan off the heat, stir in the cold butter and grated parmesan (mantecatura), rest for 2 minutes, season and serve with chopped parsley.",
+        "score": 0.74,
+        "recipe_id": "risotto_ai_funghi",
+        "title": "Risotto ai Funghi (Mushroom Risotto)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      }
+    ]
+  },
+  {
+    "question": "In risotto ai funghi, what can replace dry white wine if I avoid celery?",
+    "expected": {
+      "replacement": false,
+      "remaining": false,
+      "uncertain": "vegetable stock"
+    },
+    "expected_target": "vegetable stock",
+    "graph_checks": {
+      "documented_target": true,
+      "replacement": true,
+      "remaining": true,
+      "uncertainty": true
+    },
+    "vector_target_text": true,
+    "vector_ms": 34.66,
+    "mcp_graph_ms": 23.58,
+    "graph_paths": [
+      {
+        "recipe": "Risotto ai Funghi (Mushroom Risotto)",
+        "original": "dry white wine",
+        "target": "vegetable stock",
+        "note": "Use the same amount of stock and a squeeze of lemon at the end.",
+        "unit": null,
+        "source": null,
+        "parts": [
+          {
+            "name": "vegetable stock",
+            "label_flags": [
+              "celery"
+            ],
+            "check_label": true,
+            "allergens": [],
+            "ratio": null
+          }
+        ],
+        "untouched": [
+          {
+            "name": "mushrooms",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "black pepper",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "parmesan",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "milk"
+            ]
+          },
+          {
+            "name": "vegetable stock",
+            "label_flags": [
+              "celery"
+            ],
+            "check_label": true,
+            "allergens": []
+          },
+          {
+            "name": "butter",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "milk"
+            ]
+          },
+          {
+            "name": "arborio rice",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "onion",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "salt",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "olive oil",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "parsley",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "dried porcini",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          }
+        ],
+        "declared_diet": [
+          "gluten-free"
+        ],
+        "conflicts": false,
+        "label_check": true,
+        "remaining_conflicts": [],
+        "uncertain_ingredients": [
+          {
+            "name": "vegetable stock",
+            "label_flags": [
+              "celery"
+            ],
+            "check_label": true,
+            "allergens": [],
+            "ratio": null
+          },
+          {
+            "name": "vegetable stock",
+            "label_flags": [
+              "celery"
+            ],
+            "check_label": true,
+            "allergens": []
+          }
+        ],
+        "known_animal_conflicts": []
+      }
+    ],
+    "vector_hits": [
+      {
+        "text": "Substitutions for Risotto ai Funghi (Mushroom Risotto):\n- Instead of arborio rice use carnaroli rice. Use the same amount; carnaroli stays creamy and is more forgiving.\n- Instead of parmesan use vegetarian hard cheese. Traditional Parmigiano Reggiano is made with animal rennet, so strict vegetarians should use a vegetarian hard cheese.\n- Instead of dry white wine use vegetable stock. Use the same amount of stock and a squeeze of lemon at the end.",
+        "score": 0.783,
+        "recipe_id": "risotto_ai_funghi",
+        "title": "Risotto ai Funghi (Mushroom Risotto)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Risotto ai Funghi (Mushroom Risotto) (serves 4):\n- 320 g arborio rice\n- 20 g dried porcini\n- 300 g mushrooms\n- 1.2 l vegetable stock\n- 1 piece onion\n- 2 tbsp olive oil\n- 100 ml dry white wine\n- 40 g butter\n- 50 g parmesan\n- 10 g parsley\n- 1 tsp salt\n- 0.5 tsp black pepper",
+        "score": 0.763,
+        "recipe_id": "risotto_ai_funghi",
+        "title": "Risotto ai Funghi (Mushroom Risotto)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Risotto ai Funghi (Mushroom Risotto). Italian dish. Serves 4. Cooking time: 45 minutes. About 550 kcal per serving. Dietary: gluten-free. Allergens: milk, celery.",
+        "score": 0.74,
+        "recipe_id": "risotto_ai_funghi",
+        "title": "Risotto ai Funghi (Mushroom Risotto)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Steps for Risotto ai Funghi (Mushroom Risotto):\n1. Soak the dried porcini in 200 ml warm water for 20 minutes. Chop them and add the strained soaking water to the stock.\n2. Heat the stock and keep it at a gentle simmer.\n3. Heat the olive oil in a wide pan and fry the sliced mushrooms and chopped porcini over high heat for 5 minutes. Take them out.\n4. In the same pan cook the finely chopped onion over medium heat for 4 minutes, add the arborio rice and stir for 2 minutes until the grains are translucent.\n5. Pour in the white wine and stir until it has evaporated.\n6. Add the hot stock one ladle at a time, stirring and waiting until each ladle is almost absorbed, for about 18 minutes until the rice is creamy and just tender. Stir the mushrooms back in.\n7. Take the pan off the heat, stir in the cold butter and grated parmesan (mantecatura), rest for 2 minutes, season and serve with chopped parsley.",
+        "score": 0.738,
+        "recipe_id": "risotto_ai_funghi",
+        "title": "Risotto ai Funghi (Mushroom Risotto)",
+        "section": "steps",
+        "strategy": "section",
+        "reranked": false
+      }
+    ]
+  },
+  {
+    "question": "In matar pulao, what can replace vegetable oil if I avoid milk?",
+    "expected": {
+      "replacement": true,
+      "remaining": false
+    },
+    "expected_target": "butter",
+    "graph_checks": {
+      "documented_target": true,
+      "replacement": true,
+      "remaining": true
+    },
+    "vector_target_text": true,
+    "vector_ms": 33.1,
+    "mcp_graph_ms": 21.07,
+    "graph_paths": [
+      {
+        "recipe": "Matar Pulao (Pea Pilaf)",
+        "original": "vegetable oil",
+        "target": "butter",
+        "note": "Replace part of the oil with butter for a richer pilaf. This introduces milk.",
+        "unit": null,
+        "source": "https://www.teaforturmeric.com/matar-pulao-peas-pulao/",
+        "parts": [
+          {
+            "name": "butter",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": [
+              "milk"
+            ],
+            "ratio": null
+          }
+        ],
+        "untouched": [
+          {
+            "name": "cinnamon stick",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "coriander seeds",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "bay leaf",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "water",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "cumin seeds",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "tomatoes",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "green peas",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "ginger",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "basmati rice",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "garlic",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "onion",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "salt",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          },
+          {
+            "name": "black pepper",
+            "label_flags": [],
+            "check_label": false,
+            "allergens": []
+          }
+        ],
+        "declared_diet": [
+          "vegan",
+          "vegetarian",
+          "gluten-free",
+          "dairy-free"
+        ],
+        "conflicts": true,
+        "label_check": false,
+        "remaining_conflicts": [],
+        "uncertain_ingredients": [],
+        "known_animal_conflicts": []
+      }
+    ],
+    "vector_hits": [
+      {
+        "text": "Substitutions for Matar Pulao (Pea Pilaf):\n- Instead of vegetable oil use butter. Replace part of the oil with butter for a richer pilaf. This introduces milk.",
+        "score": 0.896,
+        "recipe_id": "matar_pulao",
+        "title": "Matar Pulao (Pea Pilaf)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Matar Pulao (Pea Pilaf) (serves 4):\n- 285 g basmati rice\n- 40 g vegetable oil\n- 90 g onion\n- 12 g garlic\n- 7 g ginger\n- 0.2 g bay leaf\n- 2 g cumin seeds\n- 2 g coriander seeds\n- 2 g cinnamon stick\n- 80 g tomatoes\n- 0.5 g black pepper\n- 6 g salt\n- 145 g green peas\n- 650 ml water",
+        "score": 0.799,
+        "recipe_id": "matar_pulao",
+        "title": "Matar Pulao (Pea Pilaf)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Masoor Dal (Split Red Lentils):\n- Instead of butter use vegetable oil. For the dairy-free version omit the finishing butter or use 14 g vegetable oil instead.",
+        "score": 0.793,
+        "recipe_id": "masoor_dal",
+        "title": "Masoor Dal (Split Red Lentils)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Matar Pulao (Pea Pilaf). Pakistani dish. Serves 4. Cooking time: 55 minutes. About 400 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+        "score": 0.753,
+        "recipe_id": "matar_pulao",
+        "title": "Matar Pulao (Pea Pilaf)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      }
+    ]
+  },
+  {
+    "question": "In chapati, what can replace water if I avoid gluten?",
+    "expected": {},
+    "expected_target": null,
+    "graph_checks": {
+      "documented_target": true
+    },
+    "vector_target_text": null,
+    "vector_ms": 28.18,
+    "mcp_graph_ms": 17.65,
+    "graph_paths": [],
+    "vector_hits": [
+      {
+        "text": "Ingredients for Chapati (Whole Wheat Roti) (serves 5):\n- 280 g atta flour\n- 1.5 g salt\n- 227 ml water",
+        "score": 0.786,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Substitutions for Chapati (Whole Wheat Roti):\n- Instead of atta flour use white whole wheat flour and plain flour. For 280 g atta, mix 196 g white whole wheat flour and 84 g plain flour. Adjust water as the dough forms.",
+        "score": 0.774,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "substitutions",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Chapati (Whole Wheat Roti). Pakistani dish. Serves 5. Cooking time: 40 minutes. About 190 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.",
+        "score": 0.748,
+        "recipe_id": "chapati",
+        "title": "Chapati (Whole Wheat Roti)",
+        "section": "overview",
+        "strategy": "section",
+        "reranked": false
+      },
+      {
+        "text": "Ingredients for Doodh Chai (Pakistani Milk Tea) (serves 2):\n- 295 ml water\n- 240 ml milk\n- 3 g black tea leaves\n- 0.4 g green cardamom\n- 8 g sugar",
+        "score": 0.737,
+        "recipe_id": "doodh_chai",
+        "title": "Doodh Chai (Pakistani Milk Tea)",
+        "section": "ingredients",
+        "strategy": "section",
+        "reranked": false
+      }
+    ]
+  }
+]

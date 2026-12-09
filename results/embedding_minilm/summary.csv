@@ -1,0 +1,3 @@
+model,strategy,rerank,queries,hit_at_1,hit_at_4,recipe_recall_at_4,reciprocal_rank,context_tokens,vector_ms,reranking_ms
+sentence-transformers/all-MiniLM-L6-v2,section,False,10,1,1,1.0,1.0,334.2,15.42,
+sentence-transformers/all-MiniLM-L6-v2,section,True,10,1,1,1.0,1.0,338.2,15.129999999999999,349.74

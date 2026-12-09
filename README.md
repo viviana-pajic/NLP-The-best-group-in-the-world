@@ -45,7 +45,7 @@ Tommy's 15 Argentinian recipes are in `data/recipes/`, with sources and estimate
 
 ## Setup (once)
 
-Python 3.11 or 3.12.
+The December integration run used 64-bit Python 3.13 on Windows. The team originally targeted Python 3.11 or 3.12.
 
 ```bash
 git clone https://github.com/viviana-pajic/NLP-The-best-group-in-the-world.git
@@ -135,6 +135,16 @@ A greeting or thank-you followed by a recipe request still runs the requested ac
 2. Only change files in **your own folders**. For shared files (`requirements.txt`, `README.md`, `data/eval_cases.json`), tell the group first.
 3. Commit small, push often: `git add .` → `git commit -m "what you did"` → `git pull` → `git push`.
 4. Never commit `.venv/`, `chroma_db/`, `.env` or API keys (already in `.gitignore`). Put the Groq key in a `.env` file.
+
+## Streamlit and evaluation
+
+See [the Windows runbook and technical defense notes](docs/INTEGRATION.md) for the tested commands, graph lifecycle, metric definitions, failure analysis and outstanding review. The corpus contains 45 recipes and the frozen evaluation set contains 18 scenarios.
+
+Start the MCP server with `python -m mcp_server.server` and launch the chat in another terminal with `python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1`. The chat uses GPT-OSS 20B on Groq by default. Local rule mode can demonstrate deterministic routes without a key.
+
+Run `python -m evaluation.benchmark` for the four controlled conditions and `python -m evaluation.agent_cases` for the separate full-graph replay.
+
+Read [the measured Ragas results and paired deltas](results/controlled/FINDINGS.md) alongside [the corpus and evaluation file inventory](docs/DELIVERY.md).
 
 ## GenAI disclosure
 

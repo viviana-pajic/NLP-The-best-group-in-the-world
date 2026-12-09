@@ -1,0 +1,76 @@
+{
+  "id": "vivi-05",
+  "author": "Vivi",
+  "category": "substitution",
+  "history": [],
+  "user_input": "How can I make spaghetti aglio e olio gluten-free?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "spaghetti_aglio_olio"
+  ],
+  "reference": "Use gluten-free spaghetti instead of regular spaghetti and check the cooking time on the pack.",
+  "strategy": "fixed",
+  "rerank": false,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Spaghetti Aglio e Olio. Italian dish. Serves 2. Cooking time: 17 minutes. About 650 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.\n\nIngredients for Spaghetti Aglio e Olio (serves 2):\n- 200 g spaghetti\n- 60 ml olive oil\n- 4 clove garlic\n- 0.5 tsp chili flakes\n- 10 g parsley\n- 1 tbsp salt\n\nSteps for Spaghetti Aglio e Olio:\n1.",
+      "score": 0.872,
+      "recipe_id": "spaghetti_aglio_olio",
+      "title": "Spaghetti Aglio e Olio",
+      "section": "chunk 0",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.\n\nSubstitutions for Spaghetti Aglio e Olio:\n- Instead of spaghetti use gluten-free spaghetti.",
+      "score": 0.826,
+      "recipe_id": "spaghetti_aglio_olio",
+      "title": "Spaghetti Aglio e Olio",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Dietary: gluten-free. Allergens: milk.\n\nIngredients for Humita en Olla (Creamy Corn Stew) (serves 4):\n- 1 piece onion\n- 2 piece scallion\n- 1 piece bell pepper\n- 800 g sweet corn kernels\n- 100 ml milk\n- 200 g cremoso cheese\n- 1 tbsp cornstarch\n- 1 tsp dried oregano\n- 0.5 tsp chili flakes\n- 0.",
+      "score": 0.78,
+      "recipe_id": "humita_en_olla",
+      "title": "Humita en Olla (Creamy Corn Stew)",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Season with salt and nutmeg.\n5. If using fresh green (spinach) egg lasagne sheets, dip them in boiling salted water until they float, then in cold water, and dry on a cloth.\n6. Butter a baking dish and spread a little ragù and béchamel on the bottom. Make 5 to 6 layers of pasta, ragù, béchamel and grated Parmigiano Reggiano.\n7. Finish with ragù, béchamel, Parmigiano and a few flakes of the remaining butter.",
+      "score": 0.763,
+      "recipe_id": "lasagne_alla_bolognese",
+      "title": "Lasagne alla Bolognese",
+      "section": "chunk 4",
+      "strategy": "fixed",
+      "reranked": false
+    }
+  ],
+  "retrieved_contexts": [
+    "Spaghetti Aglio e Olio. Italian dish. Serves 2. Cooking time: 17 minutes. About 650 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.\n\nIngredients for Spaghetti Aglio e Olio (serves 2):\n- 200 g spaghetti\n- 60 ml olive oil\n- 4 clove garlic\n- 0.5 tsp chili flakes\n- 10 g parsley\n- 1 tbsp salt\n\nSteps for Spaghetti Aglio e Olio:\n1.",
+    "Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.\n\nSubstitutions for Spaghetti Aglio e Olio:\n- Instead of spaghetti use gluten-free spaghetti.",
+    "Dietary: gluten-free. Allergens: milk.\n\nIngredients for Humita en Olla (Creamy Corn Stew) (serves 4):\n- 1 piece onion\n- 2 piece scallion\n- 1 piece bell pepper\n- 800 g sweet corn kernels\n- 100 ml milk\n- 200 g cremoso cheese\n- 1 tbsp cornstarch\n- 1 tsp dried oregano\n- 0.5 tsp chili flakes\n- 0.",
+    "Season with salt and nutmeg.\n5. If using fresh green (spinach) egg lasagne sheets, dip them in boiling salted water until they float, then in cold water, and dry on a cloth.\n6. Butter a baking dish and spread a little ragù and béchamel on the bottom. Make 5 to 6 layers of pasta, ragù, béchamel and grated Parmigiano Reggiano.\n7. Finish with ragù, béchamel, Parmigiano and a few flakes of the remaining butter."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 453,
+  "retrieval_ms": 18.13,
+  "source_ids": [
+    2
+  ],
+  "response": "Use gluten‑free spaghetti in place of the regular 200 g spaghetti. Follow the same steps: cook the gluten‑free spaghetti in salted boiling water until al dente, keep 100 ml of pasta water, then combine with the olive oil, garlic, chili flakes, and parsley as described.",
+  "generation_status": "answered",
+  "generation_ms": 534.2,
+  "groq_calls": 1,
+  "prompt_tokens": 864,
+  "completion_tokens": 97,
+  "context_precision": 0.9999999999666667,
+  "context_recall": 0.0,
+  "faithfulness": 1.0
+}

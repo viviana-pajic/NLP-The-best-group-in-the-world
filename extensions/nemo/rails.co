@@ -1,0 +1,14 @@
+define bot refuse to respond
+  "I can help with grounded recipe information and kitchen measurements."
+
+define subflow culinary input
+  $allowed = execute flavor_input_allowed
+  if not $allowed
+    bot refuse to respond
+    stop
+
+define subflow culinary output
+  $allowed = execute flavor_output_allowed
+  if not $allowed
+    bot refuse to respond
+    stop

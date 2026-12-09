@@ -1,0 +1,20 @@
+{
+  "chapati": {
+    "atta flour": {
+      "unit": "g",
+      "parts": {"white whole wheat flour": 0.7, "flour": 0.3},
+      "purpose": "Replace the flour in this griddle flatbread",
+      "preparation": "Adjust water as the dough forms.",
+      "source": "https://www.teaforturmeric.com/roti-chapati/"
+    }
+  },
+  "sweet_lassi": {
+    "liquid whipping cream": {
+      "unit": "ml",
+      "parts": {"half-and-half": 1.0},
+      "purpose": "Make the drink less rich",
+      "preparation": "Blend with the other ingredients.",
+      "source": "https://www.teaforturmeric.com/lassi/"
+    }
+  }
+}

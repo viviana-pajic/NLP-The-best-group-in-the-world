@@ -1,0 +1,76 @@
+{
+  "id": "vivi-02",
+  "author": "Vivi",
+  "category": "lookup",
+  "history": [],
+  "user_input": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "spaghetti_aglio_olio"
+  ],
+  "reference": "Cook the sliced garlic in the olive oil over low heat for 3 to 4 minutes until pale golden, not brown.",
+  "strategy": "fixed",
+  "rerank": true,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.\n\nSubstitutions for Spaghetti Aglio e Olio:\n- Instead of spaghetti use gluten-free spaghetti.",
+      "score": 6.417,
+      "recipe_id": "spaghetti_aglio_olio",
+      "title": "Spaghetti Aglio e Olio",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "Spaghetti Aglio e Olio. Italian dish. Serves 2. Cooking time: 17 minutes. About 650 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.\n\nIngredients for Spaghetti Aglio e Olio (serves 2):\n- 200 g spaghetti\n- 60 ml olive oil\n- 4 clove garlic\n- 0.5 tsp chili flakes\n- 10 g parsley\n- 1 tbsp salt\n\nSteps for Spaghetti Aglio e Olio:\n1.",
+      "score": 5.483,
+      "recipe_id": "spaghetti_aglio_olio",
+      "title": "Spaghetti Aglio e Olio",
+      "section": "chunk 0",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of the pasta water.\n2. Meanwhile cut the guanciale into strips and fry it in a dry pan over medium heat for 5 to 6 minutes until crisp. Turn off the heat.\n3. Whisk 1 whole egg and 2 egg yolks with the finely grated pecorino and plenty of freshly ground black pepper.\n4. Add the drained spaghetti to the pan with the guanciale and toss. Take the pan off the heat.\n5.",
+      "score": -0.918,
+      "recipe_id": "spaghetti_carbonara",
+      "title": "Spaghetti alla Carbonara",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": true
+    },
+    {
+      "text": "Heat the olive oil in a large pot and cook the chopped onion, diced carrots and diced celery stalks over medium heat for 8 minutes.\n2. Add the minced garlic, the diced zucchini and the diced potatoes and cook for 3 minutes.\n3. Add the canned tomatoes and the vegetable stock, bring to the boil and simmer for 20 minutes.\n4. Add the drained canned white beans and the ditalini and simmer for another 10 minutes until the pasta is cooked.\n5. Season with salt and black pepper and serve hot.",
+      "score": -1.407,
+      "recipe_id": "minestrone",
+      "title": "Minestrone (Italian Vegetable Soup)",
+      "section": "chunk 2",
+      "strategy": "fixed",
+      "reranked": true
+    }
+  ],
+  "retrieved_contexts": [
+    "Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.\n\nSubstitutions for Spaghetti Aglio e Olio:\n- Instead of spaghetti use gluten-free spaghetti.",
+    "Spaghetti Aglio e Olio. Italian dish. Serves 2. Cooking time: 17 minutes. About 650 kcal per serving. Dietary: vegan, vegetarian, dairy-free. Allergens: gluten.\n\nIngredients for Spaghetti Aglio e Olio (serves 2):\n- 200 g spaghetti\n- 60 ml olive oil\n- 4 clove garlic\n- 0.5 tsp chili flakes\n- 10 g parsley\n- 1 tbsp salt\n\nSteps for Spaghetti Aglio e Olio:\n1.",
+    "Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of the pasta water.\n2. Meanwhile cut the guanciale into strips and fry it in a dry pan over medium heat for 5 to 6 minutes until crisp. Turn off the heat.\n3. Whisk 1 whole egg and 2 egg yolks with the finely grated pecorino and plenty of freshly ground black pepper.\n4. Add the drained spaghetti to the pan with the guanciale and toss. Take the pan off the heat.\n5.",
+    "Heat the olive oil in a large pot and cook the chopped onion, diced carrots and diced celery stalks over medium heat for 8 minutes.\n2. Add the minced garlic, the diced zucchini and the diced potatoes and cook for 3 minutes.\n3. Add the canned tomatoes and the vegetable stock, bring to the boil and simmer for 20 minutes.\n4. Add the drained canned white beans and the ditalini and simmer for another 10 minutes until the pasta is cooked.\n5. Season with salt and black pepper and serve hot."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 463,
+  "retrieval_ms": 260.54,
+  "source_ids": [
+    1
+  ],
+  "response": "Cook the sliced garlic for 3 to 4 minutes over low heat until pale golden, not brown.",
+  "generation_status": "answered",
+  "generation_ms": 677.31,
+  "groq_calls": 1,
+  "prompt_tokens": 885,
+  "completion_tokens": 62,
+  "context_precision": 0.9999999999,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

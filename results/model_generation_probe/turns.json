@@ -1,0 +1,200 @@
+[
+  {
+    "preset": "alternate",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:qwen/qwen3.8-27b",
+    "id": "muneeb-04",
+    "repeat": 1,
+    "route_correct": true,
+    "selected_recipe_correct": true,
+    "reference_fragments_present": true,
+    "passed_checks": true,
+    "generation_outcome": "validated and cited",
+    "latency_ms": 3796.2,
+    "turns": [
+      {
+        "question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "request_question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "resolved_recipe_id": "mint_raita",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Use 1 g of ground cumin and skip the step of toasting and grinding the cumin seeds.",
+        "last_source": "Recipe passages from Mint Raita\n- substitutions\n- steps",
+        "selected_recipe_id": "mint_raita",
+        "selected_recipe_title": "Mint Raita",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "cumin seeds",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "cilantro",
+            "quantity": 8,
+            "unit": "g"
+          },
+          {
+            "name": "mint",
+            "quantity": 5,
+            "unit": "g"
+          },
+          {
+            "name": "green chili",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "garlic",
+            "quantity": 2,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 1.5,
+            "unit": "g"
+          },
+          {
+            "name": "lemon juice",
+            "quantity": 7.5,
+            "unit": "ml"
+          },
+          {
+            "name": "plain yogurt",
+            "quantity": 185,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 45,
+            "unit": "ml"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.799,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "generation_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.799,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "vector search": 3111.1,
+          "retrieval": 3111.1,
+          "generation": 564.4
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": "validated and cited",
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Use 1 g of ground cumin and skip the step of toasting and grinding the cumin seeds.",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 591,
+          "completion_tokens": 37,
+          "latency_ms": 3796.2,
+          "ttft_ms": 561.7,
+          "model_call_count": 1
+        },
+        "model_calls": [
+          {
+            "stage": "answerer",
+            "provider": "groq",
+            "model": "qwen/qwen3.8-27b",
+            "mode": "streaming JSON",
+            "first_content_ms": 561.7,
+            "prompt_tokens": 591,
+            "completion_tokens": 37,
+            "finish_reason": "stop",
+            "latency_ms": 563.5
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "retrieve_recipe",
+          "answer_retrieval"
+        ]
+      }
+    ]
+  }
+]

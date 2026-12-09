@@ -1,0 +1,81 @@
+{
+  "id": "muneeb-02",
+  "author": "Muneeb",
+  "category": "lookup",
+  "history": [],
+  "user_input": "Which allergens does Sooji ka Halwa list?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "sooji_halwa"
+  ],
+  "reference": "The recipe lists milk and gluten.",
+  "strategy": "section",
+  "rerank": true,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+      "score": 5.4,
+      "recipe_id": "sooji_halwa",
+      "title": "Sooji ka Halwa (Semolina Pudding)",
+      "section": "overview",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Ingredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom",
+      "score": -0.275,
+      "recipe_id": "sooji_halwa",
+      "title": "Sooji ka Halwa (Semolina Pudding)",
+      "section": "ingredients",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Substitutions for Sooji ka Halwa (Semolina Pudding):\n- Instead of butter use ghee. Toast the semolina in the same weight of ghee. Both fats are milk-derived.",
+      "score": -1.269,
+      "recipe_id": "sooji_halwa",
+      "title": "Sooji ka Halwa (Semolina Pudding)",
+      "section": "substitutions",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Steps for Sooji ka Halwa (Semolina Pudding):\n1. Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.\n2. Meanwhile crack the cardamom pods and heat them with the water and sugar until dissolved.\n3. Gradually stir the hot syrup into the toasted semolina, taking care with splashes. Stir over low heat for 3 to 4 minutes until thick. Lift out the pods before serving.",
+      "score": -1.738,
+      "recipe_id": "sooji_halwa",
+      "title": "Sooji ka Halwa (Semolina Pudding)",
+      "section": "steps",
+      "strategy": "section",
+      "reranked": true
+    }
+  ],
+  "retrieved_contexts": [
+    "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+    "Ingredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom",
+    "Substitutions for Sooji ka Halwa (Semolina Pudding):\n- Instead of butter use ghee. Toast the semolina in the same weight of ghee. Both fats are milk-derived.",
+    "Steps for Sooji ka Halwa (Semolina Pudding):\n1. Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.\n2. Meanwhile crack the cardamom pods and heat them with the water and sugar until dissolved.\n3. Gradually stir the hot syrup into the toasted semolina, taking care with splashes. Stir over low heat for 3 to 4 minutes until thick. Lift out the pods before serving."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 247,
+  "retrieval_ms": 265.38,
+  "source_ids": [
+    1
+  ],
+  "response": "The recipe lists milk and gluten as allergens.",
+  "generation_status": "answered",
+  "generation_ms": 162.21,
+  "groq_calls": 1,
+  "prompt_tokens": 633,
+  "completion_tokens": 47,
+  "context_precision": 0.999999999975,
+  "judgment_reused_from": {
+    "context_precision": "section-0-muneeb-02.json",
+    "context_recall": "section-0-muneeb-02.json",
+    "faithfulness": "section-0-muneeb-02.json"
+  },
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

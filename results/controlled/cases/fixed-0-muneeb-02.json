@@ -1,0 +1,77 @@
+{
+  "id": "muneeb-02",
+  "author": "Muneeb",
+  "category": "lookup",
+  "history": [],
+  "user_input": "Which allergens does Sooji ka Halwa list?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "sooji_halwa"
+  ],
+  "reference": "The recipe lists milk and gluten.",
+  "strategy": "fixed",
+  "rerank": false,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Dietary: vegetarian. Allergens: milk, gluten.\n\nIngredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom\n\nSteps for Sooji ka Halwa (Semolina Pudding):\n1. Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.\n2.",
+      "score": 0.77,
+      "recipe_id": "sooji_halwa",
+      "title": "Sooji ka Halwa (Semolina Pudding)",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+      "score": 0.731,
+      "recipe_id": "sooji_halwa",
+      "title": "Sooji ka Halwa (Semolina Pudding)",
+      "section": "chunk 0",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Allergens: none.\n\nIngredients for Aloo Palak (Spinach and Potatoes) (serves 3):\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.",
+      "score": 0.707,
+      "recipe_id": "aloo_palak",
+      "title": "Aloo Palak (Spinach and Potatoes)",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": false
+    },
+    {
+      "text": "Dietary: vegetarian, gluten-free, dairy-free. Allergens: eggs.\n\nIngredients for Aloo Anday ki Bhujia (Potatoes and Eggs) (serves 4):\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 100 g tomatoes\n- 320 g potatoes\n- 2 g ground cumin\n- 2 g ground coriander\n- 1 g cayenne\n- 1.",
+      "score": 0.707,
+      "recipe_id": "aloo_anday",
+      "title": "Aloo Anday ki Bhujia (Potatoes and Eggs)",
+      "section": "chunk 1",
+      "strategy": "fixed",
+      "reranked": false
+    }
+  ],
+  "retrieved_contexts": [
+    "Dietary: vegetarian. Allergens: milk, gluten.\n\nIngredients for Sooji ka Halwa (Semolina Pudding) (serves 4):\n- 113 g butter\n- 165 g semolina\n- 590 ml water\n- 150 g sugar\n- 1 g green cardamom\n\nSteps for Sooji ka Halwa (Semolina Pudding):\n1. Melt the butter over medium-low heat. Toast the semolina in it, stirring for 12 to 14 minutes until evenly browned.\n2.",
+    "Sooji ka Halwa (Semolina Pudding). Pakistani dish. Serves 4. Cooking time: 20 minutes. About 500 kcal per serving. Dietary: vegetarian. Allergens: milk, gluten.",
+    "Allergens: none.\n\nIngredients for Aloo Palak (Spinach and Potatoes) (serves 3):\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.",
+    "Dietary: vegetarian, gluten-free, dairy-free. Allergens: eggs.\n\nIngredients for Aloo Anday ki Bhujia (Potatoes and Eggs) (serves 4):\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 100 g tomatoes\n- 320 g potatoes\n- 2 g ground cumin\n- 2 g ground coriander\n- 1 g cayenne\n- 1."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 375,
+  "retrieval_ms": 17.41,
+  "source_ids": [
+    1,
+    2
+  ],
+  "response": "The recipe lists milk and gluten as allergens.",
+  "generation_status": "answered",
+  "generation_ms": 255.85,
+  "groq_calls": 1,
+  "prompt_tokens": 760,
+  "completion_tokens": 59,
+  "context_precision": 0.99999999995,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

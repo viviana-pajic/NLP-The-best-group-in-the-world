@@ -1,0 +1,54 @@
+{
+  "id": "doodh_chai",
+  "title": "Doodh Chai (Pakistani Milk Tea)",
+  "cuisine": "Pakistani",
+  "servings": 2,
+  "cooking_time_min": 10,
+  "calories_per_serving": 90,
+  "dietary_tags": [
+    "vegetarian",
+    "gluten-free"
+  ],
+  "allergens": [
+    "milk"
+  ],
+  "ingredients": [
+    {
+      "name": "water",
+      "quantity": 295,
+      "unit": "ml"
+    },
+    {
+      "name": "milk",
+      "quantity": 240,
+      "unit": "ml"
+    },
+    {
+      "name": "black tea leaves",
+      "quantity": 3,
+      "unit": "g"
+    },
+    {
+      "name": "green cardamom",
+      "quantity": 0.4,
+      "unit": "g"
+    },
+    {
+      "name": "sugar",
+      "quantity": 8,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Bring the water to a boil with the lightly crushed cardamom. Add the loose tea and simmer for 2 minutes.",
+    "Pour in the milk. Watch as it rises, lower the heat and simmer for 3 to 5 minutes.",
+    "Strain into two cups and stir in the sugar."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "milk",
+      "substitute": "reduced-fat milk",
+      "note": "Use the same volume of 2% milk for a less rich cup."
+    }
+  ]
+}

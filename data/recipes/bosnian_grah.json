@@ -4,6 +4,7 @@
   "cuisine": "Bosnian",
   "servings": 4,
   "cooking_time_min": 110,
+  "time_prerequisite": "The dried beans require an overnight soak before the recorded cooking time.",
   "calories_per_serving": 740,
   "dietary_tags": ["gluten-free", "dairy-free", "high-protein"],
   "allergens": [],

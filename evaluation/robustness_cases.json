@@ -1,0 +1,177 @@
+{
+  "version": "robustness-v1",
+  "annotation": "Frozen before search. AI-assisted, awaiting independent human approval. Positives measure literal coverage within eligible recipe chunks. Negative requests have no vector relevance score or abstention test.",
+  "queries": [
+    {
+      "id": "r01",
+      "question": "Can frozen chopped greens replace the fresh leaves in the spinach-and-potato curry, and what should I do first?",
+      "recipes": [
+        "aloo_palak"
+      ],
+      "facts": [
+        "frozen chopped spinach",
+        "thaw and drain"
+      ]
+    },
+    {
+      "id": "r02",
+      "question": "Find a raw cucumber and tomato side with no animal ingredients, ready in ten minutes or less.",
+      "recipes": [
+        "kachumber"
+      ],
+      "facts": [
+        "cucumber",
+        "tomatoes",
+        "vegan"
+      ],
+      "diet": [
+        "vegan"
+      ],
+      "max_time": 10
+    },
+    {
+      "id": "r03",
+      "question": "For a foamy chilled yoghurt drink, what should already be in the freezer and how long is preparation?",
+      "recipes": [
+        "sweet_lassi"
+      ],
+      "facts": [
+        "100 g.*ice",
+        "cooking time: 5 minutes"
+      ]
+    },
+    {
+      "id": "r04",
+      "question": "In the yoghurt sauce with fresh mint, how do I avoid grinding whole cumin?",
+      "recipes": [
+        "mint_raita"
+      ],
+      "facts": [
+        "1 g ground cumin",
+        "skip toasting and grinding"
+      ]
+    },
+    {
+      "id": "r05",
+      "question": "My atta ran out. Can I blend two flours for the dry-skillet flatbread, and in what amounts?",
+      "recipes": [
+        "chapati"
+      ],
+      "facts": [
+        "196 g white whole wheat flour",
+        "84 g plain flour"
+      ]
+    },
+    {
+      "id": "r06",
+      "question": "Bhndi msala: how should I prepare the okra pods before the first fry?",
+      "recipes": [
+        "bhindi_masala"
+      ],
+      "facts": [
+        "dry the washed okra",
+        "trim and slice"
+      ]
+    },
+    {
+      "id": "r07",
+      "question": "When should I fluff the pea-and-basmati dish, and how long does it need covered on low?",
+      "recipes": [
+        "matar_pulao"
+      ],
+      "facts": [
+        "cook on low for 15 minutes",
+        "rest off the heat for 10 minutes"
+      ]
+    },
+    {
+      "id": "r08",
+      "question": "Can clarified butter replace butter in the wheat-semolina pudding if I want to avoid dairy?",
+      "recipes": [
+        "sooji_halwa"
+      ],
+      "facts": [
+        "ghee",
+        "both fats are milk-derived"
+      ]
+    },
+    {
+      "id": "r09",
+      "question": "Which quick South Asian hot drink uses loose black tea and strained cardamom?",
+      "recipes": [
+        "doodh_chai"
+      ],
+      "facts": [
+        "black tea leaves",
+        "strain into two cups"
+      ],
+      "max_time": 15
+    },
+    {
+      "id": "r10",
+      "question": "How long does minced beef rest before it is put on skewers, and how many skewers should the mixture make?",
+      "recipes": [
+        "seekh_kebab"
+      ],
+      "facts": [
+        "refrigerate for 30 minutes",
+        "ten equal portions"
+      ]
+    },
+    {
+      "id": "r11",
+      "question": "I want a jointed chicken recipe with a yoghurt marinade and time to plan ahead. How long do the pieces refrigerate?",
+      "recipes": [
+        "tandoori_chicken"
+      ],
+      "facts": [
+        "refrigerate for 2 hours",
+        "plain yogurt"
+      ]
+    },
+    {
+      "id": "r12",
+      "question": "For a lemon-finished cauliflower and potato curry without animal ingredients, how much lime juice can replace the lemon?",
+      "recipes": [
+        "aloo_gobi"
+      ],
+      "facts": [
+        "5 ml lime juice",
+        "vegan"
+      ],
+      "diet": [
+        "vegan"
+      ]
+    },
+    {
+      "id": "r13",
+      "question": "I'm looking for the red split lentil dish. Can I leave off the dairy finishing fat?",
+      "recipes": [
+        "masoor_dal"
+      ],
+      "facts": [
+        "omit the finishing butter",
+        "14 g vegetable oil"
+      ]
+    },
+    {
+      "id": "r14",
+      "question": "Give me a quick uncooked tomato-and-onion salad. I am open to different cuisines.",
+      "recipes": [
+        "kachumber",
+        "ensalada_criolla"
+      ],
+      "facts": [
+        "tomatoes",
+        "onion"
+      ],
+      "max_time": 10
+    },
+    {
+      "id": "r15",
+      "question": "How many milligrams of sodium are in one serving of the chilled sweet yoghurt drink?",
+      "recipes": [],
+      "facts": []
+    }
+  ]
+}

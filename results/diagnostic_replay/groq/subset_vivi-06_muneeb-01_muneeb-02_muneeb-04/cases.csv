@@ -1,0 +1,5 @@
+id,category,expected_route,mode,passed_checks,route,tool,checks,error,groq_calls,prompt_tokens,completion_tokens,latency_ms
+vivi-06,retrieval_then_tool,mcp_tool,openai/gpt-oss-20b,False,conversation,,"{'route_correct': False, 'tool_correct': False, 'arguments_correct': False, 'numeric_correct': False}",,1,1257,65,340.0
+muneeb-01,lookup,retrieval,openai/gpt-oss-20b,False,mcp_tool,scale_recipe,"{'route_correct': False, 'selected_recipe_correct': True}",,1,1265,84,668.8
+muneeb-02,lookup,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,2,1893,109,2687.6
+muneeb-04,substitution,retrieval,openai/gpt-oss-20b,True,retrieval,,"{'route_correct': True, 'selected_recipe_correct': True}",,2,1876,171,672.5

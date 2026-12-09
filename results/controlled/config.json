@@ -1,0 +1,25 @@
+{
+  "input_code_sha256": "0f245cb0e650fcbe1e22bb1c59afd67c02620703413c2ab38f4de5bbc507244e",
+  "top_k": 4,
+  "generation_model": "openai/gpt-oss-20b",
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_endpoint": "https://api.groq.com/openai/v1",
+  "temperature": 0,
+  "judge_max_tokens": 4096,
+  "judge_top_p": 1,
+  "judge_mode": "JSON",
+  "embed": "BAAI/bge-small-en-v1.5",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "candidate_pool": 10,
+  "fixed_tokens": 128,
+  "overlap": 20,
+  "versions": {
+    "ragas": "0.4.4",
+    "chromadb": "1.5.9",
+    "llama-index-core": "0.14.26",
+    "sentence-transformers": "6.3.0",
+    "langchain-groq": "1.2.1",
+    "instructor": "1.18.0",
+    "openai": "3.66.0"
+  }
+}

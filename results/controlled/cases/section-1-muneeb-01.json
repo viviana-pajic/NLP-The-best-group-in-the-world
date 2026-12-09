@@ -1,0 +1,76 @@
+{
+  "id": "muneeb-01",
+  "author": "Muneeb",
+  "category": "lookup",
+  "history": [],
+  "user_input": "How much spinach and potato go into Aloo Palak for three people?",
+  "expected_route": "retrieval",
+  "expected_recipe_ids": [
+    "aloo_palak"
+  ],
+  "reference": "For three servings use 450 g spinach and 250 g potatoes.",
+  "strategy": "section",
+  "rerank": true,
+  "errors": {},
+  "hits": [
+    {
+      "text": "Ingredients for Aloo Palak (Spinach and Potatoes) (serves 3):\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.5 g cayenne\n- 4 g salt\n- 5 ml lemon",
+      "score": 5.315,
+      "recipe_id": "aloo_palak",
+      "title": "Aloo Palak (Spinach and Potatoes)",
+      "section": "ingredients",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Aloo Palak (Spinach and Potatoes). Pakistani dish. Serves 3. Cooking time: 35 minutes. About 300 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+      "score": 4.465,
+      "recipe_id": "aloo_palak",
+      "title": "Aloo Palak (Spinach and Potatoes)",
+      "section": "overview",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Steps for Aloo Palak (Spinach and Potatoes):\n1. Boil the diced potato until tender, about 12 minutes, and drain. Finely chop the spinach.\n2. While the potato cooks, heat oil and cumin seeds and fry the onion for 6 minutes. Add the crushed garlic, ginger and slit chili.\n3. Stir in the chopped tomato, ground spices and salt. Cook for 3 minutes, then fry the spinach until the excess liquid evaporates, about 10 minutes.\n4. Fold the potato into the spinach and finish with lemon juice.",
+      "score": 2.436,
+      "recipe_id": "aloo_palak",
+      "title": "Aloo Palak (Spinach and Potatoes)",
+      "section": "steps",
+      "strategy": "section",
+      "reranked": true
+    },
+    {
+      "text": "Substitutions for Aloo Palak (Spinach and Potatoes):\n- Instead of spinach use frozen chopped spinach. Thaw and drain before frying. Cook off excess moisture before folding in the potatoes.",
+      "score": -1.264,
+      "recipe_id": "aloo_palak",
+      "title": "Aloo Palak (Spinach and Potatoes)",
+      "section": "substitutions",
+      "strategy": "section",
+      "reranked": true
+    }
+  ],
+  "retrieved_contexts": [
+    "Ingredients for Aloo Palak (Spinach and Potatoes) (serves 3):\n- 450 g spinach\n- 250 g potatoes\n- 54 g vegetable oil\n- 2 g cumin seeds\n- 150 g onion\n- 5 g green chili\n- 12 g garlic\n- 5 g ginger\n- 125 g tomatoes\n- 2 g ground coriander\n- 1 g ground cumin\n- 1 g turmeric\n- 0.5 g cayenne\n- 4 g salt\n- 5 ml lemon",
+    "Aloo Palak (Spinach and Potatoes). Pakistani dish. Serves 3. Cooking time: 35 minutes. About 300 kcal per serving. Dietary: vegan, vegetarian, gluten-free, dairy-free. Allergens: none.",
+    "Steps for Aloo Palak (Spinach and Potatoes):\n1. Boil the diced potato until tender, about 12 minutes, and drain. Finely chop the spinach.\n2. While the potato cooks, heat oil and cumin seeds and fry the onion for 6 minutes. Add the crushed garlic, ginger and slit chili.\n3. Stir in the chopped tomato, ground spices and salt. Cook for 3 minutes, then fry the spinach until the excess liquid evaporates, about 10 minutes.\n4. Fold the potato into the spinach and finish with lemon juice.",
+    "Substitutions for Aloo Palak (Spinach and Potatoes):\n- Instead of spinach use frozen chopped spinach. Thaw and drain before frying. Cook off excess moisture before folding in the potatoes."
+  ],
+  "hit_at_1": 1,
+  "hit_at_k": 1,
+  "reciprocal_rank": 1.0,
+  "context_tokens": 331,
+  "retrieval_ms": 293.12,
+  "source_ids": [
+    1
+  ],
+  "response": "For three people, use 450 g of spinach and 250 g of potatoes.",
+  "generation_status": "answered",
+  "generation_ms": 227.82,
+  "groq_calls": 1,
+  "prompt_tokens": 722,
+  "completion_tokens": 60,
+  "context_precision": 0.9999999999,
+  "context_recall": 1.0,
+  "faithfulness": 1.0
+}

@@ -1,5 +1,5 @@
-setup,hit@1,recall@3,MRR,ctx_tokens
-fixed-64 (245 chunks),1.0,1.0,1.0,158.0
-fixed-128 (122 chunks),1.0,1.0,1.0,299.4
-fixed-256 (60 chunks),1.0,1.0,1.0,570.6
-section (120 chunks),1.0,1.0,1.0,256.2
+setup,hit@1,hit@4,MRR,ctx_tokens
+fixed-64 (344 chunks),1.0,1.0,1.0,215.7
+fixed-128 (174 chunks),1.0,1.0,1.0,392.6
+fixed-256 (84 chunks),1.0,1.0,1.0,758.4
+section (180 chunks),1.0,1.0,1.0,326.9

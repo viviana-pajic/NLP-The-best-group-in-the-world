@@ -1,0 +1,46 @@
+{
+  "id": "chapati",
+  "title": "Chapati (Whole Wheat Roti)",
+  "cuisine": "Pakistani",
+  "servings": 5,
+  "cooking_time_min": 40,
+  "calories_per_serving": 190,
+  "dietary_tags": [
+    "vegan",
+    "vegetarian",
+    "dairy-free"
+  ],
+  "allergens": [
+    "gluten"
+  ],
+  "ingredients": [
+    {
+      "name": "atta flour",
+      "quantity": 280,
+      "unit": "g"
+    },
+    {
+      "name": "salt",
+      "quantity": 1.5,
+      "unit": "g"
+    },
+    {
+      "name": "water",
+      "quantity": 227,
+      "unit": "ml"
+    }
+  ],
+  "steps": [
+    "Combine the atta and salt, gradually working in the water. Knead for about 8 minutes until smooth.",
+    "Cover for 10 to 15 minutes. Divide into five balls and roll each into a thin circle, dusting lightly as needed.",
+    "Cook on a hot dry griddle. Turn as soon as the surface sets, then turn again once brown spots form. Press the edges lightly to help the bread puff.",
+    "Wrap the finished rounds in a clean cloth while cooking the rest."
+  ],
+  "substitutions": [
+    {
+      "ingredient": "atta flour",
+      "substitute": "white whole wheat flour and plain flour",
+      "note": "For 280 g atta, mix 196 g white whole wheat flour and 84 g plain flour. Adjust water as the dough forms."
+    }
+  ]
+}

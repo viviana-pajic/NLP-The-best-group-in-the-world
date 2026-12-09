@@ -1,0 +1,2493 @@
+[
+  {
+    "preset": "baseline",
+    "router": "groq:openai/gpt-oss-20b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "vivi-02",
+    "repeat": 1,
+    "route_correct": true,
+    "selected_recipe_correct": true,
+    "reference_fragments_present": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 698.4,
+    "turns": [
+      {
+        "question": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+        "request_question": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Steps for Spaghetti Aglio e Olio:\n1. Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.",
+        "last_source": "The answer used the saved recipe for Spaghetti Aglio e Olio.",
+        "selected_recipe_id": "spaghetti_aglio_olio",
+        "selected_recipe_title": "Spaghetti Aglio e Olio",
+        "selected_recipe_servings": 2,
+        "selected_recipe_ingredients": [
+          {
+            "name": "spaghetti",
+            "quantity": 200,
+            "unit": "g"
+          },
+          {
+            "name": "olive oil",
+            "quantity": 60,
+            "unit": "ml"
+          },
+          {
+            "name": "garlic",
+            "quantity": 4,
+            "unit": "clove"
+          },
+          {
+            "name": "chili flakes",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "name": "parsley",
+            "quantity": 10,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 1,
+            "unit": "tbsp"
+          }
+        ],
+        "route": "retrieval",
+        "action": "recipe_steps",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 593.2
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Steps for Spaghetti Aglio e Olio:\n1. Cook the spaghetti in salted boiling water until al dente, about 10 minutes. Keep 100 ml of pasta water.\n2. Warm the olive oil in a pan over low heat and cook the sliced garlic for 3 to 4 minutes until pale golden, not brown.\n3. Add the chili flakes and take the pan off the heat.\n4. Add the drained spaghetti and a splash of pasta water and toss for 1 minute until glossy.\n5. Finish with chopped parsley and serve immediately.",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 1270,
+          "completion_tokens": 77,
+          "latency_ms": 698.4,
+          "ttft_ms": null,
+          "model_call_count": 1
+        },
+        "model_calls": [
+          {
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "stage": "router",
+            "mode": "strict structured response",
+            "latency_ms": 590.2,
+            "prompt_tokens": 1270,
+            "completion_tokens": 77,
+            "error": null
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "show_recipe_steps",
+          "remember_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "baseline",
+    "router": "groq:openai/gpt-oss-20b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "vivi-03",
+    "repeat": 1,
+    "route_correct": true,
+    "selected_recipe_correct": true,
+    "reference_fragments_present": true,
+    "passed_checks": true,
+    "generation_outcome": "validated and cited",
+    "latency_ms": 4674.6,
+    "turns": [
+      {
+        "question": "Is the Bosnian grah suitable for vegetarians?",
+        "request_question": "Is the Bosnian grah suitable for vegetarians?",
+        "resolved_recipe_id": "bosnian_grah",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "No, Bosnian Grah is not suitable for vegetarians because it contains smoked beef.",
+        "last_source": "Recipe passages from Bosnian Grah (Bean Stew with Smoked Beef)\n- overview\n- ingredients",
+        "selected_recipe_id": "bosnian_grah",
+        "selected_recipe_title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "white beans",
+            "quantity": 500,
+            "unit": "g"
+          },
+          {
+            "name": "smoked beef",
+            "quantity": 300,
+            "unit": "g"
+          },
+          {
+            "name": "onion",
+            "quantity": 2,
+            "unit": "piece"
+          },
+          {
+            "name": "carrot",
+            "quantity": 1,
+            "unit": "piece"
+          },
+          {
+            "name": "garlic",
+            "quantity": 3,
+            "unit": "clove"
+          },
+          {
+            "name": "vegetable oil",
+            "quantity": 3,
+            "unit": "tbsp"
+          },
+          {
+            "name": "sweet paprika",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "name": "tomato paste",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "name": "bay leaf",
+            "quantity": 2,
+            "unit": "piece"
+          },
+          {
+            "name": "salt",
+            "quantity": 1,
+            "unit": "tsp"
+          },
+          {
+            "name": "black pepper",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "name": "water",
+            "quantity": 2,
+            "unit": "l"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [
+          {
+            "text": "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. About 740 kcal per serving. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
+            "score": 0.8,
+            "recipe_id": "bosnian_grah",
+            "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+            "score": 0.767,
+            "recipe_id": "bosnian_grah",
+            "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Substitutions for Bosnian Grah (Bean Stew with Smoked Beef):\n- Instead of white beans use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.\n- Instead of smoked beef use smoked sausage. Slice the sausage and add it for the last 30 minutes only.\n- Instead of smoked beef use smoked tofu. Add in the last 15 minutes; makes the dish vegan.",
+            "score": 0.743,
+            "recipe_id": "bosnian_grah",
+            "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Tufahije (Walnut-Stuffed Poached Apples). Bosnian dish. Serves 6. Cooking time: 120 minutes. About 690 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: nuts, milk.",
+            "score": 0.743,
+            "recipe_id": "tufahije",
+            "title": "Tufahije (Walnut-Stuffed Poached Apples)",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "generation_chunks": [
+          {
+            "text": "Bosnian Grah (Bean Stew with Smoked Beef). Bosnian dish. Serves 4. Cooking time: 110 minutes. About 740 kcal per serving. Dietary: gluten-free, dairy-free, high-protein. Allergens: none.",
+            "score": 0.8,
+            "recipe_id": "bosnian_grah",
+            "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Bosnian Grah (Bean Stew with Smoked Beef) (serves 4):\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+            "score": 0.767,
+            "recipe_id": "bosnian_grah",
+            "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Substitutions for Bosnian Grah (Bean Stew with Smoked Beef):\n- Instead of white beans use canned white beans. Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.\n- Instead of smoked beef use smoked sausage. Slice the sausage and add it for the last 30 minutes only.\n- Instead of smoked beef use smoked tofu. Add in the last 15 minutes; makes the dish vegan.",
+            "score": 0.743,
+            "recipe_id": "bosnian_grah",
+            "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 487.0,
+          "vector search": 3319.7,
+          "retrieval": 3319.7,
+          "generation": 802.8
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": "validated and cited",
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "No, Bosnian Grah is not suitable for vegetarians because it contains smoked beef.",
+        "telemetry": {
+          "groq_calls": 2,
+          "prompt_tokens": 1938,
+          "completion_tokens": 124,
+          "latency_ms": 4674.6,
+          "ttft_ms": 800.6,
+          "model_call_count": 2
+        },
+        "model_calls": [
+          {
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "stage": "router",
+            "mode": "strict structured response",
+            "latency_ms": 484.6,
+            "prompt_tokens": 1261,
+            "completion_tokens": 62,
+            "error": null
+          },
+          {
+            "stage": "answerer",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "mode": "streaming JSON",
+            "first_content_ms": 800.6,
+            "prompt_tokens": 677,
+            "completion_tokens": 62,
+            "finish_reason": "stop",
+            "latency_ms": 802.1
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "retrieve_recipe",
+          "answer_retrieval"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "baseline",
+    "router": "groq:openai/gpt-oss-20b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "vivi-06",
+    "repeat": 1,
+    "route_correct": true,
+    "tool_correct": true,
+    "arguments_correct": true,
+    "numeric_correct": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 474.7,
+    "turns": [
+      {
+        "question": "What do I need for Bosnian grah?",
+        "request_question": "What do I need for Bosnian grah?",
+        "resolved_recipe_id": "bosnian_grah",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Bosnian Grah (Bean Stew with Smoked Beef) (4 servings)\n\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+        "last_source": "The answer used the saved recipe for Bosnian Grah (Bean Stew with Smoked Beef).",
+        "selected_recipe_id": "bosnian_grah",
+        "selected_recipe_title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "white beans",
+            "quantity": 500,
+            "unit": "g"
+          },
+          {
+            "name": "smoked beef",
+            "quantity": 300,
+            "unit": "g"
+          },
+          {
+            "name": "onion",
+            "quantity": 2,
+            "unit": "piece"
+          },
+          {
+            "name": "carrot",
+            "quantity": 1,
+            "unit": "piece"
+          },
+          {
+            "name": "garlic",
+            "quantity": 3,
+            "unit": "clove"
+          },
+          {
+            "name": "vegetable oil",
+            "quantity": 3,
+            "unit": "tbsp"
+          },
+          {
+            "name": "sweet paprika",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "name": "tomato paste",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "name": "bay leaf",
+            "quantity": 2,
+            "unit": "piece"
+          },
+          {
+            "name": "salt",
+            "quantity": 1,
+            "unit": "tsp"
+          },
+          {
+            "name": "black pepper",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "name": "water",
+            "quantity": 2,
+            "unit": "l"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": true,
+        "component_ms": {},
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Bosnian Grah (Bean Stew with Smoked Beef) (4 servings)\n\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 62.4,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "retrieve_recipe",
+          "answer_retrieval"
+        ]
+      },
+      {
+        "question": "Scale it to 8 servings.",
+        "request_question": "Scale it to 8 servings.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Bosnian Grah (Bean Stew with Smoked Beef) scaled to 8 servings\n- 1000 g white beans\n- 600 g smoked beef\n- 4 piece onion\n- 2 piece carrot\n- 6 clove garlic\n- 6 tbsp vegetable oil\n- 2 tbsp sweet paprika\n- 2 tbsp tomato paste\n- 4 piece bay leaf\n- 2 tsp salt\n- 1 tsp black pepper\n- 4 l water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Bosnian Grah (Bean Stew with Smoked Beef).",
+        "selected_recipe_id": "bosnian_grah",
+        "selected_recipe_title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+        "selected_recipe_servings": 8,
+        "selected_recipe_ingredients": [
+          {
+            "name": "white beans",
+            "quantity": 1000.0,
+            "unit": "g"
+          },
+          {
+            "name": "smoked beef",
+            "quantity": 600.0,
+            "unit": "g"
+          },
+          {
+            "name": "onion",
+            "quantity": 4.0,
+            "unit": "piece"
+          },
+          {
+            "name": "carrot",
+            "quantity": 2.0,
+            "unit": "piece"
+          },
+          {
+            "name": "garlic",
+            "quantity": 6.0,
+            "unit": "clove"
+          },
+          {
+            "name": "vegetable oil",
+            "quantity": 6.0,
+            "unit": "tbsp"
+          },
+          {
+            "name": "sweet paprika",
+            "quantity": 2.0,
+            "unit": "tbsp"
+          },
+          {
+            "name": "tomato paste",
+            "quantity": 2.0,
+            "unit": "tbsp"
+          },
+          {
+            "name": "bay leaf",
+            "quantity": 4.0,
+            "unit": "piece"
+          },
+          {
+            "name": "salt",
+            "quantity": 2.0,
+            "unit": "tsp"
+          },
+          {
+            "name": "black pepper",
+            "quantity": 1.0,
+            "unit": "tsp"
+          },
+          {
+            "name": "water",
+            "quantity": 4.0,
+            "unit": "l"
+          }
+        ],
+        "route": "mcp_tool",
+        "action": "mcp_tool",
+        "target_servings": 8.0,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "scale_recipe",
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 405.0
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "recipe_id": "bosnian_grah",
+          "target_servings": 8
+        },
+        "tool_result": {
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "servings": 8,
+          "ingredients": [
+            {
+              "name": "white beans",
+              "quantity": 1000.0,
+              "unit": "g"
+            },
+            {
+              "name": "smoked beef",
+              "quantity": 600.0,
+              "unit": "g"
+            },
+            {
+              "name": "onion",
+              "quantity": 4.0,
+              "unit": "piece"
+            },
+            {
+              "name": "carrot",
+              "quantity": 2.0,
+              "unit": "piece"
+            },
+            {
+              "name": "garlic",
+              "quantity": 6.0,
+              "unit": "clove"
+            },
+            {
+              "name": "vegetable oil",
+              "quantity": 6.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "sweet paprika",
+              "quantity": 2.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "tomato paste",
+              "quantity": 2.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "bay leaf",
+              "quantity": 4.0,
+              "unit": "piece"
+            },
+            {
+              "name": "salt",
+              "quantity": 2.0,
+              "unit": "tsp"
+            },
+            {
+              "name": "black pepper",
+              "quantity": 1.0,
+              "unit": "tsp"
+            },
+            {
+              "name": "water",
+              "quantity": 4.0,
+              "unit": "l"
+            }
+          ]
+        },
+        "answer": "Bosnian Grah (Bean Stew with Smoked Beef) scaled to 8 servings\n- 1000 g white beans\n- 600 g smoked beef\n- 4 piece onion\n- 2 piece carrot\n- 6 clove garlic\n- 6 tbsp vegetable oil\n- 2 tbsp sweet paprika\n- 2 tbsp tomato paste\n- 4 piece bay leaf\n- 2 tsp salt\n- 1 tsp black pepper\n- 4 l water",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 474.7,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "scale_selected_recipe",
+          "remember_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "baseline",
+    "router": "groq:openai/gpt-oss-20b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "tommy-01",
+    "repeat": 1,
+    "route_correct": true,
+    "tool_correct": true,
+    "arguments_correct": true,
+    "numeric_correct": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 56.4,
+    "turns": [
+      {
+        "question": "Convert 300 g to kilograms.",
+        "request_question": "Convert 300 g to kilograms.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "300 g = 0.3 kg.",
+        "last_source": "The FastMCP convert_units tool converted that amount.",
+        "route": "mcp_tool",
+        "action": "convert_units",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": {
+          "ingredient_name": null,
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg"
+        },
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "convert_units",
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 21.3
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg"
+        },
+        "tool_result": {
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg",
+          "converted_amount": 0.3
+        },
+        "answer": "300 g = 0.3 kg.",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 56.4,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "convert_amount",
+          "remember_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "baseline",
+    "router": "groq:openai/gpt-oss-20b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "muneeb-04",
+    "repeat": 1,
+    "route_correct": true,
+    "selected_recipe_correct": true,
+    "reference_fragments_present": true,
+    "passed_checks": true,
+    "generation_outcome": "validated and cited",
+    "latency_ms": 949.1,
+    "turns": [
+      {
+        "question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "request_question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "resolved_recipe_id": "mint_raita",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Use 1 g of ground cumin and skip the toasting and grinding steps.",
+        "last_source": "Recipe passages from Mint Raita\n- substitutions\n- steps",
+        "selected_recipe_id": "mint_raita",
+        "selected_recipe_title": "Mint Raita",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "cumin seeds",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "cilantro",
+            "quantity": 8,
+            "unit": "g"
+          },
+          {
+            "name": "mint",
+            "quantity": 5,
+            "unit": "g"
+          },
+          {
+            "name": "green chili",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "garlic",
+            "quantity": 2,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 1.5,
+            "unit": "g"
+          },
+          {
+            "name": "lemon juice",
+            "quantity": 7.5,
+            "unit": "ml"
+          },
+          {
+            "name": "plain yogurt",
+            "quantity": 185,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 45,
+            "unit": "ml"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.799,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "generation_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.799,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "vector search": 43.8,
+          "retrieval": 43.8,
+          "generation": 806.3
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": "validated and cited",
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Use 1 g of ground cumin and skip the toasting and grinding steps.",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 653,
+          "completion_tokens": 86,
+          "latency_ms": 949.1,
+          "ttft_ms": 804.7,
+          "model_call_count": 1
+        },
+        "model_calls": [
+          {
+            "stage": "answerer",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "mode": "streaming JSON",
+            "first_content_ms": 804.7,
+            "prompt_tokens": 653,
+            "completion_tokens": 86,
+            "finish_reason": "stop",
+            "latency_ms": 805.7
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "retrieve_recipe",
+          "answer_retrieval"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "baseline",
+    "router": "groq:openai/gpt-oss-20b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "muneeb-06",
+    "repeat": 1,
+    "route_correct": true,
+    "remembered_batch": true,
+    "no_tool_or_retrieval": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 40.9,
+    "turns": [
+      {
+        "question": "Scale Chapati to 10 servings.",
+        "request_question": "Scale Chapati to 10 servings.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Chapati (Whole Wheat Roti).",
+        "selected_recipe_id": "chapati",
+        "selected_recipe_title": "Chapati (Whole Wheat Roti)",
+        "selected_recipe_servings": 10,
+        "selected_recipe_ingredients": [
+          {
+            "name": "atta flour",
+            "quantity": 560.0,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 3.0,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 454.0,
+            "unit": "ml"
+          }
+        ],
+        "route": "mcp_tool",
+        "action": "mcp_tool",
+        "target_servings": 10.0,
+        "requested_recipe": "Chapati",
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "scale_recipe",
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 54.2
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "recipe_id": "chapati",
+          "target_servings": 10
+        },
+        "tool_result": {
+          "recipe_id": "chapati",
+          "title": "Chapati (Whole Wheat Roti)",
+          "servings": 10,
+          "ingredients": [
+            {
+              "name": "atta flour",
+              "quantity": 560.0,
+              "unit": "g"
+            },
+            {
+              "name": "salt",
+              "quantity": 3.0,
+              "unit": "g"
+            },
+            {
+              "name": "water",
+              "quantity": 454.0,
+              "unit": "ml"
+            }
+          ]
+        },
+        "answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 149.3,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "scale_selected_recipe",
+          "remember_answer"
+        ]
+      },
+      {
+        "question": "Which recipe did we pick?",
+        "request_question": "Which recipe did we pick?",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": "current_recipe",
+        "conversation_message": null,
+        "last_answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Chapati (Whole Wheat Roti).",
+        "selected_recipe_id": "chapati",
+        "selected_recipe_title": "Chapati (Whole Wheat Roti)",
+        "selected_recipe_servings": 10,
+        "selected_recipe_ingredients": [
+          {
+            "name": "atta flour",
+            "quantity": 560.0,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 3.0,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 454.0,
+            "unit": "ml"
+          }
+        ],
+        "route": "conversation",
+        "action": "conversation",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {},
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "You selected Chapati (Whole Wheat Roti) for 10 servings.",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 40.9,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "reply_to_conversation"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "baseline",
+    "router": "groq:openai/gpt-oss-20b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "unseen-allergen",
+    "repeat": 1,
+    "route_correct": true,
+    "selected_recipe_correct": true,
+    "reference_fragments_present": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 97.7,
+    "turns": [
+      {
+        "question": "Which allergens are listed for Sweet Lassi?",
+        "request_question": "Which allergens are listed for Sweet Lassi?",
+        "resolved_recipe_id": "sweet_lassi",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "**Allergens listed for Sweet Lassi** · milk.\n\nIngredient evidence · milk from plain yogurt, milk, liquid whipping cream.\n\nConfirm the actual ingredients and possible cross-contact before serving someone with an allergy.",
+        "last_source": "The answer used the saved recipe for Sweet Lassi.",
+        "selected_recipe_id": "sweet_lassi",
+        "selected_recipe_title": "Sweet Lassi",
+        "selected_recipe_servings": 2,
+        "selected_recipe_ingredients": [
+          {
+            "name": "plain yogurt",
+            "quantity": 365,
+            "unit": "g"
+          },
+          {
+            "name": "milk",
+            "quantity": 180,
+            "unit": "ml"
+          },
+          {
+            "name": "ice cubes",
+            "quantity": 100,
+            "unit": "g"
+          },
+          {
+            "name": "sugar",
+            "quantity": 58,
+            "unit": "g"
+          },
+          {
+            "name": "liquid whipping cream",
+            "quantity": 45,
+            "unit": "ml"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": true,
+        "component_ms": {},
+        "substitution_ingredient": null,
+        "guardrail": "stored allergen evidence",
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "**Allergens listed for Sweet Lassi** · milk.\n\nIngredient evidence · milk from plain yogurt, milk, liquid whipping cream.\n\nConfirm the actual ingredients and possible cross-contact before serving someone with an allergy.",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 97.7,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "retrieve_recipe",
+          "answer_retrieval"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "baseline",
+    "router": "groq:openai/gpt-oss-20b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "unseen-pantry",
+    "repeat": 1,
+    "route_correct": true,
+    "pantry_results_within_limit": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 299.7,
+    "turns": [
+      {
+        "question": "What can I cook in 15 minutes with tomatoes, cucumber, onion and lemon?",
+        "request_question": "What can I cook in 15 minutes with tomatoes, cucumber, onion and lemon?",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "1. Kachumber Salad (5 min)\n   You have: tomatoes, cucumber, onion, lemon juice\n   You need: cilantro\n2. Ensalada Criolla (Argentinian Chopped Salad) (10 min)\n   You have: tomatoes, onion\n   You need: bell pepper, apple cider vinegar, olive oil\n3. Doodh Chai (Pakistani Milk Tea) (10 min)\n   You have: none\n   You need: milk, black tea leaves, green cardamom, sugar",
+        "last_source": "The FastMCP suggest_pantry_recipes tool ranked recipes by missing ingredients.",
+        "route": "mcp_tool",
+        "action": "pantry",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "suggest_pantry_recipes",
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "mcp": 260.2
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "pantry": [
+            "tomatoes",
+            "cucumber",
+            "onion",
+            "lemon"
+          ],
+          "question": "What can I cook in 15 minutes with tomatoes, cucumber, onion and lemon?",
+          "max_time": 15
+        },
+        "tool_result": {
+          "recipes": [
+            {
+              "recipe_id": "kachumber",
+              "title": "Kachumber Salad",
+              "cooking_time_min": 5,
+              "have": [
+                "tomatoes",
+                "cucumber",
+                "onion",
+                "lemon juice"
+              ],
+              "missing": [
+                "cilantro"
+              ],
+              "unknown_pantry_items": []
+            },
+            {
+              "recipe_id": "ensalada_criolla",
+              "title": "Ensalada Criolla (Argentinian Chopped Salad)",
+              "cooking_time_min": 10,
+              "have": [
+                "tomatoes",
+                "onion"
+              ],
+              "missing": [
+                "bell pepper",
+                "apple cider vinegar",
+                "olive oil"
+              ],
+              "unknown_pantry_items": []
+            },
+            {
+              "recipe_id": "doodh_chai",
+              "title": "Doodh Chai (Pakistani Milk Tea)",
+              "cooking_time_min": 10,
+              "have": [],
+              "missing": [
+                "milk",
+                "black tea leaves",
+                "green cardamom",
+                "sugar"
+              ],
+              "unknown_pantry_items": []
+            }
+          ]
+        },
+        "answer": "1. Kachumber Salad (5 min)\n   You have: tomatoes, cucumber, onion, lemon juice\n   You need: cilantro\n2. Ensalada Criolla (Argentinian Chopped Salad) (10 min)\n   You have: tomatoes, onion\n   You need: bell pepper, apple cider vinegar, olive oil\n3. Doodh Chai (Pakistani Milk Tea) (10 min)\n   You have: none\n   You need: milk, black tea leaves, green cardamom, sugar",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 299.7,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "suggest_pantry_recipes",
+          "remember_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "specialized",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "vivi-02",
+    "repeat": 1,
+    "route_correct": false,
+    "selected_recipe_correct": false,
+    "reference_fragments_present": false,
+    "passed_checks": false,
+    "generation_outcome": null,
+    "latency_ms": 365.8,
+    "turns": [
+      {
+        "question": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+        "request_question": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+        "resolved_recipe_id": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": "I couldn't interpret the request right now. Try asking again.",
+        "route": "conversation",
+        "action": "conversation",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": {
+          "stage": "router",
+          "type": "OutputParserException",
+          "status": null
+        },
+        "direct_answer": false,
+        "component_ms": {},
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "I couldn't interpret the request right now. Try asking again.",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 1582,
+          "completion_tokens": 107,
+          "latency_ms": 365.8,
+          "ttft_ms": null,
+          "model_call_count": 1
+        },
+        "model_calls": [
+          {
+            "provider": "groq",
+            "model": "allam-2-7b",
+            "stage": "router",
+            "mode": "JSON + Pydantic",
+            "latency_ms": 328.1,
+            "prompt_tokens": 1582,
+            "completion_tokens": 107,
+            "error": null
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "reply_to_conversation"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "specialized",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "vivi-03",
+    "repeat": 1,
+    "route_correct": false,
+    "selected_recipe_correct": false,
+    "reference_fragments_present": false,
+    "passed_checks": false,
+    "generation_outcome": null,
+    "latency_ms": 286.6,
+    "turns": [
+      {
+        "question": "Is the Bosnian grah suitable for vegetarians?",
+        "request_question": "Is the Bosnian grah suitable for vegetarians?",
+        "resolved_recipe_id": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": "I couldn't interpret the request right now. Try asking again.",
+        "route": "conversation",
+        "action": "conversation",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": {
+          "stage": "router",
+          "type": "OutputParserException",
+          "status": null
+        },
+        "direct_answer": false,
+        "component_ms": {},
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "I couldn't interpret the request right now. Try asking again.",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 1569,
+          "completion_tokens": 83,
+          "latency_ms": 286.6,
+          "ttft_ms": null,
+          "model_call_count": 1
+        },
+        "model_calls": [
+          {
+            "provider": "groq",
+            "model": "allam-2-7b",
+            "stage": "router",
+            "mode": "JSON + Pydantic",
+            "latency_ms": 246.3,
+            "prompt_tokens": 1569,
+            "completion_tokens": 83,
+            "error": null
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "reply_to_conversation"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "specialized",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "vivi-06",
+    "repeat": 1,
+    "route_correct": true,
+    "tool_correct": true,
+    "arguments_correct": true,
+    "numeric_correct": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 122.7,
+    "turns": [
+      {
+        "question": "What do I need for Bosnian grah?",
+        "request_question": "What do I need for Bosnian grah?",
+        "resolved_recipe_id": "bosnian_grah",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Bosnian Grah (Bean Stew with Smoked Beef) (4 servings)\n\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+        "last_source": "The answer used the saved recipe for Bosnian Grah (Bean Stew with Smoked Beef).",
+        "selected_recipe_id": "bosnian_grah",
+        "selected_recipe_title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "white beans",
+            "quantity": 500,
+            "unit": "g"
+          },
+          {
+            "name": "smoked beef",
+            "quantity": 300,
+            "unit": "g"
+          },
+          {
+            "name": "onion",
+            "quantity": 2,
+            "unit": "piece"
+          },
+          {
+            "name": "carrot",
+            "quantity": 1,
+            "unit": "piece"
+          },
+          {
+            "name": "garlic",
+            "quantity": 3,
+            "unit": "clove"
+          },
+          {
+            "name": "vegetable oil",
+            "quantity": 3,
+            "unit": "tbsp"
+          },
+          {
+            "name": "sweet paprika",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "name": "tomato paste",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "name": "bay leaf",
+            "quantity": 2,
+            "unit": "piece"
+          },
+          {
+            "name": "salt",
+            "quantity": 1,
+            "unit": "tsp"
+          },
+          {
+            "name": "black pepper",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "name": "water",
+            "quantity": 2,
+            "unit": "l"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": true,
+        "component_ms": {},
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Bosnian Grah (Bean Stew with Smoked Beef) (4 servings)\n\n- 500 g white beans\n- 300 g smoked beef\n- 2 piece onion\n- 1 piece carrot\n- 3 clove garlic\n- 3 tbsp vegetable oil\n- 1 tbsp sweet paprika\n- 1 tbsp tomato paste\n- 2 piece bay leaf\n- 1 tsp salt\n- 0.5 tsp black pepper\n- 2 l water",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 64.7,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "retrieve_recipe",
+          "answer_retrieval"
+        ]
+      },
+      {
+        "question": "Scale it to 8 servings.",
+        "request_question": "Scale it to 8 servings.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Bosnian Grah (Bean Stew with Smoked Beef) scaled to 8 servings\n- 1000 g white beans\n- 600 g smoked beef\n- 4 piece onion\n- 2 piece carrot\n- 6 clove garlic\n- 6 tbsp vegetable oil\n- 2 tbsp sweet paprika\n- 2 tbsp tomato paste\n- 4 piece bay leaf\n- 2 tsp salt\n- 1 tsp black pepper\n- 4 l water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Bosnian Grah (Bean Stew with Smoked Beef).",
+        "selected_recipe_id": "bosnian_grah",
+        "selected_recipe_title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+        "selected_recipe_servings": 8,
+        "selected_recipe_ingredients": [
+          {
+            "name": "white beans",
+            "quantity": 1000.0,
+            "unit": "g"
+          },
+          {
+            "name": "smoked beef",
+            "quantity": 600.0,
+            "unit": "g"
+          },
+          {
+            "name": "onion",
+            "quantity": 4.0,
+            "unit": "piece"
+          },
+          {
+            "name": "carrot",
+            "quantity": 2.0,
+            "unit": "piece"
+          },
+          {
+            "name": "garlic",
+            "quantity": 6.0,
+            "unit": "clove"
+          },
+          {
+            "name": "vegetable oil",
+            "quantity": 6.0,
+            "unit": "tbsp"
+          },
+          {
+            "name": "sweet paprika",
+            "quantity": 2.0,
+            "unit": "tbsp"
+          },
+          {
+            "name": "tomato paste",
+            "quantity": 2.0,
+            "unit": "tbsp"
+          },
+          {
+            "name": "bay leaf",
+            "quantity": 4.0,
+            "unit": "piece"
+          },
+          {
+            "name": "salt",
+            "quantity": 2.0,
+            "unit": "tsp"
+          },
+          {
+            "name": "black pepper",
+            "quantity": 1.0,
+            "unit": "tsp"
+          },
+          {
+            "name": "water",
+            "quantity": 4.0,
+            "unit": "l"
+          }
+        ],
+        "route": "mcp_tool",
+        "action": "mcp_tool",
+        "target_servings": 8.0,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "scale_recipe",
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 54.3
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "recipe_id": "bosnian_grah",
+          "target_servings": 8
+        },
+        "tool_result": {
+          "recipe_id": "bosnian_grah",
+          "title": "Bosnian Grah (Bean Stew with Smoked Beef)",
+          "servings": 8,
+          "ingredients": [
+            {
+              "name": "white beans",
+              "quantity": 1000.0,
+              "unit": "g"
+            },
+            {
+              "name": "smoked beef",
+              "quantity": 600.0,
+              "unit": "g"
+            },
+            {
+              "name": "onion",
+              "quantity": 4.0,
+              "unit": "piece"
+            },
+            {
+              "name": "carrot",
+              "quantity": 2.0,
+              "unit": "piece"
+            },
+            {
+              "name": "garlic",
+              "quantity": 6.0,
+              "unit": "clove"
+            },
+            {
+              "name": "vegetable oil",
+              "quantity": 6.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "sweet paprika",
+              "quantity": 2.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "tomato paste",
+              "quantity": 2.0,
+              "unit": "tbsp"
+            },
+            {
+              "name": "bay leaf",
+              "quantity": 4.0,
+              "unit": "piece"
+            },
+            {
+              "name": "salt",
+              "quantity": 2.0,
+              "unit": "tsp"
+            },
+            {
+              "name": "black pepper",
+              "quantity": 1.0,
+              "unit": "tsp"
+            },
+            {
+              "name": "water",
+              "quantity": 4.0,
+              "unit": "l"
+            }
+          ]
+        },
+        "answer": "Bosnian Grah (Bean Stew with Smoked Beef) scaled to 8 servings\n- 1000 g white beans\n- 600 g smoked beef\n- 4 piece onion\n- 2 piece carrot\n- 6 clove garlic\n- 6 tbsp vegetable oil\n- 2 tbsp sweet paprika\n- 2 tbsp tomato paste\n- 4 piece bay leaf\n- 2 tsp salt\n- 1 tsp black pepper\n- 4 l water",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 122.7,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "scale_selected_recipe",
+          "remember_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "specialized",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "tommy-01",
+    "repeat": 1,
+    "route_correct": true,
+    "tool_correct": true,
+    "arguments_correct": true,
+    "numeric_correct": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 56.1,
+    "turns": [
+      {
+        "question": "Convert 300 g to kilograms.",
+        "request_question": "Convert 300 g to kilograms.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "300 g = 0.3 kg.",
+        "last_source": "The FastMCP convert_units tool converted that amount.",
+        "route": "mcp_tool",
+        "action": "convert_units",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": {
+          "ingredient_name": null,
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg"
+        },
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "convert_units",
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 20.7
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg"
+        },
+        "tool_result": {
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg",
+          "converted_amount": 0.3
+        },
+        "answer": "300 g = 0.3 kg.",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 56.1,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "convert_amount",
+          "remember_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "specialized",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "muneeb-04",
+    "repeat": 1,
+    "route_correct": true,
+    "selected_recipe_correct": true,
+    "reference_fragments_present": true,
+    "passed_checks": true,
+    "generation_outcome": "validated and cited",
+    "latency_ms": 1085.2,
+    "turns": [
+      {
+        "question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "request_question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "resolved_recipe_id": "mint_raita",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Use 1 g of ground cumin and skip the toasting and grinding steps.",
+        "last_source": "Recipe passages from Mint Raita\n- substitutions\n- steps",
+        "selected_recipe_id": "mint_raita",
+        "selected_recipe_title": "Mint Raita",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "cumin seeds",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "cilantro",
+            "quantity": 8,
+            "unit": "g"
+          },
+          {
+            "name": "mint",
+            "quantity": 5,
+            "unit": "g"
+          },
+          {
+            "name": "green chili",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "garlic",
+            "quantity": 2,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 1.5,
+            "unit": "g"
+          },
+          {
+            "name": "lemon juice",
+            "quantity": 7.5,
+            "unit": "ml"
+          },
+          {
+            "name": "plain yogurt",
+            "quantity": 185,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 45,
+            "unit": "ml"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.799,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "generation_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.799,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "vector search": 66.7,
+          "retrieval": 66.8,
+          "generation": 902.0
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": "validated and cited",
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Use 1 g of ground cumin and skip the toasting and grinding steps.",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 653,
+          "completion_tokens": 86,
+          "latency_ms": 1085.2,
+          "ttft_ms": 899.7,
+          "model_call_count": 1
+        },
+        "model_calls": [
+          {
+            "stage": "answerer",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "mode": "streaming JSON",
+            "first_content_ms": 899.7,
+            "prompt_tokens": 653,
+            "completion_tokens": 86,
+            "finish_reason": "stop",
+            "latency_ms": 901.4
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "retrieve_recipe",
+          "answer_retrieval"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "specialized",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "muneeb-06",
+    "repeat": 1,
+    "route_correct": true,
+    "remembered_batch": true,
+    "no_tool_or_retrieval": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 5.3,
+    "turns": [
+      {
+        "question": "Scale Chapati to 10 servings.",
+        "request_question": "Scale Chapati to 10 servings.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Chapati (Whole Wheat Roti).",
+        "selected_recipe_id": "chapati",
+        "selected_recipe_title": "Chapati (Whole Wheat Roti)",
+        "selected_recipe_servings": 10,
+        "selected_recipe_ingredients": [
+          {
+            "name": "atta flour",
+            "quantity": 560.0,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 3.0,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 454.0,
+            "unit": "ml"
+          }
+        ],
+        "route": "mcp_tool",
+        "action": "mcp_tool",
+        "target_servings": 10.0,
+        "requested_recipe": "Chapati",
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "scale_recipe",
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 53.4
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "recipe_id": "chapati",
+          "target_servings": 10
+        },
+        "tool_result": {
+          "recipe_id": "chapati",
+          "title": "Chapati (Whole Wheat Roti)",
+          "servings": 10,
+          "ingredients": [
+            {
+              "name": "atta flour",
+              "quantity": 560.0,
+              "unit": "g"
+            },
+            {
+              "name": "salt",
+              "quantity": 3.0,
+              "unit": "g"
+            },
+            {
+              "name": "water",
+              "quantity": 454.0,
+              "unit": "ml"
+            }
+          ]
+        },
+        "answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 129.8,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "scale_selected_recipe",
+          "remember_answer"
+        ]
+      },
+      {
+        "question": "Which recipe did we pick?",
+        "request_question": "Which recipe did we pick?",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": "current_recipe",
+        "conversation_message": null,
+        "last_answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Chapati (Whole Wheat Roti).",
+        "selected_recipe_id": "chapati",
+        "selected_recipe_title": "Chapati (Whole Wheat Roti)",
+        "selected_recipe_servings": 10,
+        "selected_recipe_ingredients": [
+          {
+            "name": "atta flour",
+            "quantity": 560.0,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 3.0,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 454.0,
+            "unit": "ml"
+          }
+        ],
+        "route": "conversation",
+        "action": "conversation",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {},
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "You selected Chapati (Whole Wheat Roti) for 10 servings.",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 5.3,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "reply_to_conversation"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "specialized",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "unseen-allergen",
+    "repeat": 1,
+    "route_correct": true,
+    "selected_recipe_correct": true,
+    "reference_fragments_present": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 96.3,
+    "turns": [
+      {
+        "question": "Which allergens are listed for Sweet Lassi?",
+        "request_question": "Which allergens are listed for Sweet Lassi?",
+        "resolved_recipe_id": "sweet_lassi",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "**Allergens listed for Sweet Lassi** · milk.\n\nIngredient evidence · milk from plain yogurt, milk, liquid whipping cream.\n\nConfirm the actual ingredients and possible cross-contact before serving someone with an allergy.",
+        "last_source": "The answer used the saved recipe for Sweet Lassi.",
+        "selected_recipe_id": "sweet_lassi",
+        "selected_recipe_title": "Sweet Lassi",
+        "selected_recipe_servings": 2,
+        "selected_recipe_ingredients": [
+          {
+            "name": "plain yogurt",
+            "quantity": 365,
+            "unit": "g"
+          },
+          {
+            "name": "milk",
+            "quantity": 180,
+            "unit": "ml"
+          },
+          {
+            "name": "ice cubes",
+            "quantity": 100,
+            "unit": "g"
+          },
+          {
+            "name": "sugar",
+            "quantity": 58,
+            "unit": "g"
+          },
+          {
+            "name": "liquid whipping cream",
+            "quantity": 45,
+            "unit": "ml"
+          }
+        ],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": true,
+        "component_ms": {},
+        "substitution_ingredient": null,
+        "guardrail": "stored allergen evidence",
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "**Allergens listed for Sweet Lassi** · milk.\n\nIngredient evidence · milk from plain yogurt, milk, liquid whipping cream.\n\nConfirm the actual ingredients and possible cross-contact before serving someone with an allergy.",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 96.3,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "retrieve_recipe",
+          "answer_retrieval"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "specialized",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:openai/gpt-oss-20b",
+    "id": "unseen-pantry",
+    "repeat": 1,
+    "route_correct": true,
+    "pantry_results_within_limit": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 260.5,
+    "turns": [
+      {
+        "question": "What can I cook in 15 minutes with tomatoes, cucumber, onion and lemon?",
+        "request_question": "What can I cook in 15 minutes with tomatoes, cucumber, onion and lemon?",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "1. Kachumber Salad (5 min)\n   You have: tomatoes, cucumber, onion, lemon juice\n   You need: cilantro\n2. Ensalada Criolla (Argentinian Chopped Salad) (10 min)\n   You have: tomatoes, onion\n   You need: bell pepper, apple cider vinegar, olive oil\n3. Doodh Chai (Pakistani Milk Tea) (10 min)\n   You have: none\n   You need: milk, black tea leaves, green cardamom, sugar",
+        "last_source": "The FastMCP suggest_pantry_recipes tool ranked recipes by missing ingredients.",
+        "route": "mcp_tool",
+        "action": "pantry",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "suggest_pantry_recipes",
+        "tool_error": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "mcp": 222.5
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "pantry": [
+            "tomatoes",
+            "cucumber",
+            "onion",
+            "lemon"
+          ],
+          "question": "What can I cook in 15 minutes with tomatoes, cucumber, onion and lemon?",
+          "max_time": 15
+        },
+        "tool_result": {
+          "recipes": [
+            {
+              "recipe_id": "kachumber",
+              "title": "Kachumber Salad",
+              "cooking_time_min": 5,
+              "have": [
+                "tomatoes",
+                "cucumber",
+                "onion",
+                "lemon juice"
+              ],
+              "missing": [
+                "cilantro"
+              ],
+              "unknown_pantry_items": []
+            },
+            {
+              "recipe_id": "ensalada_criolla",
+              "title": "Ensalada Criolla (Argentinian Chopped Salad)",
+              "cooking_time_min": 10,
+              "have": [
+                "tomatoes",
+                "onion"
+              ],
+              "missing": [
+                "bell pepper",
+                "apple cider vinegar",
+                "olive oil"
+              ],
+              "unknown_pantry_items": []
+            },
+            {
+              "recipe_id": "doodh_chai",
+              "title": "Doodh Chai (Pakistani Milk Tea)",
+              "cooking_time_min": 10,
+              "have": [],
+              "missing": [
+                "milk",
+                "black tea leaves",
+                "green cardamom",
+                "sugar"
+              ],
+              "unknown_pantry_items": []
+            }
+          ]
+        },
+        "answer": "1. Kachumber Salad (5 min)\n   You have: tomatoes, cucumber, onion, lemon juice\n   You need: cilantro\n2. Ensalada Criolla (Argentinian Chopped Salad) (10 min)\n   You have: tomatoes, onion\n   You need: bell pepper, apple cider vinegar, olive oil\n3. Doodh Chai (Pakistani Milk Tea) (10 min)\n   You have: none\n   You need: milk, black tea leaves, green cardamom, sugar",
+        "telemetry": {
+          "groq_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 260.5,
+          "ttft_ms": null,
+          "model_call_count": 0
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "suggest_pantry_recipes",
+          "remember_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "alternate",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:qwen/qwen3.8-27b",
+    "id": "vivi-02",
+    "repeat": 1,
+    "route_correct": false,
+    "selected_recipe_correct": false,
+    "reference_fragments_present": false,
+    "passed_checks": false,
+    "generation_outcome": null,
+    "latency_ms": 377.2,
+    "turns": [
+      {
+        "question": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+        "request_question": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+        "resolved_recipe_id": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": "I couldn't interpret the request right now. Try asking again.",
+        "route": "conversation",
+        "action": "conversation",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": {
+          "stage": "router",
+          "type": "OutputParserException",
+          "status": null
+        },
+        "direct_answer": false,
+        "component_ms": {},
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "I couldn't interpret the request right now. Try asking again.",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": 1582,
+          "completion_tokens": 107,
+          "latency_ms": 377.2,
+          "ttft_ms": null,
+          "model_call_count": 1
+        },
+        "model_calls": [
+          {
+            "provider": "groq",
+            "model": "allam-2-7b",
+            "stage": "router",
+            "mode": "JSON + Pydantic",
+            "latency_ms": 338.0,
+            "prompt_tokens": 1582,
+            "completion_tokens": 107,
+            "error": null
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "reply_to_conversation"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "alternate",
+    "router": "groq:allam-2-7b",
+    "answerer": "groq:qwen/qwen3.8-27b",
+    "id": "vivi-03",
+    "repeat": 1,
+    "route_correct": false,
+    "selected_recipe_correct": false,
+    "reference_fragments_present": false,
+    "passed_checks": false,
+    "generation_outcome": null,
+    "latency_ms": 135.3,
+    "turns": [
+      {
+        "question": "Is the Bosnian grah suitable for vegetarians?",
+        "request_question": "Is the Bosnian grah suitable for vegetarians?",
+        "resolved_recipe_id": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": "I couldn't interpret the request right now. Try asking again.",
+        "route": "conversation",
+        "action": "conversation",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "model_error": {
+          "stage": "router",
+          "type": "RateLimitError",
+          "status": 429
+        },
+        "direct_answer": false,
+        "component_ms": {},
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "I couldn't interpret the request right now. Try asking again.",
+        "telemetry": {
+          "groq_calls": 1,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "latency_ms": 135.3,
+          "ttft_ms": null,
+          "model_call_count": 1
+        },
+        "model_calls": [
+          {
+            "provider": "groq",
+            "model": "allam-2-7b",
+            "stage": "router",
+            "mode": "JSON + Pydantic",
+            "latency_ms": 72.8,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "error": "RateLimitError"
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "reply_to_conversation"
+        ]
+      }
+    ]
+  }
+]

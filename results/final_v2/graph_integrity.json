@@ -1,0 +1,41 @@
+{
+  "before": {
+    "labels": {
+      "FCAllergen": 6,
+      "FCDiet": 5,
+      "FCIngredient": 161,
+      "FCRecipe": 45,
+      "FCSubstitution": 72
+    },
+    "relationships": {
+      "CONTAINS": 44,
+      "DECLARED_DIET": 85,
+      "DOCUMENTS": 72,
+      "REPLACEMENT": 73,
+      "REPLACES": 72,
+      "USES": 457
+    }
+  },
+  "after": {
+    "labels": {
+      "FCAllergen": 6,
+      "FCDiet": 5,
+      "FCIngredient": 161,
+      "FCRecipe": 45,
+      "FCSubstitution": 72
+    },
+    "relationships": {
+      "CONTAINS": 44,
+      "DECLARED_DIET": 85,
+      "DOCUMENTS": 72,
+      "REPLACEMENT": 73,
+      "REPLACES": 72,
+      "USES": 457
+    }
+  },
+  "ingestion": {
+    "recipes": 45,
+    "ingredient_flags": 161,
+    "substitutions": 72
+  }
+}
