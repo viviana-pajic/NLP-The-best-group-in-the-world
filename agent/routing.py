@@ -39,8 +39,9 @@ CONVERSION_TARGET = re.compile(
 )
 EXPLICIT_AMOUNT = re.compile(r"(?P<amount>-?[0-9]+(?:\.[0-9]+)?)\s*(?P<unit>[A-Za-z]+)?")
 
+SCALE_COMMAND = re.compile(r"^(?:(?:can|could|would) you (?:please )?|please )?scale\b", re.IGNORECASE)
 SCALE_REQUEST = re.compile(
-    r"^scale(?:\s+(?P<recipe>.+?))?(?:\s+from\s+.+?)?\s+to\s+"
+    r"^scale(?:\s+(?P<recipe>.+?))?(?:\s+from\s+.+?)?\s+(?:to|for)\s+"
     r"(?P<count>.+?)(?:[?!]|\.(?=\s|$)|$)",
     re.IGNORECASE,
 )
@@ -171,8 +172,8 @@ async def route_offline(question: str, selected_title: str | None) -> RouteDecis
     conversation_intent = local_intent(question)
     question = SOCIAL_PREFIX.sub("", question)
 
-    if re.match(r"^scale\b", question, re.IGNORECASE):
-        match = SCALE_REQUEST.match(question)
+    if scale := SCALE_COMMAND.match(question):
+        match = SCALE_REQUEST.match("scale" + question[scale.end():])
         count_text = re.sub(r"(?<=\d)(?=[A-Za-z])", " ", match["count"]) if match else ""
         recipe_name = match["recipe"] if match else None
         if recipe_name and RECIPE_REFERENCE.fullmatch(recipe_name):
@@ -184,7 +185,9 @@ async def route_offline(question: str, selected_title: str | None) -> RouteDecis
             conversion=None,
         )
     correction = SCALE_CORRECTION.fullmatch(question) if selected_title else None
-    if correction and (count := serving_count_reply(correction["count"])) is not None:
+    if correction and (count := serving_count_reply(
+        re.sub(r"\s+instead[.!?]?\s*$", "", correction["count"], flags=re.IGNORECASE)
+    )) is not None:
         return RouteDecision(route="mcp_tool", target_servings=count, recipe_name=None, conversion=None)
 
     command = CONVERT_COMMAND.match(question)

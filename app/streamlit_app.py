@@ -89,9 +89,11 @@ def inspector(result):
             st.caption("Arguments")
             st.json(result["tool_arguments"])
             if result["tool_result"] is not None:
+                if result["tool_name"] == "scale_recipe" and result.get("selected_recipe_adaptation"):
+                    st.caption("The tool scaled the original recipe. The chat shows the dairy-free adaptation.")
                 st.caption("Result")
                 st.json(result["tool_result"], expanded=False)
-            else:
+            elif result.get("generation_outcome") != "guardrail blocked":
                 st.warning("Tool unavailable. Start the server with python -m mcp_server.server and retry.")
 
 
@@ -163,7 +165,9 @@ for question, result in session.turns:
         st.write(result["answer"])
         if result.get("generation_outcome") == "saved substitution fallback":
             st.caption("Saved substitution evidence")
-        if result["route"] == "retrieval" or (result.get("tool_name") == "scale_recipe" and result.get("tool_result")):
+        if not result.get("unresolved_recipe") and (
+            result["route"] == "retrieval" or (result.get("tool_name") == "scale_recipe" and result.get("tool_result"))
+        ):
             if url := publisher_links().get(result.get("selected_recipe_id")):
                 st.markdown(f"[Adapted recipe source]({url})")
         inspector(result)

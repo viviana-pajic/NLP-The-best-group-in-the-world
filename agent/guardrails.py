@@ -1,7 +1,12 @@
 """Use the stored ingredient map for allergen facts and avoid safety guarantees."""
 import re
+from collections.abc import Iterable
+from functools import lru_cache
 
 from flavor_data.allergens import get_allergen_flags
+from flavor_data.ingredients import load_ingredients
+from flavor_data.recipes import ALLERGENS
+from flavor_data.semantics import ingredient_flags
 
 ALLERGY_QUERY = re.compile(r"\ballerg(?:y|ies|ens?|ic)\b|\bcross[- ](?:contact|contamination)\b", re.I)
 PERSONAL_SAFETY = re.compile(r"\b(?:safe|allergic|allergy|allergies|cross[- ]contact)\b", re.I)
@@ -24,6 +29,145 @@ SAFETY_GUARANTEE = re.compile(
     r"\b(?:guaranteed|definitely|completely|100\s*%)\s*(?:allergen[- ]free|safe)\b"
     r"|\b(?:safe for (?:anyone|everyone)|no risk of (?:an allergic reaction|cross[- ]contact))\b", re.I,
 )
+
+_ALLERGEN_NAMES = {
+    **{name: name for name in ALLERGENS},
+    "dairy": "milk",
+    "cow's milk": "milk",
+    "egg": "eggs",
+    "peanut": "peanuts",
+    "tree nuts": "nuts",
+    "tree nut": "nuts",
+    "nut": "nuts",
+    "soya": "soy",
+}
+_HOUSEHOLD_MEMBER = r"(?:my|our) (?:child|kid|partner|spouse|daughter|son|parent|guest|friend)"
+_ALLERGY_DECLARATION = re.compile(
+    rf"^(?:(?:i am|i'm|we are|we're|{_HOUSEHOLD_MEMBER} is) allergic to\s+(?P<allergic>.+)"
+    rf"|(?:i|we|{_HOUSEHOLD_MEMBER}) (?:have|has) "
+    r"(?:(?:an? )?allerg(?:y|ies) to\s+(?P<allergy_to>.+)|(?:an? )?(?P<allergy_name>.+) allerg(?:y|ies)))$",
+)
+_CATEGORY_NAMES = "|".join(re.escape(name) for name in sorted(_ALLERGEN_NAMES, key=len, reverse=True))
+_ALLERGEN_CATEGORY = re.compile(
+    rf"\b(?:allerg(?:y|ies) to|allergic to)\s+(?:{_CATEGORY_NAMES})\b"
+    rf"|\b(?:{_CATEGORY_NAMES})\s+allerg(?:y|ies)\b"
+)
+_CLAUSES = re.compile(
+    r"[;!?\n]|\.(?!\d)|\b(?:but|however|yet)\b"
+    r"|(?:,\s*|\b(?:and|then)\s+)(?=(?:so\s+)?(?:you\s+)?(?:can\s+)?(?:use|add|try|choose|stir|mix)\b)",
+    re.I,
+)
+_WITHOUT_INGREDIENT = re.compile(
+    r"\b(?:(?:replace|swap(?: out)?|substitute)\s+.+?\s+with|(?:replace|swap(?: out)?)\s+.+?\s+for)\s+"
+    r"|^\W*[\w -]+?\s*→\s*",
+)
+_AVOID_DIRECTIVE = re.compile(
+    r"\b(?:(?:avoid|omit|skip|exclude|leave out|remove)\b|"
+    r"(?:do not|don't|never|cannot|can't|should not|shouldn't|would not|wouldn't)\s+"
+    r"(?:use|add|try|choose|recommend|suggest|advise|serve|eat|include)\b)"
+)
+_POSITIVE_DIRECTIVE = re.compile(r"\b(?:use(?! caution)|add|try|choose|stir|mix|serve|eat|include|recommend|suggest|advise)\b")
+_UNCERTAIN_USE = re.compile(
+    r"\b(?:(?:cannot|can't|couldn't) (?:verify|confirm|determine|assess|say|guarantee)|not sure)\b"
+)
+_CONFLICT_WARNING = re.compile(
+    r"\b(?:contains (?:the allergen )?(?:milk|dairy|eggs?|gluten|peanuts?|nuts?|soy|sesame|fish|celery|mustard|crustaceans)"
+    r"|(?:milk|dairy)[- ]derived|conflicts? with|(?:not|isn't|aren't) (?:safe|suitable|dairy[- ]free|gluten[- ]free)"
+    r"|allergens? listed|known allergens?|ingredient evidence|mapped replacement allergens?"
+    r"|leaves? a mapped allergen|check (?:the )?(?:actual |product )?labels?|use caution)\b"
+)
+_ALLERGY_ASSURANCE = re.compile(
+    r"\bsafe\s+(?:(?:to (?:use|serve|eat) )?(?:for|with)\b[^.!?;]*\ballerg(?:y|ies|ic)\b"
+    r"|(?:because|as|since)\s+(?:it|this|there)\b[^.!?;]*\b(?:allergens?|cross[- ]contact)\b)"
+)
+
+
+def _ingredient_key(name: str) -> str:
+    return " ".join(name.casefold().replace("’", "'").split())
+
+
+def declared_allergens(question: str) -> frozenset[str]:
+    """Recognize explicit affirmative personal or household allergy declarations."""
+    statement, *rest = re.split(r"([.!?\n])", question.strip(), maxsplit=1)
+    if rest and rest[0] == "?":
+        return frozenset()
+    declaration = _ALLERGY_DECLARATION.fullmatch(_ingredient_key(statement))
+    if declaration is None:
+        return frozenset()
+    foods = next(value for value in declaration.groups() if value is not None)
+    names = re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+|\s*&\s*", foods)
+    return frozenset(_ALLERGEN_NAMES[name] for name in names if name in _ALLERGEN_NAMES)
+
+
+@lru_cache(maxsize=1)
+def _ingredient_index() -> tuple[dict[str, str], re.Pattern[str], re.Pattern[str], dict[str, frozenset[str]]]:
+    aliases = {
+        _ingredient_key(alias): name
+        for name, alternatives in load_ingredients().items()
+        for alias in (name, *alternatives)
+    }
+    terms = "|".join(re.escape(term) for term in sorted(aliases, key=len, reverse=True))
+    mentions = re.compile(rf"(?<!\w)(?:{terms})(?!\w|[- ]free\b)")
+    omissions = re.compile(
+        rf"(?P<replacement>\bsubstitute\s+[^,]+?\s+)for\s+(?:the )?(?:{terms})(?!\w)"
+        rf"|\b(?:instead of|rather than|without)\s+(?:the )?(?:{terms})(?!\w)"
+    )
+    contains = {name: frozenset(flags.get("contains", [])) for name, flags in ingredient_flags().items()}
+    return aliases, mentions, omissions, contains
+
+
+def ingredient_allergen_conflicts(
+    ingredients: Iterable[str], exclusions: Iterable[str],
+) -> dict[str, tuple[str, ...]]:
+    """Return positive stored conflict evidence. Missing evidence does not establish safety."""
+    avoid = set(exclusions)
+    if not avoid:
+        return {}
+    aliases, _, _, contains = _ingredient_index()
+    conflicts = {}
+    for ingredient in ingredients:
+        key = _ingredient_key(ingredient)
+        name = aliases.get(key, key)
+        if matched := avoid.intersection(contains.get(name, ())):
+            conflicts[name] = tuple(sorted(matched))
+    return conflicts
+
+
+def mentioned_allergen_conflicts(text: str, exclusions: Iterable[str]) -> dict[str, tuple[str, ...]]:
+    """Find ingredient evidence in text while preferring the longest available alias."""
+    avoid = set(exclusions)
+    if not avoid:
+        return {}
+    _, mentions, _, _ = _ingredient_index()
+    text = _ALLERGEN_CATEGORY.sub("", _ingredient_key(text))
+    return ingredient_allergen_conflicts((match[0] for match in mentions.finditer(text)), avoid)
+
+
+def unsafe_allergen_recommendation(answer: str, exclusions: Iterable[str]) -> bool:
+    """Flag listed conflicts in instructions or quantities, allowing explicit warnings."""
+    avoid = set(exclusions)
+    if not avoid:
+        return False
+    _, _, omissions, _ = _ingredient_index()
+    for clause in _CLAUSES.split(answer):
+        text = _ingredient_key(clause)
+        text = omissions.sub(r"\g<replacement>", _WITHOUT_INGREDIENT.sub("", text))
+        uncertainty = _UNCERTAIN_USE.search(text)
+        if (assurance := _ALLERGY_ASSURANCE.search(text)) and not (
+            uncertainty and uncertainty.start() < assurance.start()
+            or re.search(r"\b(?:not|isn't|aren't)\s*$", text[:assurance.start()])
+        ):
+            return True
+        if not mentioned_allergen_conflicts(text, avoid):
+            continue
+        allowed = _AVOID_DIRECTIVE.sub("", text)
+        if uncertainty and not _POSITIVE_DIRECTIVE.search(allowed[:uncertainty.start()]):
+            continue
+        if _POSITIVE_DIRECTIVE.search(allowed) or (
+            allowed == text and not _CONFLICT_WARNING.search(text)
+        ):
+            return True
+    return False
 
 
 def unsafe_output(answer):

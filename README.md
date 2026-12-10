@@ -117,7 +117,10 @@ Run the demo with `python -m agent.demo --groq`. Groq’s `openai/gpt-oss-20b` i
 | When you say… | What Flavor Chef does |
 |---|---|
 | “Hi”, “Thanks, that was helpful!”, “Bye”, or “What can you do?” | Replies locally without sending the message to Groq, recipe search or FastMCP. |
-| “What can I cook in 25 minutes with what I have?” | Asks what you have, then uses FastMCP to rank recipes within the time limit by fewest missing ingredients. Shows what you have and what you still need. |
+| “What can I cook in 25 minutes with what I have?” | Uses the ingredients you gave or asks for them, then uses FastMCP to show recipes that fit the time limit and what you still need. |
+| “Suggest a vegetarian Pakistani recipe under 15 minutes.” | Filters the saved recipes by cuisine, dietary tag and cooking time. |
+| “I have a milk allergy.” | Remembers the allergy in this chat and flags known conflicts such as ghee. Check product labels and cross-contact. |
+| “Make Masoor Dal dairy-free for 10 people.” | Scales the recipe through FastMCP, applies the saved butter substitution, and keeps the adaptation when you change the serving count. |
 | “Which recipe did we pick?” | Shows the selected recipe and the current batch size. |
 | “Show me that again” or “Where did that come from?” | Repeats the last recipe answer or names the recipe or tool it came from. |
 | “Scale it”, “Convert the flour”, or “The first one” | Asks for any missing recipe, serving count, ingredient, unit or choice. A short reply can continue the pending request. |
@@ -128,6 +131,8 @@ Run the demo with `python -m agent.demo --groq`. Groq’s `openai/gpt-oss-20b` i
 | Recipe search or a tool cannot supply an answer | Explains the problem and keeps the selected batch available. |
 
 A greeting or thank-you followed by a recipe request still runs the requested action. Try “Thanks, scale that to 40 buns.”
+
+A recipe search that can’t confirm a dish prompts you to name a saved recipe before scaling.
 
 ## Git rules (keep it simple)
 
