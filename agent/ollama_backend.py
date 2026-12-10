@@ -1,10 +1,13 @@
 """Loopback-only Ollama streaming with the same Pydantic contracts as Groq."""
+import asyncio
 import json
 import os
+import re
 from time import perf_counter
 from urllib.parse import urlparse
 
 import httpx
+from pydantic import ValidationError
 
 from flavor_data.connectivity import is_loopback
 from .answering import ANSWER_PROMPT, RecipeAnswer
@@ -24,10 +27,14 @@ class OllamaBackend:
             raise ValueError("Remote Ollama model tags are unsupported.")
         self.options = {
             "temperature": float(os.getenv("FLAVOR_OLLAMA_TEMPERATURE", "0")),
-            "num_ctx": int(os.getenv("FLAVOR_OLLAMA_CONTEXT", "4096")),
+            "num_ctx": int(os.getenv("FLAVOR_OLLAMA_CONTEXT", "2048" if self.model.startswith("qwen3.5:4b") else "4096")),
             "num_predict": int(os.getenv("FLAVOR_OLLAMA_MAX_TOKENS", "512")),
         }
         self.keep_alive = os.getenv("FLAVOR_OLLAMA_KEEP_ALIVE", "5m")
+        default_timeout = "90" if self.model.startswith("qwen3.5:") else "45"
+        self.timeout = int(os.getenv("FLAVOR_OLLAMA_TIMEOUT", default_timeout))
+        if not 5 <= self.timeout <= 300:
+            raise ValueError("Ollama timeout must be between 5 and 300 seconds.")
 
     async def runtime_info(self):
         """Report installed and loaded model facts from the loopback daemon."""
@@ -40,7 +47,21 @@ class OllamaBackend:
         return results
 
     async def invoke(self, stage, prompt, schema, payload):
-        trace = {"stage": stage, "provider": "ollama", "model": self.model, "mode": "native schema stream",
+        async with asyncio.timeout(self.timeout):
+            try:
+                return await self._stream(stage, prompt, schema, payload)
+            except ValidationError:
+                pass
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code != 400:
+                    raise
+            # One recovery attempt within the same time budget and on the same local model.
+            json_prompt = f"{prompt}\nReturn a JSON object matching: {json.dumps(schema.model_json_schema())}"
+            return await self._stream(stage, json_prompt, schema, payload, json_mode=True)
+
+    async def _stream(self, stage, prompt, schema, payload, *, json_mode=False):
+        trace = {"stage": stage, "provider": "ollama", "model": self.model,
+                 "mode": "JSON recovery stream" if json_mode else "native schema stream",
                  "first_content_ms": None, "prompt_tokens": None, "completion_tokens": None}
         if (calls := stream_calls.get()) is not None:
             calls.append(trace)
@@ -48,11 +69,14 @@ class OllamaBackend:
         fragments = []
         done = False
         try:
-            async with httpx.AsyncClient(timeout=45, trust_env=False) as client:
-                body = {"model": self.model, "stream": True, "format": schema.model_json_schema(),
+            timeout = httpx.Timeout(self.timeout, connect=3)
+            async with httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
+                body = {"model": self.model, "stream": True, "format": "json" if json_mode else schema.model_json_schema(),
                         "options": self.options, "keep_alive": self.keep_alive,
                         "messages": [{"role": "system", "content": prompt},
                                      {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
+                if self.model.startswith("qwen3.5:"):
+                    body["think"] = False
                 async with client.stream("POST", self.url + "/api/chat", json=body) as response:
                     response.raise_for_status()
                     async for line in response.aiter_lines():
@@ -75,9 +99,16 @@ class OllamaBackend:
                                 trace["tokens_per_second"] = round(trace["completion_tokens"] * 1e9 / nanos, 2)
             if not done:
                 raise ValueError("Ollama returned an incomplete response.")
-            return schema.model_validate_json("".join(fragments))
+            content = "".join(fragments)
+            fenced = re.fullmatch(r"\s*```(?:json)?\s*(.*?)\s*```\s*", content, re.S | re.I)
+            return schema.model_validate_json(fenced[1] if fenced else content)
+        except asyncio.CancelledError:
+            trace["error"] = "CancelledError"
+            raise
         except Exception as exc:
             trace["error"] = type(exc).__name__
+            if isinstance(exc, httpx.HTTPStatusError):
+                trace["status"] = exc.response.status_code
             raise
         finally:
             trace["latency_ms"] = round((perf_counter() - start) * 1000, 1)

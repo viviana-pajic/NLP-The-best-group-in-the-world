@@ -9,8 +9,8 @@ the LLM explains the result, it does not decide it.
 """
 from .index import retrieve
 from .ingredients import normalize
-from .recipes import get_recipe
-from .semantics import ingredient_form
+from .recipes import get_recipe, load_recipes
+from .semantics import ingredient_flags, ingredient_form
 
 # Assumed to be in every kitchen, so never reported as missing.
 STAPLES = {"salt", "black pepper", "water"}
@@ -66,7 +66,8 @@ def match_pantry(recipe_id: str, pantry: list[str]) -> dict:
 
 def find_recipes_for_pantry(pantry: list[str], question: str = "What can I cook for dinner?",
                             max_time: int | None = None, diet: list[str] | None = None,
-                            top_n: int = 3) -> list[dict]:
+                            top_n: int = 3, *, cuisine: list[str] | None = None,
+                            avoid: list[str] | None = None) -> list[dict]:
     """Pantry-to-dinner: "What can I cook in 25 minutes with what I have?"
 
     1. Retrieve recipes that fit the question, time and diet (vector search + metadata filters).
@@ -76,8 +77,32 @@ def find_recipes_for_pantry(pantry: list[str], question: str = "What can I cook 
     find_recipes_for_pantry(["pasta", "garlic", "olive oil"], max_time=25)
     -> list of match_pantry() results, best first
     """
-    hits = retrieve(question, strategy="section", top_k=40, diet=diet, max_time=max_time)
-    recipe_ids = list(dict.fromkeys(hit["recipe_id"] for hit in hits))  # unique, keep order
+    exclusions = set(avoid or ())
+    if diet or cuisine or exclusions:
+        # Hard constraints apply before ranking. A top-k shortlist can hide eligible recipes.
+        recipe_ids = [r["id"] for r in load_recipes() if matches_constraints(
+            r, max_time, set(diet or ()), set(cuisine or ()), exclusions)]
+    else:
+        hits = retrieve(question, strategy="section", top_k=40, max_time=max_time)
+        recipe_ids = list(dict.fromkeys(hit["recipe_id"] for hit in hits))
     matches = [match_pantry(recipe_id, pantry) for recipe_id in recipe_ids]
     matches.sort(key=lambda m: (len(m["missing"]), m["cooking_time_min"]))
     return matches[:top_n]
+
+
+def matches_constraints(recipe, max_time, diet, cuisine, exclusions):
+    if (diet - set(recipe["dietary_tags"]) or (cuisine and recipe["cuisine"] not in cuisine)
+            or (max_time is not None and (recipe.get("time_prerequisite") or recipe["cooking_time_min"] > max_time))):
+        return False
+    if not exclusions:
+        return True
+    if exclusions.intersection(recipe["allergens"]):
+        return False
+    flags = ingredient_flags()
+    for item in recipe["ingredients"]:
+        entry = flags.get(ingredient_form(item["name"], item["unit"]))
+        if entry is None or exclusions.intersection(entry.get("contains", ())):
+            return False
+        if "check_label" in entry and (not entry["check_label"] or exclusions.intersection(entry["check_label"])):
+            return False
+    return True

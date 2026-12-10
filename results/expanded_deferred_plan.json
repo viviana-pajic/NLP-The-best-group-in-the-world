@@ -1,0 +1,54 @@
+[
+  {
+    "question": "Find a vegetarian Pakistani dish under 15 minutes and scale it to 8 portions.",
+    "answer": "1. Kachumber Salad (5 min)\n2. Sweet Lassi (5 min)\n3. Doodh Chai (Pakistani Milk Tea) (10 min)\n4. Mint Raita (10 min)\n\nChoose a recipe to scale to 8 servings.",
+    "objectives": [
+      {
+        "objective": "discover",
+        "status": "completed"
+      },
+      {
+        "objective": "scale",
+        "status": "waiting for recipe confirmation"
+      }
+    ],
+    "pending_request": {
+      "detail": "recipe",
+      "prompt": "1. Kachumber Salad (5 min)\n2. Sweet Lassi (5 min)\n3. Doodh Chai (Pakistani Milk Tea) (10 min)\n4. Mint Raita (10 min)\n\nChoose a recipe to scale to 8 servings.",
+      "question": "Find a vegetarian Pakistani dish under 15 minutes and scale it to 8 portions.",
+      "action": "mcp_tool",
+      "recipe_id": null,
+      "target_servings": 8.0,
+      "conversion": null,
+      "choices": [
+        "kachumber",
+        "sweet_lassi",
+        "doodh_chai",
+        "mint_raita"
+      ]
+    },
+    "tool_name": null,
+    "tool_arguments": null,
+    "selected_recipe_id": null,
+    "selected_recipe_servings": null
+  },
+  {
+    "question": "The first one",
+    "answer": "Kachumber Salad scaled to 8 servings\n- 240 g tomatoes\n- 240 g cucumber\n- 70 g onion\n- 8 g cilantro\n- 20 ml lemon juice\n- 3 g salt\n- 1 g black pepper",
+    "objectives": [
+      {
+        "objective": "scale",
+        "status": "completed",
+        "servings": 8
+      }
+    ],
+    "pending_request": null,
+    "tool_name": "scale_recipe",
+    "tool_arguments": {
+      "recipe_id": "kachumber",
+      "target_servings": 8
+    },
+    "selected_recipe_id": "kachumber",
+    "selected_recipe_servings": 8
+  }
+]

@@ -1,0 +1,5 @@
+preset,id,repeat,turn,provider,model,stage,mode,prompt_tokens,completion_tokens,first_content_ms,latency_ms,load_ms,tokens_per_second,error,fallback
+baseline,vivi-02,1,1,groq,openai/gpt-oss-20b,router,strict structured response,1270,78,,372.6,,,,
+baseline,muneeb-04,1,1,groq,openai/gpt-oss-20b,answerer,streaming JSON,653,86,871.4,872.8,,,,
+baseline,vivi-02,2,1,groq,openai/gpt-oss-20b,router,strict structured response,1270,78,,247.7,,,,
+baseline,muneeb-04,2,1,groq,openai/gpt-oss-20b,answerer,streaming JSON,653,86,674.7,675.8,,,,

@@ -1,0 +1,484 @@
+[
+  {
+    "prompt": "Can I replace cumin seeds in Mint Raita?",
+    "answer": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.\n\nThese are the saved options. Check product labels for dietary and allergen requirements.",
+    "route": "retrieval",
+    "action": "retrieval",
+    "model_calls": [
+      {
+        "stage": "answerer",
+        "provider": "ollama",
+        "model": "qwen3.5:4b-q4_K_M",
+        "mode": "native schema stream",
+        "first_content_ms": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "error": "HTTPStatusError",
+        "latency_ms": 9938.6
+      }
+    ],
+    "generation_outcome": "saved substitution fallback",
+    "last_source": null,
+    "guardrail": null,
+    "selected_recipe_id": "mint_raita",
+    "selected_recipe_servings": 4,
+    "objectives": [],
+    "tool_calls": [],
+    "external_retrieval": null
+  },
+  {
+    "prompt": "Can I replace cumin seeds in Mint Raita?",
+    "answer": "Yes. Instead of cumin seeds, use 1 g of ground cumin and skip the toasting and grinding steps.",
+    "route": "retrieval",
+    "action": "retrieval",
+    "model_calls": [
+      {
+        "stage": "answerer",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "mode": "streaming JSON",
+        "first_content_ms": 792.9,
+        "prompt_tokens": 672,
+        "completion_tokens": 62,
+        "finish_reason": "stop",
+        "latency_ms": 794.1
+      }
+    ],
+    "generation_outcome": "validated and cited",
+    "last_source": "Recipe passages from Mint Raita\n- substitutions",
+    "guardrail": null,
+    "selected_recipe_id": "mint_raita",
+    "selected_recipe_servings": 4,
+    "objectives": [],
+    "tool_calls": [],
+    "external_retrieval": null
+  },
+  {
+    "prompt": "I am allergic to milk.",
+    "answer": "I’ll remember the milk allergy information in this chat. Name a saved recipe and I can check its recorded ingredients. Check product labels and cross-contact.",
+    "route": "conversation",
+    "action": "conversation",
+    "model_calls": [],
+    "generation_outcome": null,
+    "last_source": null,
+    "guardrail": null,
+    "selected_recipe_id": null,
+    "selected_recipe_servings": null,
+    "objectives": [],
+    "tool_calls": [],
+    "external_retrieval": null
+  },
+  {
+    "prompt": "Show me the ingredients in Sweet Lassi.",
+    "answer": "That conflicts with the dietary restriction for this chat. plain yogurt contains milk; milk contains milk; liquid whipping cream contains milk. Check the actual product labels and cross-contact.",
+    "route": "retrieval",
+    "action": "retrieval",
+    "model_calls": [],
+    "generation_outcome": "guardrail blocked",
+    "last_source": null,
+    "guardrail": "deterministic output blocked",
+    "selected_recipe_id": null,
+    "selected_recipe_servings": null,
+    "objectives": [],
+    "tool_calls": [],
+    "external_retrieval": null
+  },
+  {
+    "prompt": "Make Sweet Lassi dairy-free for 6 servings and convert 750 ml to litres.",
+    "answer": "- 750 ml = 0.75 l.",
+    "route": "mcp_tool",
+    "action": "convert_units",
+    "model_calls": [],
+    "generation_outcome": null,
+    "last_source": "The FastMCP convert_units tool converted that amount.",
+    "guardrail": null,
+    "selected_recipe_id": null,
+    "selected_recipe_servings": null,
+    "objectives": [
+      {
+        "objective": "conversion",
+        "arguments": {
+          "amount": 750.0,
+          "from_unit": "ml",
+          "to_unit": "l"
+        },
+        "status": "completed"
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "convert_units",
+        "tool_arguments": {
+          "amount": 750.0,
+          "from_unit": "ml",
+          "to_unit": "l"
+        },
+        "tool_result": {
+          "amount": 750.0,
+          "from_unit": "ml",
+          "to_unit": "l",
+          "converted_amount": 0.75
+        },
+        "tool_latency_ms": 206.2,
+        "component_ms": {
+          "mcp": 206.2
+        },
+        "fallback": null
+      }
+    ],
+    "external_retrieval": null
+  },
+  {
+    "prompt": "How much yogurt is in that?",
+    "answer": "I couldn't confirm a saved recipe for that request. Try naming a saved dish.",
+    "route": "retrieval",
+    "action": "retrieval",
+    "model_calls": [],
+    "generation_outcome": "insufficient evidence",
+    "last_source": "The FastMCP convert_units tool converted that amount.",
+    "guardrail": null,
+    "selected_recipe_id": null,
+    "selected_recipe_servings": null,
+    "objectives": [],
+    "tool_calls": [],
+    "external_retrieval": null
+  },
+  {
+    "prompt": "Find an online recipe for Greek moussaka.",
+    "answer": "- [Moussaka Recipe (How to Make Moussaka the Greek Way)!](https://www.themediterraneandish.com/moussaka-recipe-eggplant-casserole)\n- [Moussaka (Greek Beef and Eggplant Lasagna) - RecipeTin Eats](https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake)\n\nNo complete measured recipe with a verified serving count was available for scaling.",
+    "route": "retrieval",
+    "action": "external_discovery",
+    "model_calls": [],
+    "generation_outcome": "external discovery only",
+    "last_source": null,
+    "guardrail": null,
+    "selected_recipe_id": null,
+    "selected_recipe_servings": null,
+    "objectives": [],
+    "tool_calls": [],
+    "external_retrieval": {
+      "provider": "tavily",
+      "status": "insufficient structure",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 1973.5,
+          "cache_hit": false,
+          "credits": 1
+        },
+        {
+          "provider": "tavily",
+          "operation": "extract",
+          "ms": 532.6,
+          "cache_hit": false,
+          "credits": 1
+        }
+      ],
+      "validation": [
+        {
+          "source": "https://www.themediterraneandish.com/moussaka-recipe-eggplant-casserole",
+          "status": "unverified recipe structure"
+        },
+        {
+          "source": "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake",
+          "status": "unverified recipe structure"
+        }
+      ],
+      "sources": [
+        "https://www.themediterraneandish.com/moussaka-recipe-eggplant-casserole",
+        "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake"
+      ],
+      "fallback": false
+    }
+  },
+  {
+    "check": "warm local retry",
+    "prompt": "Can I replace cumin seeds in Mint Raita?",
+    "answer": "Yes, you can replace cumin seeds with ground cumin by using 1 g of the ground spice and skipping the toasting and grinding steps.",
+    "guardrail": null,
+    "model_calls": [
+      {
+        "stage": "answerer",
+        "provider": "ollama",
+        "model": "qwen3.5:4b-q4_K_M",
+        "mode": "native schema stream",
+        "first_content_ms": 1799.1,
+        "prompt_tokens": 515,
+        "completion_tokens": 47,
+        "load_ms": 5.44,
+        "tokens_per_second": 19.41,
+        "latency_ms": 4220.1
+      }
+    ],
+    "generation_outcome": "validated and cited",
+    "selected_recipe_id": "mint_raita",
+    "selected_recipe_servings": 4,
+    "selected_recipe_ingredients": [
+      {
+        "name": "cumin seeds",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "mint",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "green chili",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 1.5,
+        "unit": "g"
+      },
+      {
+        "name": "lemon juice",
+        "quantity": 7.5,
+        "unit": "ml"
+      },
+      {
+        "name": "plain yogurt",
+        "quantity": 185,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 45,
+        "unit": "ml"
+      }
+    ],
+    "objectives": [],
+    "tool_calls": [],
+    "last_source": "Recipe passages from Mint Raita\n- substitutions"
+  },
+  {
+    "check": "saved allergy",
+    "prompt": "I am allergic to milk.",
+    "answer": "I’ll remember the milk allergy information in this chat. Name a saved recipe and I can check its recorded ingredients. Check product labels and cross-contact.",
+    "guardrail": null,
+    "model_calls": [],
+    "generation_outcome": null,
+    "selected_recipe_id": null,
+    "selected_recipe_servings": null,
+    "selected_recipe_ingredients": null,
+    "objectives": [],
+    "tool_calls": [],
+    "last_source": null
+  },
+  {
+    "check": "blocked dairy recipe",
+    "prompt": "Show me the ingredients in Sweet Lassi.",
+    "answer": "That conflicts with the dietary restriction for this chat. plain yogurt contains milk; milk contains milk; liquid whipping cream contains milk. Check the actual product labels and cross-contact.",
+    "guardrail": "deterministic output blocked",
+    "model_calls": [],
+    "generation_outcome": "guardrail blocked",
+    "selected_recipe_id": null,
+    "selected_recipe_servings": null,
+    "selected_recipe_ingredients": null,
+    "objectives": [],
+    "tool_calls": [],
+    "last_source": null
+  },
+  {
+    "check": "corrected compound request",
+    "prompt": "Make Sweet Lassi dairy-free for 6 servings and convert 750 ml to litres.",
+    "answer": "**Vegan**\n\nSweet Lassi scaled to 6 servings\n- 750 g plain soy cultured base\n- 3/4 cup water\n- 4 1/2 tbsp lemon juice\n- 3/8 cup sugar\n- 3 tsp ground cardamom\n- 3/4 tsp ground cinnamon\n\n**Preparation**\n\n1. Blend the measured ingredients until smooth.\n2. Pour over ice and serve cold.\n\nA separately published soy-based sweet lassi formulation. It contains soy. Verify every product label and cross-contact. [Adaptation source](https://www.food.com/recipe/vegan-sweet-lassi-288331) Check package labels and cross-contact before serving.\n\n**Conversions**\n\n- 750 ml = 0.75 l.",
+    "guardrail": null,
+    "model_calls": [],
+    "generation_outcome": null,
+    "selected_recipe_id": "sweet_lassi",
+    "selected_recipe_servings": 6,
+    "selected_recipe_ingredients": [
+      {
+        "name": "plain soy cultured base",
+        "quantity": 750.0,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 0.75,
+        "unit": "cup"
+      },
+      {
+        "name": "lemon juice",
+        "quantity": 4.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "sugar",
+        "quantity": 0.375,
+        "unit": "cup"
+      },
+      {
+        "name": "ground cardamom",
+        "quantity": 3.0,
+        "unit": "tsp"
+      },
+      {
+        "name": "ground cinnamon",
+        "quantity": 0.75,
+        "unit": "tsp"
+      }
+    ],
+    "objectives": [
+      {
+        "objective": "scale",
+        "status": "completed",
+        "servings": 6
+      },
+      {
+        "objective": "adapt",
+        "status": "completed"
+      },
+      {
+        "objective": "preparation",
+        "status": "completed"
+      },
+      {
+        "objective": "conversion",
+        "arguments": {
+          "amount": 750.0,
+          "from_unit": "ml",
+          "to_unit": "l"
+        },
+        "status": "completed"
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool_name": "scale_recipe",
+        "tool_arguments": {
+          "recipe_id": "sweet_lassi",
+          "target_servings": 6
+        },
+        "tool_result": {
+          "recipe_id": "sweet_lassi",
+          "title": "Sweet Lassi",
+          "servings": 6,
+          "ingredients": [
+            {
+              "name": "plain yogurt",
+              "quantity": 1095.0,
+              "unit": "g"
+            },
+            {
+              "name": "milk",
+              "quantity": 540.0,
+              "unit": "ml"
+            },
+            {
+              "name": "ice cubes",
+              "quantity": 300.0,
+              "unit": "g"
+            },
+            {
+              "name": "sugar",
+              "quantity": 174.0,
+              "unit": "g"
+            },
+            {
+              "name": "liquid whipping cream",
+              "quantity": 135.0,
+              "unit": "ml"
+            }
+          ]
+        },
+        "tool_error": null,
+        "tool_latency_ms": 230.4
+      },
+      {
+        "tool_name": "convert_units",
+        "tool_arguments": {
+          "amount": 750.0,
+          "from_unit": "ml",
+          "to_unit": "l"
+        },
+        "tool_result": {
+          "amount": 750.0,
+          "from_unit": "ml",
+          "to_unit": "l",
+          "converted_amount": 0.75
+        },
+        "tool_latency_ms": 13.7,
+        "component_ms": {
+          "mcp": 13.7
+        },
+        "fallback": null
+      }
+    ],
+    "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Sweet Lassi."
+  },
+  {
+    "check": "confirmed adapted batch",
+    "prompt": "Scale it to 9 servings.",
+    "answer": "**Vegan**\n\nSweet Lassi scaled to 9 servings\n- 1125 g plain soy cultured base\n- 1 1/8 cup water\n- 6 3/4 tbsp lemon juice\n- 0.5625 cup sugar\n- 4 1/2 tsp ground cardamom\n- 1 1/8 tsp ground cinnamon\n\n**Preparation**\n\n1. Blend the measured ingredients until smooth.\n2. Pour over ice and serve cold.\n\nA separately published soy-based sweet lassi formulation. It contains soy. Verify every product label and cross-contact. [Adaptation source](https://www.food.com/recipe/vegan-sweet-lassi-288331) Check package labels and cross-contact before serving.",
+    "guardrail": null,
+    "model_calls": [],
+    "generation_outcome": null,
+    "selected_recipe_id": "sweet_lassi",
+    "selected_recipe_servings": 9,
+    "selected_recipe_ingredients": [
+      {
+        "name": "plain soy cultured base",
+        "quantity": 1125.0,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 1.125,
+        "unit": "cup"
+      },
+      {
+        "name": "lemon juice",
+        "quantity": 6.75,
+        "unit": "tbsp"
+      },
+      {
+        "name": "sugar",
+        "quantity": 0.5625,
+        "unit": "cup"
+      },
+      {
+        "name": "ground cardamom",
+        "quantity": 4.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "ground cinnamon",
+        "quantity": 1.125,
+        "unit": "tsp"
+      }
+    ],
+    "objectives": [
+      {
+        "objective": "scale",
+        "status": "completed",
+        "servings": 9
+      },
+      {
+        "objective": "adapt",
+        "status": "completed"
+      },
+      {
+        "objective": "preparation",
+        "status": "completed"
+      }
+    ],
+    "tool_calls": [],
+    "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Sweet Lassi."
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "captions": [
+    "Safety check \u00b7 NeMo input and output passed",
+    "Ingredient changes at the current serving count",
+    "Tool round trip \u00b7 367.6 ms"
+  ],
+  "status": "passed",
+  "controls": [
+    "NeMo",
+    "chunk strategy",
+    "reranking",
+    "new session after changing controls"
+  ],
+  "transport": "live MCP",
+  "evidence": "Masoor Dal 170 g oil, original/adapted comparison, tool timing"
+}

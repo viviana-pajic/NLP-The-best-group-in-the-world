@@ -146,11 +146,34 @@ A recipe search that can’t confirm a dish prompts you to name a saved recipe b
 
 See [the Windows runbook and technical defense notes](docs/INTEGRATION.md) for the tested commands, graph lifecycle, metric definitions, failure analysis and outstanding review. The corpus contains 45 recipes and the frozen evaluation set contains 18 scenarios.
 
-Start the MCP server with `python -m mcp_server.server` and launch the chat in another terminal with `python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1`. The chat uses GPT-OSS 20B on Groq by default. Local rule mode can demonstrate deterministic routes without a key.
+From the repository root, start the MCP server in one PowerShell terminal and Streamlit in another. Build the index first if `chroma_db/chroma.sqlite3` is missing.
 
-Run `python -m evaluation.benchmark` for the four controlled conditions and `python -m evaluation.agent_cases` for the separate full-graph replay.
+```powershell
+# Once per fresh checkout, after installing dependencies
+.\.venv\Scripts\python -m build_index
+
+# Terminal 1
+.\.venv\Scripts\python -m mcp_server.server
+
+# Terminal 2
+.\.venv\Scripts\python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1
+```
+
+Open [Flavor Chef](http://127.0.0.1:8501). Pick a starter or enter a question. Use **New conversation** and the sidebar history to switch between independent chats in the current Streamlit session. Open the sidebar control to see history on mobile. **Developer mode** reveals per-turn evidence, tool calls, safety checks and model settings. The default language model is GPT-OSS 20B on Groq. Saved recipe operations remain available when the model cannot be configured.
+
+On supported browsers, select the microphone next to the composer, speak, then select **Stop** to put the transcript into the editable draft. **Cancel** discards the capture. Review the draft and send it yourself. Your browser may send audio to its own recognition service. Flavor Chef receives the draft text and stores no audio. Dictation is disabled in strict offline mode. If your browser, microphone permission, or speech service is unavailable, use the same text composer. [Browser speech recognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition)
+
+Run `python -m evaluation.resume_judge --verify-only` to verify the completed four-condition benchmark without paid model calls. Use `python -m evaluation.agent_cases` for a separate full-graph replay. The controlled benchmark must use a fresh output directory for new experiments.
 
 Read [the measured Ragas results and paired deltas](results/controlled/FINDINGS.md) alongside [the corpus and evaluation file inventory](docs/DELIVERY.md).
+
+The [release validation and setup](docs/RELEASE_VALIDATION.md) covers the 10 December changes, live Ollama and Groq comparisons, opt-in external recipe retrieval, and the [QA traceability register](docs/RELEASE_QA_REGISTER.csv). Run `python -m evaluation.preflight` to check the local index, MCP tools, provider configuration and optional extensions.
+
+The [production QA closure](docs/QA_CLOSURE.md) links the original-prompt replay and final traceability register.
+
+The [expanded engineering evidence](docs/EXPANDED_ENGINEERING.md) covers dynamic discovery, dietary variants, local-model profiles and the independent source review.
+
+See [Tavily setup and live validation](docs/TAVILY_INTEGRATION.md) for trusted external recipe discovery, source validation and confirmed-recipe scaling.
 
 ## GenAI disclosure
 

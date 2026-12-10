@@ -66,13 +66,23 @@ class SessionTests(unittest.TestCase):
     def test_streamlit_rerun_and_reset(self):
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=45).run()
-        app.toggle[0].set_value(True).run()
+        self.assertFalse(app.selectbox)
+        app.toggle(key="developer_mode").set_value(True).run()
+        app.toggle(key="control_local").set_value(True).run()
+        app.chat_input[0].set_value("I’m allergic to milk.").run()
         app.chat_input[0].set_value("Thanks").run()
         self.assertFalse(app.exception)
-        self.assertEqual(len(app.session_state["chat"].turns), 1)
+        self.assertEqual(len(app.session_state["chat"].turns), 2)
         self.assertTrue(any("Inspect this turn" == e.label for e in app.expander))
+        original = app.session_state["chat"]
+        app.toggle(key="developer_mode").set_value(False).run()
+        self.assertFalse(app.expander)
         next(button for button in app.button if button.label == "New conversation").click().run()
         self.assertEqual(app.session_state["chat"].turns, [])
+        self.assertNotEqual(app.session_state["chat"].config, original.config)
+        next(button for button in app.button if button.label == "I’m allergic to milk.").click().run()
+        self.assertIs(app.session_state["chat"], original)
+        self.assertEqual(original.graph.get_state(original.config).values["allergies"], ["milk"])
 
 
 class FailureAndEvidenceTests(unittest.IsolatedAsyncioTestCase):
@@ -121,6 +131,15 @@ class FailureAndEvidenceTests(unittest.IsolatedAsyncioTestCase):
             direct = await run_turn(graph, "What goes into Chapati?", config)
             self.assertEqual(direct["generation_chunks"], [])
             answerer.assert_awaited_once()
+
+    async def test_string_null_answer_uses_the_saved_substitution(self):
+        hit = {"recipe_id": "mint_raita", "text": "cumin", "section": "substitutions", "title": "Mint Raita"}
+        graph = build_graph(answerer=AsyncMock(return_value=RecipeAnswer(answer="null", source_ids=[1])))
+        with patch("agent.graph.retrieve", return_value=[hit]):
+            result = await run_turn(graph, "Can I replace cumin seeds in Mint Raita?",
+                                    {"configurable": {"thread_id": "null-answer"}})
+        self.assertIn("1 g ground cumin", result["answer"])
+        self.assertEqual(result["generation_outcome"], "saved substitution fallback")
 
     async def test_router_error_is_scoped_to_failed_turn(self):
         graph = build_graph(router=AsyncMock(side_effect=TimeoutError()))

@@ -10,16 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agent.model_config import LIGHT_ROUTER, ModelSpec, default_specs
+from agent.model_config import LIGHT_ROUTER, ModelSpec
 from agent.routing import GROQ_MODEL
+from app import dictation
+from app.presentation import render_turn
 from app.session import ChatSession
+from extensions.nemo_adapter import nemo_available
 from flavor_data.neo4j_graph import graph_configured
-
-
-def reset():
-    session = st.session_state.pop("chat", None)
-    if session:
-        session.close()
+from mcp_server.scaling import scale_recipe
 
 
 @st.cache_data
@@ -69,6 +67,17 @@ def inspector(result):
             st.caption(" · ".join(f"{name.title()} {ms:,.1f} ms" for name, ms in components.items()))
         if result.get("selected_recipe_title"):
             st.write(f"Batch · {result['selected_recipe_title']} · {result['selected_recipe_servings']:g} servings")
+        if result.get("selected_recipe_adaptation") and not result.get("unresolved_recipe"):
+            canonical = scale_recipe(result["selected_recipe_id"], result["selected_recipe_servings"])
+            original = {(row["name"], row["unit"]): row["quantity"] for row in canonical["ingredients"]}
+            adapted = {(row["name"], row["unit"]): row["quantity"] for row in result["selected_recipe_ingredients"]}
+            differences = [{"Ingredient": name, "Original": f"{original[name, unit]:g} {unit}" if (name, unit) in original else "—",
+                            "Adapted": f"{adapted[name, unit]:g} {unit}" if (name, unit) in adapted else "—"}
+                           for name, unit in sorted(original.keys() | adapted.keys())
+                           if original.get((name, unit)) != adapted.get((name, unit))]
+            if differences:
+                st.caption("Ingredient changes at the current serving count")
+                st.table(differences)
         if result.get("pending_request"):
             st.write("Awaiting · " + result["pending_request"]["detail"])
         if error := result.get("model_error"):
@@ -77,113 +86,212 @@ def inspector(result):
                 st.info("Groq's rate limit was reached. Wait before retrying this question.")
             elif error["status"] in (401, 403):
                 st.info("Check the Groq credential and its access to the configured model.")
+        if objectives := result.get("objectives"):
+            st.write("Objectives")
+            for item in objectives:
+                st.text(f"{item['objective']} · {item['status']}")
+        if result["action"] == "discover_recipes":
+            st.caption("Catalog filters")
+            st.json(result.get("catalog_filters") or {}, expanded=False)
+        if evidence := result.get("evidence_check"):
+            st.write("Evidence checks")
+            st.json(evidence, expanded=False)
+        if record := result.get("external_retrieval"):
+            provider = record.get("provider") or "unavailable"
+            st.caption(f"External provider · {provider} · {record['status']}")
+            for attempt in record.get("attempts", []):
+                if attempt.get("ms") is not None:
+                    suffix = " (cached)" if attempt.get("cache_hit") else ""
+                    credits = attempt.get("credits")
+                    cost = f" · {credits:g} credits" if credits is not None else ""
+                    st.caption(f"{attempt['provider']} {attempt['operation']} · {attempt['ms']:g} ms{suffix}{cost}")
+                elif attempt.get("error"):
+                    st.caption(f"{attempt['provider']} {attempt['operation']} · {attempt['error']}")
+            if sources := record.get("sources"):
+                st.json(sources, expanded=False)
+            if fallback := record.get("fallback"):
+                st.caption(f"Fallback · {fallback if isinstance(fallback, str) else provider}")
         passages = result.get("generation_chunks", [])
+        if result["action"] == "culinary_knowledge":
+            for passage in passages:
+                st.caption("Local reference" if passage["section"] != "Web search excerpt" else "External search evidence")
+                st.markdown(f"[{passage['title']}]({passage['source']})")
+                st.text(passage["text"])
         for i, hit in enumerate(result["retrieved_chunks"], 1):
             st.markdown(f"**{i}. {hit['title']}** · {hit['section']}")
             stage = "cross-encoder" if hit.get("reranked") else "vector"
             st.caption(f"{hit['strategy']} · {stage} score {hit['score']:.3f} · "
                        + ("supplied to generator" if hit in passages else "retrieved only"))
             st.text(hit["text"])
-        if result.get("tool_name"):
-            st.write("MCP tool · " + result["tool_name"])
+        tool_calls = result.get("tool_calls") or ([result] if result.get("tool_name") else [])
+        for tool in tool_calls:
+            st.write("MCP tool · " + tool["tool_name"])
+            if tool.get("tool_latency_ms") is not None:
+                st.caption(f"Tool round trip · {tool['tool_latency_ms']:,.1f} ms")
             st.caption("Arguments")
-            st.json(result["tool_arguments"])
-            if result["tool_result"] is not None:
-                if result["tool_name"] == "scale_recipe" and result.get("selected_recipe_adaptation"):
-                    st.caption("The tool scaled the original recipe. The chat shows the dairy-free adaptation.")
+            st.json(tool["tool_arguments"], expanded=False)
+            if tool["tool_result"] is not None:
+                if tool["tool_name"] == "scale_recipe" and result.get("selected_recipe_adaptation"):
+                    st.caption("The tool scaled the original recipe. The chat shows the adaptation.")
                 st.caption("Result")
-                st.json(result["tool_result"], expanded=False)
-            elif result.get("generation_outcome") != "guardrail blocked":
-                st.warning("Tool unavailable. Start the server with python -m mcp_server.server and retry.")
+                st.json(tool["tool_result"], expanded=False)
+            if tool.get("tool_error"):
+                st.caption(f"Tool status · {tool['tool_error']}")
+            if tool.get("fallback"):
+                st.caption(f"Fallback · {tool['fallback']}")
 
 
-st.set_page_config(page_title="Flavor Chef", page_icon="🥣", layout="centered")
-st.markdown("<style>h1 {font-family:Georgia,serif;color:#874a2e;letter-spacing:-.04em} "
-            "[data-testid=stChatMessage]{border-radius:1rem}</style>", unsafe_allow_html=True)
-st.title("Flavor Chef")
+
+def new_chat():
+    st.session_state.pop("chat", None)
+
+
+def update_settings():
+    settings = st.session_state.settings
+    for key in settings:
+        if f"control_{key}" in st.session_state:
+            settings[key] = st.session_state[f"control_{key}"]
+    new_chat()
+
+
+def restore_chat(thread):
+    st.session_state.chat = st.session_state.history[thread]
+
+
+def control(widget, label, name, **options):
+    return widget(label, key=f"control_{name}", on_change=update_settings, **options)
+
+
+def assistant_message(result, developer):
+    with st.chat_message("assistant", avatar=":material/skillet:"):
+        publisher = None
+        if (not result.get("unresolved_recipe") and result["action"] != "culinary_knowledge"
+                and result.get("generation_outcome") != "guardrail blocked") and (
+            result["route"] == "retrieval" or (result.get("tool_name") == "scale_recipe" and result.get("tool_result"))
+        ):
+            publisher = publisher_links().get(result.get("selected_recipe_id"))
+        render_turn(result, publisher)
+        if developer:
+            inspector(result)
+
+
+st.set_page_config(page_title="Flavor Chef", page_icon="🥣", layout="centered", initial_sidebar_state="auto")
+st.html(f"<style>{(ROOT / 'app' / 'flavor_ui.css').read_text(encoding='utf-8')}</style>")
+offline = getenv("FLAVOR_OFFLINE", "").casefold() in {"1", "true"}
+providers = ("Ollama",) if offline else ("Groq", "Ollama", "Custom")
+st.session_state.setdefault("history", {})
+settings = st.session_state.setdefault("settings", {
+    "provider": providers[0], "local": False, "router": f"groq:{LIGHT_ROUTER}",
+    "answerer": f"groq:{GROQ_MODEL}", "nemo": False, "strategy": "section", "rerank": False,
+})
 with st.sidebar:
-    st.header("Your kitchen")
-    offline = getenv("FLAVOR_OFFLINE", "").casefold() in {"1", "true"}
-    provider = st.selectbox("Model provider", ("Ollama",) if offline else ("Groq", "Ollama", "Custom"), on_change=reset)
-    local = st.toggle("Local rule mode", key="local_mode", on_change=reset,
-                      help="Runs deterministic routes and tools. Grounded AI answers require Groq.")
-    specs_input = None
-    if local:
-        st.caption("Deterministic routes · no language model")
-    elif provider == "Custom":
-        specs_input = (
-            st.text_input("Router", f"groq:{LIGHT_ROUTER}", on_change=reset),
-            st.text_input("Answerer", f"groq:{GROQ_MODEL}", on_change=reset),
-        )
-    elif offline:
-        st.caption("Offline model mode · Ollama on loopback")
-    use_nemo = st.checkbox("NeMo safety rails", disabled=local or provider != "Groq", on_change=reset)
-    with st.expander("Retrieval settings"):
-        strategy = st.selectbox("Chunking", ("section", "fixed"), on_change=reset)
-        rerank = st.checkbox("Cross-encoder reranking", on_change=reset)
-        st.caption("Changes start a new conversation and apply to recipe search.")
-    st.button("New conversation", on_click=reset)
-    st.caption("For pantry search, scaling and conversions, run the local MCP server.")
-    st.caption("Neo4j configured" if graph_configured() else "Neo4j is optional and is currently unconfigured.")
+    st.markdown("## :material/skillet: Flavor Chef")
+    st.button("New conversation", icon=":material/add:", on_click=new_chat, width="stretch", type="primary")
+    active = st.session_state.get("chat")
+    if st.session_state.history:
+        st.caption("Conversations in this session")
+        for thread, saved in reversed(st.session_state.history.items()):
+            label = " ".join(saved.turns[0][0].split())
+            st.button(label[:40] + ("…" if len(label) > 40 else ""), key=f"history_{thread}",
+                      icon=":material/chat:" if saved is not active else ":material/chat_bubble:",
+                      on_click=restore_chat, args=(thread,), width="stretch", help=label)
+    st.divider()
+    developer = st.toggle("Developer mode", key="developer_mode", help="Inspect evidence, tools, models and safety checks.")
+    if developer:
+        control(st.selectbox, "Model provider", "provider", options=providers, index=providers.index(settings["provider"]))
+        control(st.toggle, "Local rule mode", "local", value=settings["local"],
+                help="Runs saved recipes and tools without a language model.")
+        if settings["provider"] == "Custom" and not settings["local"]:
+            control(st.text_input, "Router", "router", value=settings["router"])
+            control(st.text_input, "Answerer", "answerer", value=settings["answerer"])
+        has_nemo = nemo_available()
+        control(st.checkbox, "NeMo safety rails", "nemo", disabled=not has_nemo, value=settings["nemo"])
+        if not has_nemo:
+            st.caption("NeMo unavailable. Baseline culinary safety checks are active.")
+        st.caption("Offline" if offline else "Online · external recipes " +
+                   ("enabled" if getenv("FLAVOR_EXTERNAL_RECIPES") == "1" else "disabled"))
+        st.caption("Neo4j configured" if graph_configured() else "Neo4j unconfigured")
+        with st.expander("Retrieval settings"):
+            control(st.selectbox, "Chunking", "strategy", options=("section", "fixed"),
+                    index=int(settings["strategy"] == "fixed"))
+            control(st.checkbox, "Cross-encoder reranking", "rerank", value=settings["rerank"])
+            st.caption("Settings changes start a new conversation.")
+
 if "chat" not in st.session_state:
+    options = dict(strategy=settings["strategy"], rerank=settings["rerank"], use_nemo=settings["nemo"])
     try:
-        specs = tuple(ModelSpec.parse(s) for s in specs_input) if specs_input and not local else None
-        st.session_state.chat = ChatSession(local=local, strategy=strategy, rerank=rerank, provider=provider,
-                                            use_nemo=use_nemo, specs=specs)
-    except (ValueError, ImportError) as exc:
-        if use_nemo:
-            st.warning(f"NeMo setup unavailable ({type(exc).__name__}). Check the optional dependency or disable the rails.")
-        st.info("Check the selected provider settings, or choose Local rule mode in the sidebar.")
-        st.stop()
+        specs = tuple(ModelSpec.parse(settings[key]) for key in ("router", "answerer")) if (
+            settings["provider"] == "Custom" and not settings["local"]) else None
+        session = ChatSession(local=settings["local"], provider=settings["provider"], specs=specs, **options)
+    except (ValueError, ImportError, RuntimeError) as exc:
+        session = ChatSession(local=True, **options)
+        session.model_setup_issue = type(exc).__name__
+    st.session_state.chat = session
 session = st.session_state.chat
-if not local:
-    for role, spec in zip(("Router", "Answerer"), session.model_specs):
+if developer:
+    for role, spec in zip(("Router", "Answerer"), getattr(session, "model_specs", ())):
         st.sidebar.caption(f"{role} · {spec}")
+    if session.nemo_error:
+        st.sidebar.caption(f"NeMo setup · {session.nemo_error}. Baseline checks active.")
+    if issue := getattr(session, "model_setup_issue", None):
+        st.sidebar.caption(f"Model setup · {issue}")
+    if session.turns and (title := session.turns[-1][1].get("selected_recipe_title")):
+        last = session.turns[-1][1]
+        label = "Last confirmed batch" if last.get("unresolved_recipe") else "Current batch"
+        st.sidebar.caption(f"{label} · {title} · {last['selected_recipe_servings']:g} servings")
+if getattr(session, "model_setup_issue", None):
+    st.info("Saved recipes and tools are available. The language model is unavailable.")
 if not (ROOT / "chroma_db" / "chroma.sqlite3").exists():
     st.warning("Recipe search needs a local index. Run python build_index.py in the project folder.")
-if session.turns and session.turns[-1][1].get("selected_recipe_title"):
-    last = session.turns[-1][1]
-    st.sidebar.write(f"Current batch · {last['selected_recipe_title']} · {last['selected_recipe_servings']:g} servings")
 
 example = None
 if not session.turns:
-    st.write("Find a dish, adapt a recipe or scale the ingredients for your table.")
-    for label, query in [
-        ("List all recipes", "List all the recipes you have."),
-        ("Cook from my pantry", "What can I cook in 25 minutes with tomatoes, cucumber, onion and lemon?"),
-        ("Scale a recipe", "Scale Chapati to 10 servings."),
-        ("Plan a flour substitution", "Substitution plan for atta flour in Chapati"),
-        ("Convert a measure", "Convert 750 ml to liters."),
-    ]:
-        if st.button(label):
-            example = query
-    if graph_configured() and st.button("Explore substitution evidence"):
+    st.html('<div class="flavor-hero"><div class="flavor-icon" aria-hidden="true">♨</div>'
+            '<p class="flavor-name">Flavor Chef</p><h1>What are we cooking today?</h1>'
+            '<p>Find a recipe, use what you have, or cook with more confidence.</p></div>')
+    with st.container(key="starters"):
+        for pair in (
+            (("Cook from my pantry", "What can I cook in 25 minutes with tomatoes, cucumber, onion and lemon?", "kitchen"),
+             ("Find a recipe", "Show me the ingredients and steps for Chicken Karahi.", "menu_book")),
+            (("Adapt a dish", "How can I make Sweet Lassi dairy-free?", "eco"),
+             ("Learn a cooking skill", "When should I use baking soda instead of baking powder?", "school")),
+            (("List all recipes", "List all the recipes you have.", "list_alt"),
+             ("Scale a recipe", "Scale Chapati to 10 servings.", "scale")),
+        ):
+            for column, (label, query, icon) in zip(st.columns(2), pair):
+                if column.button(label, icon=f":material/{icon}:", width="stretch"):
+                    example = query
+    if developer and graph_configured() and st.button("Explore substitution evidence"):
         example = "Graph substitutions for Chapati"
 
 for question, result in session.turns:
-    st.chat_message("user").write(question)
-    with st.chat_message("assistant"):
-        st.write(result["answer"])
-        if result.get("generation_outcome") == "saved substitution fallback":
-            st.caption("Saved substitution evidence")
-        if not result.get("unresolved_recipe") and (
-            result["route"] == "retrieval" or (result.get("tool_name") == "scale_recipe" and result.get("tool_result"))
-        ):
-            if url := publisher_links().get(result.get("selected_recipe_id")):
-                st.markdown(f"[Adapted recipe source]({url})")
-        inspector(result)
+    st.chat_message("user").markdown(question)
+    assistant_message(result, developer)
 
-question = st.chat_input("Ask about a dish, ingredient or serving size", max_chars=4000) or example
+thread = session.config["configurable"]["thread_id"]
+composer_key = f"flavor_composer_{thread}"
+composer_options = dict(key=composer_key, max_chars=dictation.MAX_DRAFT_CHARS)
+placeholder = "Ask about a recipe, ingredient or serving size"
+if not offline and dictation.available():
+    with st.bottom:
+        dictation.render(thread, composer_key)
+        question = st.chat_input(placeholder, **composer_options)
+else:
+    question = st.chat_input(placeholder, **composer_options)
+question = question or example
 if question:
     if not question.strip():
         st.info("Enter a cooking question.")
     else:
-        st.chat_message("user").write(question)
+        st.chat_message("user").markdown(question)
         try:
             with st.status("Reading your request…", expanded=False) as status:
                 session.ask(question, on_progress=lambda label: status.update(label=label))
-                status.update(label="Turn complete", state="complete")
+                status.update(label="Ready", state="complete")
         except Exception as exc:
-            st.error(f"The turn could not finish ({type(exc).__name__}). Check the index, MCP server and Groq connection, then retry.")
+            st.error("I couldn’t finish that request. Please try again.")
+            if developer:
+                st.caption(type(exc).__name__)
         else:
+            st.session_state.history[session.config["configurable"]["thread_id"]] = session
             st.rerun()

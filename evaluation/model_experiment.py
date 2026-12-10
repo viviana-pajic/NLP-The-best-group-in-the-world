@@ -2,9 +2,11 @@
 import argparse
 import asyncio
 import hashlib
+import ipaddress
 import platform
 import re
 import subprocess
+import sys
 from os import getenv
 from pathlib import Path
 from statistics import median
@@ -51,6 +53,23 @@ def hardware():
         ram = None
     return {"os": platform.platform(), "python": platform.python_version(),
             "processor": platform.processor(), "system_ram_gib": ram, "nvidia_gpu_name_vram_mib_driver": gpu}
+
+
+def loopback_socket_guard(event, arguments):
+    """Block outbound Python sockets and DNS lookups during an offline CLI run."""
+    if event not in {"socket.connect", "socket.getaddrinfo"}:
+        return
+    address = arguments[1] if event == "socket.connect" else arguments[0]
+    if isinstance(address, tuple):
+        address = address[0]
+    if address in ("localhost", None):
+        return
+    try:
+        allowed = ipaddress.ip_address(address).is_loopback
+    except (ValueError, TypeError):
+        allowed = False
+    if not allowed:
+        raise PermissionError("Blocked a non-loopback socket or DNS lookup in the local benchmark.")
 
 
 def score(case, turn):
@@ -164,8 +183,11 @@ if __name__ == "__main__":
     parser.add_argument("--case-id", action="append", help="Retain identified cases from the selected set.")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--mcp-url", default=getenv("FLAVOR_MCP_URL", DEFAULT_MCP_URL))
+    parser.add_argument("--loopback-only", action="store_true", help="Block Python network egress except loopback.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("--repeats must be at least one")
+    if args.loopback_only:
+        sys.addaudithook(loopback_socket_guard)
     asyncio.run(run(args))

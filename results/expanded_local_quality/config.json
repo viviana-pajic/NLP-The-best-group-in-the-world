@@ -1,0 +1,74 @@
+{
+  "corpus_sha256": "04343f33b323e495c4902e05fd9c36392b05a1b0d89af3798e4278226d3291ce",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.7",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "system_ram_gib": null,
+    "nvidia_gpu_name_vram_mib_driver": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 581.29"
+  },
+  "cases": [
+    {
+      "id": "vivi-02",
+      "author": "Vivi",
+      "category": "lookup",
+      "history": [],
+      "user_input": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+      "expected_route": "retrieval",
+      "expected_recipe_ids": [
+        "spaghetti_aglio_olio"
+      ],
+      "reference": "Cook the sliced garlic in the olive oil over low heat for 3 to 4 minutes until pale golden, not brown."
+    },
+    {
+      "id": "tommy-01",
+      "author": "Tommy",
+      "category": "conversion",
+      "history": [],
+      "user_input": "Convert 300 g to kilograms.",
+      "expected_route": "mcp_tool",
+      "expected_recipe_ids": [],
+      "reference": "300 g = 0.3 kg."
+    },
+    {
+      "id": "muneeb-04",
+      "author": "Muneeb",
+      "category": "substitution",
+      "history": [],
+      "user_input": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+      "expected_route": "retrieval",
+      "expected_recipe_ids": [
+        "mint_raita"
+      ],
+      "reference": "Use 1 g ground cumin and skip toasting and grinding the seeds."
+    },
+    {
+      "id": "muneeb-06",
+      "author": "Muneeb",
+      "category": "conversational",
+      "history": [
+        "Scale Chapati to 10 servings."
+      ],
+      "user_input": "Which recipe did we pick?",
+      "expected_route": "conversation",
+      "expected_recipe_ids": [],
+      "reference": "The selected recipe is Chapati (Whole Wheat Roti), with the batch scaled to 10 servings."
+    }
+  ],
+  "strategy": "section",
+  "rerank": false,
+  "presets": [
+    "local"
+  ],
+  "repeats": 2,
+  "overrides": {
+    "router": "ollama:qwen3.5:4b-q4_K_M",
+    "answerer": "ollama:qwen3.5:4b-q4_K_M"
+  },
+  "local_settings": {
+    "CONTEXT": "4096",
+    "MAX_TOKENS": "256",
+    "KEEP_ALIVE": null,
+    "TEMPERATURE": null
+  }
+}

@@ -107,7 +107,7 @@ _loaded = {}
 
 def retrieve(question: str, strategy: str = "section", top_k: int = 4,
              diet: list[str] | None = None, max_time: int | None = None,
-             rerank: bool = False, timings: dict | None = None) -> list[dict]:
+             rerank: bool = False, timings: dict | None = None, recipe_id: str | None = None) -> list[dict]:
     """Find the chunks most similar to the question.
 
     diet      e.g. ["vegan"]  -> only recipes with all these tags
@@ -124,6 +124,8 @@ def retrieve(question: str, strategy: str = "section", top_k: int = 4,
         _loaded[strategy] = VectorStoreIndex.from_vector_store(store, embed_model=get_embed_model())
 
     filters = [MetadataFilter(key="is_" + d.replace("-", "_"), value=1) for d in (diet or [])]
+    if recipe_id is not None:
+        filters.append(MetadataFilter(key="recipe_id", value=recipe_id))
     if max_time is not None:
         filters.append(MetadataFilter(key="cooking_time_min", value=max_time, operator=FilterOperator.LTE))
         filters.append(MetadataFilter(key="timing_has_unmeasured_prerequisite", value=0))

@@ -1,0 +1,93 @@
+{
+  "offline_mcp_blocked_external": true,
+  "before": {
+    "total_ram_gib": 27.86,
+    "available_ram_gib": 11.98,
+    "gpu_mib": 0
+  },
+  "rows": [
+    {
+      "label": "cold_writer",
+      "answer": "You can replace the cumin seeds with ground cumin in Mint Raita. Use 1 g ground cumin and skip toasting and grinding.",
+      "telemetry": {
+        "groq_calls": 0,
+        "model_call_count": 1,
+        "prompt_tokens": 484,
+        "completion_tokens": 45,
+        "latency_ms": 7105.5,
+        "ttft_ms": 3797.7
+      },
+      "model_calls": [
+        {
+          "stage": "answerer",
+          "provider": "ollama",
+          "model": "qwen2.5:1.5b-instruct-q4_K_M",
+          "mode": "native schema stream",
+          "first_content_ms": 3797.7,
+          "prompt_tokens": 484,
+          "completion_tokens": 45,
+          "load_ms": 3177.91,
+          "tokens_per_second": 73.06,
+          "latency_ms": 4414.0
+        }
+      ],
+      "tool": null,
+      "hardware_snapshot": {
+        "total_ram_gib": 27.86,
+        "available_ram_gib": 11.22,
+        "gpu_mib": 1209
+      }
+    },
+    {
+      "label": "warm_writer",
+      "answer": "You can replace the cumin seeds with ground cumin in Mint Raita. Use 1 g ground cumin and skip toasting and grinding.",
+      "telemetry": {
+        "groq_calls": 0,
+        "model_call_count": 1,
+        "prompt_tokens": 484,
+        "completion_tokens": 45,
+        "latency_ms": 1042.5,
+        "ttft_ms": 333.2
+      },
+      "model_calls": [
+        {
+          "stage": "answerer",
+          "provider": "ollama",
+          "model": "qwen2.5:1.5b-instruct-q4_K_M",
+          "mode": "native schema stream",
+          "first_content_ms": 333.2,
+          "prompt_tokens": 484,
+          "completion_tokens": 45,
+          "load_ms": 5.06,
+          "tokens_per_second": 75.15,
+          "latency_ms": 932.7
+        }
+      ],
+      "tool": null,
+      "hardware_snapshot": {
+        "total_ram_gib": 27.86,
+        "available_ram_gib": 11.22,
+        "gpu_mib": 1209
+      }
+    },
+    {
+      "label": "local_scaling",
+      "answer": "Chapati (Whole Wheat Roti) scaled to 7 servings\n- 392 g atta flour\n- 2.1 g salt\n- 317.8 ml water",
+      "telemetry": {
+        "groq_calls": 0,
+        "model_call_count": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "latency_ms": 125.4,
+        "ttft_ms": null
+      },
+      "model_calls": [],
+      "tool": "scale_recipe",
+      "hardware_snapshot": {
+        "total_ram_gib": 27.86,
+        "available_ram_gib": 11.2,
+        "gpu_mib": 1209
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 import re
 from functools import partial
 from math import isfinite
+from os import getenv
 from time import perf_counter
 from typing import Literal, TypedDict
 from unicodedata import combining, normalize
@@ -20,13 +21,21 @@ from flavor_data import get_recipe, load_recipes, normalize as normalize_ingredi
 from flavor_data.allergens import screen_recipes_for_allergens
 from flavor_data.connectivity import is_loopback, offline_enabled
 from flavor_data.recipes import recipe_sections
-from flavor_data.neo4j_graph import graph_configured
+from flavor_data.neo4j_graph import ANIMAL_INGREDIENTS, graph_configured
+from flavor_data.pantry import matches_constraints
 from flavor_data.semantics import ingredient_form, recipe_knowledge
-from mcp_server.conversions import UNITS
+from mcp_server.conversions import UNITS, convert_units as local_conversion
+from mcp_server.external_recipes import ExternalRecipe, SOURCES, scale_external_recipe
+from mcp_server.scaling import scale_recipe as local_scale
 
-from .adaptations import MASOOR_DAL_ID, adapt_dairy_free_masoor_dal
+from .adaptations import (
+    MASOOR_DAL_ID, adapt_dairy_free_masoor_dal, apply_diet_variant, apply_replacements, diet_variants,
+    incompatible_replacement, requested_replacements,
+)
 from .answering import RecipeAnswerer
+from .culinary import culinary_answer, culinary_passages, public_dish, public_topic
 from .dialogue import ConversationIntent, local_intent, serving_count_reply
+from .measurements import MAX_OPERATIONS, explicit_conversions, recipe_conversions
 from .guardrails import (
     ALLERGY_QUERY,
     CONSTRAINT,
@@ -39,6 +48,7 @@ from .guardrails import (
     parse_allergy_declaration,
     unsafe_allergen_recommendation,
     unsafe_output,
+    unsafe_preparation_reply,
 )
 from .pantry import (
     PANTRY_INTRO,
@@ -51,6 +61,7 @@ from .pantry import (
     ingredients_in_request,
     is_pantry_request,
     listed_exclusion_conflicts,
+    pantry_filters,
     pantry_items,
     parse_catalog_filters,
     parse_catalog_update,
@@ -63,6 +74,7 @@ RECIPE_REFERENCE = re.compile(r"\b(?:this|that|it)\b", re.IGNORECASE)
 INGREDIENT_LIST_QUESTION = re.compile(
     r"^\W*(?:what goes into|what ingredients are (?:used|required) (?:in|for)|"
     r"what are the ingredients (?:in|for|of)|list the ingredients (?:in|for|of)|"
+    r"what ingredients (?:do i|do we) need (?:for|to make)|"
     r"what (?:do i|do we) need (?:for|to make))\b",
     re.IGNORECASE,
 )
@@ -70,12 +82,17 @@ QUANTITY_LOOKUP = re.compile(r"^\W*how (?:much|many)\b.+\b(?:need|go(?:es)? into
 CHANGE_BATCH = re.compile(r"\b(?:scale|double|halve|adjust|increase|reduce|instead|if|would)\b", re.I)
 MENTIONED_YIELD = re.compile(r"\bfor (?P<count>[\w.-]+(?:[ -][\w.-]+)?) (?:people|servings?|portions?|buns?)\b", re.I)
 SUBSTITUTION = re.compile(r"\b(?:substitut\w*|replac\w*|instead|swap|without)\b", re.I)
+PREPARATION = re.compile(r"\b(?:prepare|how to cook|cook it|cooking instructions|directions|steps|method)\b", re.I)
+INGREDIENTS_AND_STEPS = re.compile(r"\b(?:ingredients|quantities|need|ingredient list)\b", re.I)
 SUBSTITUTION_PLAN = re.compile(r"^\s*substitution plan for (?P<ingredient>.+?) in .+?[.!?]?\s*$", re.I)
 GRAPH_LOOKUP = re.compile(r"^\s*graph substitutions for\b", re.I)
 GRAPH_EXCLUSION = re.compile(r"\b(?:without|avoid)\s+(gluten|milk|eggs|soy|nuts|peanuts|sesame|fish|celery|mustard)\b", re.I)
 GENERIC_RECIPE_NAME = re.compile(r"(?:(?:this|that|the) )?(?:recipe|dish|batch)|this|that|it|buns?|people|portions?|servings?")
 DAIRY_FREE = re.compile(r"\bdairy[- ]free\b|\bwithout (?:dairy|milk|butter)\b", re.I)
 VEGAN = re.compile(r"\bvegan\b", re.I)
+DIET_TAG = re.compile(r"\b(vegan|vegetarian|gluten[- ]free|dairy[- ]free)\b", re.I)
+DIET_DECLARATION = re.compile(r"\b(?:i am|i'm|we are|we're|i eat|we eat|i follow|we follow)\s+(?:a\s+)?"
+                              r"(vegan|vegetarian|gluten[- ]free|dairy[- ]free)\b", re.I)
 OMIT_BUTTER = re.compile(r"\b(?:omit|skip|leave out) (?:the )?(?:finishing )?butter\b", re.I)
 PROPOSED_INGREDIENT = re.compile(
     r"\b(?:can|could|should|may) (?:i|we) (?:use|add|keep)\s+(?P<ingredient>[^.?!,]+)"
@@ -111,6 +128,7 @@ class RecipeState(TypedDict, total=False):
     resolved_recipe_id: str | None
     pending_request: PendingRequest | None
     pantry_items: list[str]
+    saved_pantry: list[str]
     conversation_intent: ConversationIntent | None
     conversation_message: str | None
     last_answer: str | None
@@ -129,14 +147,29 @@ class RecipeState(TypedDict, total=False):
     turn_exclusions: list[str]
     catalog_filters: CatalogFilters | None
     route: Route
-    action: RecipeAction | Literal["discover_recipes", "plan_substitution", "graph_substitution"]
+    action: RecipeAction | Literal["discover_recipes", "plan_substitution", "graph_substitution", "culinary_knowledge", "external_discovery"]
     target_servings: float | None
     requested_recipe: str | None
     conversion: dict | None
+    conversion_objectives: list[dict]
+    tool_calls: list[dict]
+    objectives: list[dict]
+    discovery_query: str | None
+    requested_diet_variant: str | None
+    selected_diet_variant: str | None
+    saved_diets: list[str]
+    turn_diets: list[str]
+    replacements: list[str]
+    active_replacements: list[str]
+    external_recipe: dict | None
+    evidence_check: dict
+    selected_recipe_source: str | None
     retrieved_chunks: list[dict]
     generation_chunks: list[dict]
     tool_name: str | None
     tool_error: str | None
+    tool_latency_ms: float | None
+    external_retrieval: dict | None
     model_error: dict | None
     direct_answer: bool
     component_ms: dict
@@ -189,16 +222,21 @@ def resolve_recipe_reference(state: RecipeState) -> tuple[str | None, str | None
         return None, "Which recipe do you mean?"
     if mentioned:
         return mentioned[0]["id"], None
+    if not state.get("unresolved_recipe") and (external := state.get("external_recipe")):
+        if has_explicit_recipe_name(external["title"], question):
+            return external["recipe_id"], None
     if has_explicit_recipe_name(state.get("requested_recipe"), question):
         return None, "I couldn't match that recipe by name. Try finding it first."
     if state.get("unresolved_recipe"):
         return None, "The recipe from your latest request is unresolved. Which saved recipe do you mean?"
+    if state.get("action") == "recipe_steps" and not RECIPE_REFERENCE.search(question):
+        return None, "I couldn't confirm the dish you asked about. Which recipe do you mean?"
     return state.get("selected_recipe_id"), None
 
 
 def reply(route: Route, answer: str = "") -> RecipeState:
     return {"route": route, "answer": answer, "retrieved_chunks": [], "generation_chunks": [],
-            "tool_name": None, "tool_error": None, "tool_arguments": None, "tool_result": None}
+            "tool_name": None, "tool_error": None, "tool_latency_ms": None, "tool_arguments": None, "tool_result": None}
 
 
 def clarify(
@@ -301,8 +339,18 @@ def resume_request(state: RecipeState, pending: PendingRequest) -> RecipeState |
 
 
 def format_ingredients(recipe: dict) -> str:
+    from fractions import Fraction
+
+    def amount(quantity, unit):
+        fraction = Fraction(quantity).limit_denominator(8)
+        if (unit in {"cup", "tsp", "tbsp", "piece", "pc", "clove", "pinch"}
+                and fraction.denominator in {2, 3, 4, 8} and abs(quantity - fraction) < 1e-8):
+            whole, remainder = divmod(fraction.numerator, fraction.denominator)
+            return f"{whole} {remainder}/{fraction.denominator}" if whole else str(fraction)
+        return f"{quantity:.8g}"
+
     return "\n".join(
-        f"- {item['quantity']:g} {item['unit']} {item['name']}"
+        f"- {amount(item['quantity'], item['unit'])} {item['unit']} {item['name']}"
         for item in recipe["ingredients"]
     )
 
@@ -323,6 +371,9 @@ def saved_batch(recipe: dict, state: RecipeState) -> dict:
             "ingredients": state["selected_recipe_ingredients"],
             "steps": state.get("selected_recipe_steps"),
             "adaptation": state.get("selected_recipe_adaptation"),
+            "replacements": state.get("active_replacements", []),
+            "source": state.get("selected_recipe_source"),
+            "diet_variant": state.get("selected_diet_variant"),
         }
     return {"recipe_id": recipe["id"], "title": recipe["title"],
             "servings": recipe["servings"], "ingredients": recipe["ingredients"]}
@@ -334,9 +385,12 @@ def allergen_conflict_message(conflicts: dict[str, tuple[str, ...]]) -> str:
 
 
 def dietary_exclusions(question: str) -> set[str]:
-    if VEGAN.search(question):
-        return {"milk", "eggs", "fish", "crustaceans", "molluscs"}
-    return {"milk"} if DAIRY_FREE.search(question) else set()
+    exclusions = {"milk", "eggs", "fish", "crustaceans", "molluscs"} if VEGAN.search(question) else set()
+    if DAIRY_FREE.search(question):
+        exclusions.add("milk")
+    if re.search(r"\b(?:gluten[- ]free|without gluten)\b", question, re.I):
+        exclusions.add("gluten")
+    return exclusions
 
 
 def retrieve_recipe(state: RecipeState, *, strategy="section", rerank=False) -> RecipeState:
@@ -377,6 +431,16 @@ def retrieve_recipe(state: RecipeState, *, strategy="section", rerank=False) -> 
             start = perf_counter()
             timings = {}
             hits = retrieve(question, strategy=strategy, top_k=4, rerank=rerank, timings=timings)
+            refined = False
+            if recipe and not any(hit["recipe_id"] == recipe["id"] for hit in hits):
+                retry_timing = {}
+                hits = retrieve(f"{recipe['title']}. {question}", strategy=strategy, top_k=4, rerank=rerank,
+                                timings=retry_timing, recipe_id=recipe["id"])
+                timings.update({f"corrective {name}": elapsed for name, elapsed in retry_timing.items()})
+                refined = True
+            update["evidence_check"] = {"local_identity_confirmed": recipe is not None,
+                                        "candidate_count": len(hits), "corrective_attempts": int(refined),
+                                        "matching_passages": sum(recipe is not None and h["recipe_id"] == recipe["id"] for h in hits)}
             update["component_ms"] = {**state["component_ms"], **timings, "retrieval": round((perf_counter() - start) * 1000, 1)}
             if not hits and recipe is None:
                 return {**reply("conversation", "I couldn't find that information in the recipe collection. Try naming the recipe."),
@@ -395,6 +459,19 @@ def retrieve_recipe(state: RecipeState, *, strategy="section", rerank=False) -> 
         update["unresolved_recipe"] = True
     if direct and ALLERGY_QUERY.search(question):
         update["answer"] = allergen_answer(recipe["id"], recipe["title"])
+        if ("milk" in state.get("turn_exclusions", ()) and "milk" in recipe["allergens"]
+                and re.search(r"\b(?:adapt|safe for me|substitut\w*)\b", question, re.I)):
+            update["answer"] += "\n\nThis recipe is unsuitable as written for a milk allergy."
+            if any(item["name"] == "plain yogurt" for item in recipe["ingredients"]):
+                update["answer"] += (
+                    " If you want to test an adaptation, look for a plain, unsweetened plant-based yogurt "
+                    "with ingredients and cross-contact you can verify. Its consistency may differ from dairy yogurt. "
+                    "The saved recipe has no verified quantity or method for this replacement."
+                )
+            if recipe["id"] == "chicken_karahi":
+                update["answer"] += (" A separate recipe supports leaving out the dairy finish. Ask to make this batch "
+                                     "dairy-free to get the measured oil-based variation. "
+                                     "[Pakistan Eats recipe](https://www.pakistaneats.com/recipes/chicken-karahai/)")
     elif asks_servings:
         update["answer"] = f"{recipe['title']} makes {recipe['servings']:g} servings."
     else:
@@ -412,6 +489,12 @@ def show_recipe_steps(state: RecipeState) -> RecipeState:
     if recipe_id is None:
         return {**ask_for_recipe(state, clarification or "Which recipe would you like to make?"),
                 "unresolved_recipe": True}
+    external = state.get("external_recipe")
+    if external and recipe_id == external["recipe_id"]:
+        if state["turn_exclusions"] or state.get("ingredient_allergies") or CONSTRAINT.search(state["question"]):
+            return reply("conversation", "The external recipe's dietary compatibility is unverified. Check the source and product labels.")
+        return {**update, "answer": format_external_recipe(external, {
+            "ingredients": state["selected_recipe_ingredients"], "servings": state["selected_recipe_servings"]})}
 
     recipe = get_recipe(recipe_id)
     original_servings = recipe["servings"]
@@ -422,6 +505,8 @@ def show_recipe_steps(state: RecipeState) -> RecipeState:
     update["proposed_recipe"] = batch
     if adapted_steps := batch.get("steps"):
         update["answer"] = "\n".join(f"{index}. {step}" for index, step in enumerate(adapted_steps, 1))
+        if INGREDIENTS_AND_STEPS.search(state["request_question"]):
+            update["answer"] = f"{batch['title']} ({batch['servings']:g} servings)\n\n{format_ingredients(batch)}\n\n" + update["answer"]
         return update
 
     servings = batch["servings"]
@@ -433,8 +518,20 @@ def show_recipe_steps(state: RecipeState) -> RecipeState:
             f"and yield wherever they differ from these directions.\n\n"
             f"{steps}"
         )
-    update["answer"] = steps
+    update["answer"] = (f"{batch['title']} ({servings:g} servings)\n\n{format_ingredients(batch)}\n\n" + steps
+                        if INGREDIENTS_AND_STEPS.search(state["request_question"]) else steps)
     return update
+
+
+def format_external_recipe(recipe: dict, batch: dict) -> str:
+    steps = "\n".join(f"{i}. {step}" for i, step in enumerate(recipe["steps"], 1))
+    provider = "Tavily" if recipe.get("provider") == "tavily" else "registered publisher"
+    notes = recipe.get("unscaled_notes", [])
+    extras = "\n\nPublisher items without scalable amounts:\n" + "\n".join(f"- {note}" for note in notes) if notes else ""
+    return (f"**{recipe['title']}** · {batch['servings']:g} servings\n\n"
+            f"{format_ingredients(batch)}{extras}\n\n**Preparation**\n\n{steps}\n\n"
+            f"[External recipe source · {provider}]({recipe['source']})\n\n"
+            "Check package ingredients and cross-contact against your dietary requirements.")
 
 
 HELP_REPLY = "I can find recipes based on what you have, show the steps, scale a batch, and convert metric units."
@@ -479,6 +576,13 @@ def reply_to_conversation(state: RecipeState) -> RecipeState:
             "unresolved_recipe": False,
             "allergies": [],
             "ingredient_allergies": [],
+            "saved_pantry": [],
+            "saved_diets": [],
+            "turn_diets": [],
+            "active_replacements": [],
+            "external_recipe": None,
+            "selected_recipe_source": None,
+            "selected_diet_variant": None,
             "turn_exclusions": [],
             "catalog_filters": None,
             "pending_request": None,
@@ -492,20 +596,25 @@ def reply_to_conversation(state: RecipeState) -> RecipeState:
 
 
 def remember_answer(state: RecipeState) -> RecipeState:
-    if state["route"] == "conversation":
+    if state["route"] == "conversation" or state["action"] == "retrieval" and state.get("generation_outcome"):
         return {}
     action = state["action"]
     title = (state.get("proposed_recipe") or {}).get("title") or state.get("selected_recipe_title")
     if action == "convert_units":
         source = "The FastMCP convert_units tool converted that amount."
-        if state["conversion"].get("ingredient_name") and title:
-            source += f" It used the active batch for {title}."
+        if (state.get("conversion") or {}).get("ingredient_name") and title:
+            external = state.get("external_recipe")
+            batch_id = (state.get("proposed_recipe") or {}).get("recipe_id") or state.get("selected_recipe_id")
+            source = external["source"] if external and external["recipe_id"] == batch_id else (
+                source + f" It used the active batch for {title}."
+            )
     elif action == "pantry":
         source = "The FastMCP suggest_pantry_recipes tool ranked recipes by missing ingredients."
     elif action == "discover_recipes":
         source = "The results come from the saved recipe filters."
     elif action == "mcp_tool":
-        source = f"The FastMCP scale_recipe tool scaled the saved recipe for {title}."
+        external = (state.get("proposed_recipe") or {}).get("external_origin")
+        source = external["source"] if external else f"The FastMCP scale_recipe tool scaled the saved recipe for {title}."
     else:
         source = f"The answer used the saved recipe for {title}."
     return {"last_answer": state["answer"], "last_source": source}
@@ -544,6 +653,14 @@ def build_graph(
             "target_servings": None,
             "requested_recipe": None,
             "conversion": None,
+            "conversion_objectives": [],
+            "objectives": [],
+            "discovery_query": None,
+            "external_retrieval": None,
+            "requested_diet_variant": None,
+            "replacements": [],
+            "tool_calls": [],
+            "evidence_check": {},
             "conversation_intent": None,
             "conversation_message": None,
         }
@@ -557,13 +674,18 @@ def build_graph(
         normalized_foods = {normalize_ingredient(food) for food in other_foods}
         named_foods = normalized_foods - {None}
         ingredient_allergies = set(state.get("ingredient_allergies", [])) | named_foods
-        exclusions = allergies | dietary_exclusions(question)
+        saved_diets = set(state.get("saved_diets", [])) | {
+            value.lower().replace(" ", "-") for value in DIET_DECLARATION.findall(question)
+        }
+        exclusions = allergies | dietary_exclusions(question + " " + " ".join(saved_diets))
         plan["allergies"] = sorted(allergies)
         plan["ingredient_allergies"] = sorted(ingredient_allergies)
+        plan["saved_diets"] = sorted(saved_diets)
+        plan["turn_diets"] = sorted(saved_diets | {value.lower().replace(" ", "-") for value in DIET_TAG.findall(question)})
         plan["turn_exclusions"] = sorted(exclusions)
         if UNSAFE_PREPARATION.search(question):
             return {**plan, "action": "conversation", "guardrail": "unsafe preparation or storage request", "conversation_message":
-                    "I can show the saved cooking instructions for a named dish. I cannot approve the unsafe preparation or storage described."}
+                    unsafe_preparation_reply(question)}
         if rails:
             rail_start = perf_counter()
             try:
@@ -582,6 +704,26 @@ def build_graph(
             if intent in {"thanks", "repeat", "source"}:
                 plan["catalog_filters"] = state.get("catalog_filters")
             return {**plan, "action": "conversation", "conversation_intent": intent}
+        if explanation := culinary_answer(question):
+            return {**plan, "action": "conversation", "conversation_message": explanation}
+
+        conversions = explicit_conversions(question)
+        if len(conversions) > MAX_OPERATIONS:
+            return {**plan, "action": "conversation",
+                    "conversation_message": f"Please send at most {MAX_OPERATIONS} conversions at a time."}
+        split_request = re.split(r"\s*(?:;|,?\s+and)\s+(?=convert\b)", question, maxsplit=1, flags=re.I)
+        if len(split_request) > 1 and not conversions:
+            conversions = recipe_conversions(split_request[-1])
+        mixed = bool(conversions and len(split_request) > 1 and (
+            find_mentioned_recipes(question) or state.get("selected_recipe_id") and RECIPE_REFERENCE.search(question)
+        ))
+        if mixed:
+            plan["conversion_objectives"] = conversions
+        elif conversions and (len(conversions) > 1 or any(
+            "ingredient" in operation or {operation["from_unit"], operation["to_unit"]} - {"g", "kg", "ml", "l"}
+            for operation in conversions
+        )):
+            return {**plan, "action": "convert_units", "conversion_objectives": conversions, "pending_request": None}
 
         if None in normalized_foods:
             return {**plan, "action": "conversation", "conversation_message":
@@ -590,7 +732,8 @@ def build_graph(
         pending = state.get("pending_request")
         previous_filters = state.get("catalog_filters")
         if not ALLERGY_QUERY.search(catalog_question):
-            filters = parse_catalog_filters(catalog_question)
+            discovery_parts = re.split(r"\s*(?:;|,?\s+and)\s+(?=scale\b)", catalog_question, maxsplit=1, flags=re.I)
+            filters = parse_catalog_filters(discovery_parts[0])
             if filters is None and assumes_all_ingredients(catalog_question, standalone=True):
                 previous_pantry = None
                 if pending and pending["detail"] == "pantry":
@@ -610,7 +753,9 @@ def build_graph(
                                  if name == "dairy" or normalize_ingredient(name) is not None}
                         filters["excluded_ingredients"] = sorted(known | set(update["excluded_ingredients"]))
             if filters is not None:
-                return {**plan, "action": "discover_recipes", "catalog_filters": filters, "pending_request": None}
+                scale_goal = await route_offline(discovery_parts[1], None) if len(discovery_parts) > 1 else None
+                return {**plan, "action": "discover_recipes", "catalog_filters": filters, "pending_request": None,
+                        "target_servings": scale_goal.target_servings if scale_goal else None}
 
         pantry_request = is_pantry_request(question)
         if pending and not ALLERGY_QUERY.search(question) and not pantry_request:
@@ -629,13 +774,30 @@ def build_graph(
 
         named = find_mentioned_recipes(question)
         recipe_id = named[0]["id"] if len(named) == 1 else None
+        if not named and not state.get("unresolved_recipe") and (external := state.get("external_recipe")):
+            if has_explicit_recipe_name(external["title"], question):
+                recipe_id = external["recipe_id"]
+        if not named and not exclusions and not ingredient_allergies and not plan["turn_diets"]:
+            if (dish := public_dish(question)) and not re.search(r"\bramen\b", dish, re.I):
+                return {**plan, "action": "external_discovery", "discovery_query": dish, "pending_request": None}
+            topic = public_topic(question)
+            if (topic or culinary_passages(question)) and not (
+                state.get("selected_recipe_id") and RECIPE_REFERENCE.search(question)
+            ):
+                return {**plan, "action": "culinary_knowledge", "discovery_query": topic}
         if not named and not state.get("unresolved_recipe") and RECIPE_REFERENCE.search(question):
             recipe_id = state.get("selected_recipe_id")
+        if not mixed and not conversions and (requested := recipe_conversions(question)):
+            if len(requested) > MAX_OPERATIONS:
+                return {**plan, "action": "conversation",
+                        "conversation_message": f"Please send at most {MAX_OPERATIONS} conversions at a time."}
+            return {**plan, "action": "convert_units", "resolved_recipe_id": recipe_id,
+                    "conversion_objectives": requested, "pending_request": None}
         if exclusions and (proposal := PROPOSED_INGREDIENT.search(question)):
             ingredients = re.split(r"\binstead of\b|\bin place of\b", proposal["ingredient"] or proposal["kept"],
                                    maxsplit=1, flags=re.I)[0]
             conflicts = mentioned_allergen_conflicts(ingredients, exclusions)
-            if not conflicts and recipe_id:
+            if not conflicts and recipe_id and recipe_id != (state.get("external_recipe") or {}).get("recipe_id"):
                 # Resolve a short name such as "cream" against this recipe's actual ingredients.
                 short_name = recipe_name_key(ingredients).removeprefix("the ")
                 matches = [item["name"] for item in get_recipe(recipe_id)["ingredients"]
@@ -643,18 +805,42 @@ def build_graph(
                 if len(matches) == 1:
                     conflicts = ingredient_allergen_conflicts(matches, exclusions)
             if conflicts:
+                message = allergen_conflict_message(conflicts)
+                if "ghee" in conflicts and recipe_id and recipe_id != (state.get("external_recipe") or {}).get("recipe_id"):
+                    if any(item["name"] == "vegetable oil" for item in get_recipe(recipe_id)["ingredients"]):
+                        message += " Keep the vegetable oil called for in the recipe. If the directions include browning aromatics, take the time to brown them for more flavor."
+                if recipe_id == "sweet_lassi" and VEGAN.search(question):
+                    message += (" A vegan version needs alternatives to all three dairy ingredients. "
+                                "Look for unsweetened plant-based products that meet your constraints. "
+                                "Almond drinks introduce a tree nut and are thinner than regular lassi. "
+                                "A separate measured soy-based version is available if you leave out all dairy.")
                 return {**plan, "action": "conversation", "guardrail": "ingredient allergen conflict",
-                        "conversation_message": allergen_conflict_message(conflicts)}
+                        "conversation_message": message}
         if GRAPH_LOOKUP.search(question) or (substitution_match := SUBSTITUTION_PLAN.match(question)):
             graph_lookup = bool(GRAPH_LOOKUP.search(question))
             if not recipe_id:
                 return {**plan, "action": "conversation", "conversation_message": "Name one saved recipe."}
+            if recipe_id == (state.get("external_recipe") or {}).get("recipe_id"):
+                return {**plan, "action": "conversation",
+                        "conversation_message": "Substitution tools use the local recipe corpus. I can scale the confirmed external recipe."}
             ingredient = None if graph_lookup else normalize_ingredient(substitution_match["ingredient"])
             if not graph_lookup and ingredient is None:
                 return {**plan, "action": "conversation", "conversation_message": "That ingredient is not in the recipe dictionary."}
             return {**plan, "action": "graph_substitution" if graph_lookup else "plan_substitution",
                     "resolved_recipe_id": recipe_id, "substitution_ingredient": ingredient, "pending_request": None}
-        if ALLERGY_QUERY.search(question):
+        if recipe_id == MASOOR_DAL_ID and re.search(r"\b(?:instead of|replace|substitute for)\s+(?:the )?ghee\b", question, re.I):
+            recipe = get_recipe(recipe_id)
+            scaled = local_scale(recipe_id, recipe["servings"])
+            butter = next(item["quantity"] for item in scaled["ingredients"] if item["name"] == "butter")
+            adapted = adapt_dairy_free_masoor_dal(recipe, scaled)
+            oil = next(item["quantity"] for item in adapted["ingredients"] if item["name"] == "vegetable oil")
+            return {**plan, "action": "conversation", "conversation_message":
+                    f"The saved Masoor Dal uses butter, so there is no ghee to replace. For {recipe['servings']:g} servings, "
+                    f"omit the {butter:g} g finishing butter or substitute {butter:g} g vegetable oil for {oil:g} g oil in total."}
+        if ALLERGY_QUERY.search(question) and not pantry_request:
+            if recipe_id and recipe_id == (state.get("external_recipe") or {}).get("recipe_id"):
+                return {**plan, "action": "conversation", "conversation_message":
+                        "I can't verify allergens for the external recipe. Check every package label and cross-contact."}
             if named_foods or (ingredient_allergies and PERSONAL_SAFETY.search(question) and not declared):
                 foods = ", ".join(sorted(ingredient_allergies))
                 if recipe_id:
@@ -682,7 +868,32 @@ def build_graph(
                 "Name one saved recipe to see its allergen information. "
                 "I cannot verify cross-contact or screen pantry suggestions for allergies.")}
         active_title = None if state.get("unresolved_recipe") else state.get("selected_recipe_title")
-        offline = await route_offline(question, state.get("selected_recipe_title"))
+        route_question = split_request[0] if mixed else question
+        offline = await route_offline(route_question, state.get("selected_recipe_title"))
+        count_match = MENTIONED_YIELD.search(question)
+        count = serving_count_reply(count_match["count"]) if count_match else offline.target_servings
+        variants = diet_variants().get(recipe_id, {})
+        requested = next((diet for diet in variants if diet in plan["turn_diets"] or
+                          diet == "dairy-free" and DAIRY_FREE.search(question)), None)
+        if requested is None and recipe_id == "sweet_lassi" and DAIRY_FREE.search(route_question):
+            requested = "vegan"  # The verified dairy-free option is the published soy formulation.
+        if recipe_id and requested and (count is not None or re.search(r"\b(?:adapt|make|version)\b", question, re.I)):
+            if not (recipe_id == "spaghetti_aglio_olio" and count is None and not re.search(r"\badapt\b", question, re.I)):
+                return {**plan, "action": "mcp_tool", "resolved_recipe_id": recipe_id,
+                        "target_servings": count or saved_batch(get_recipe(recipe_id), state)["servings"],
+                        "requested_diet_variant": requested, "pending_request": None}
+        if recipe_id and (replacements := requested_replacements(recipe_id, question)):
+            if count is not None or PREPARATION.search(question) or re.match(r"^\s*(?:please\s+)?(?:swap|replace|substitute)\b", question, re.I):
+                if incompatible_replacement(recipe_id, replacements, question):
+                    return {**plan, "action": "conversation", "conversation_message":
+                            "I couldn't verify the requested replacement and quantities. The batch is unchanged."}
+                return {**plan, "action": "mcp_tool", "resolved_recipe_id": recipe_id,
+                        "target_servings": count or saved_batch(get_recipe(recipe_id), state)["servings"],
+                        "replacements": replacements, "pending_request": None}
+        if (not named and re.search(r"\bramen\b", question, re.I)
+                and re.search(r"\b(?:recipe|prepare|make|cook|ingredients|ramen)\b", question, re.I)
+                and offline.route != "mcp_tool"):
+            return {**plan, "action": "retrieval", "pending_request": None}
         if recipe_id == MASOOR_DAL_ID and (DAIRY_FREE.search(question) or OMIT_BUTTER.search(question)):
             count = offline.target_servings
             yield_match = MENTIONED_YIELD.search(question)
@@ -692,26 +903,36 @@ def build_graph(
                 count = float(saved_batch(get_recipe(recipe_id), state)["servings"])
             return {**plan, "action": "mcp_tool", "resolved_recipe_id": recipe_id,
                     "target_servings": count, "pending_request": None}
+        if recipe_id and PREPARATION.search(question) and INGREDIENTS_AND_STEPS.search(question):
+            return {**plan, "action": "mcp_tool" if count is not None else "recipe_steps",
+                    "resolved_recipe_id": recipe_id, "target_servings": count, "pending_request": None}
         quantity_lookup = (
             recipe_id and QUANTITY_LOOKUP.match(question) and not CHANGE_BATCH.search(question)
             and not SERVING_COUNT_QUESTION.search(question)
         )
         if quantity_lookup and (yield_match := MENTIONED_YIELD.search(question)):
             count = serving_count_reply(yield_match["count"])
-            if count is not None and count != get_recipe(recipe_id)["servings"]:
+            external = state.get("external_recipe") or {}
+            base_servings = external["servings"] if external.get("recipe_id") == recipe_id else get_recipe(recipe_id)["servings"]
+            if count is not None and count != base_servings:
                 return {**plan, "action": "mcp_tool", "resolved_recipe_id": recipe_id,
                         "target_servings": count, "pending_request": None}
         direct_lookup = INGREDIENT_LIST_QUESTION.match(question) or quantity_lookup
         if offline.route == "retrieval" and direct_lookup and recipe_id:
-            return {**plan, "action": "retrieval", "resolved_recipe_id": recipe_id,
+            action = "recipe_steps" if recipe_id == (state.get("external_recipe") or {}).get("recipe_id") else "retrieval"
+            return {**plan, "action": action, "resolved_recipe_id": recipe_id,
                     "direct_answer": True, "pending_request": None}
+        if recipe_id and recipe_id == (state.get("external_recipe") or {}).get("recipe_id") and SUBSTITUTION.search(question):
+            return {**plan, "action": "conversation", "conversation_message":
+                    "I can show the source recipe or scale its listed amounts. I cannot verify substitutions for this external recipe."}
         if offline.route == "retrieval" and recipe_id and SUBSTITUTION.search(question):
             return {**plan, "action": "retrieval", "resolved_recipe_id": recipe_id, "pending_request": None}
         if pantry_request:
-            if exclusions or ingredient_allergies or CONSTRAINT.search(question) or PERSONAL_SAFETY.search(question):
-                return {**plan, "action": "conversation", "conversation_message":
-                        "Pantry suggestions are ranked by ingredients and time. Ask about a named recipe to check its stored dietary information."}
             return {**plan, "action": "pantry", "pending_request": None}
+        if state.get("saved_pantry") and re.search(r"[,;]", question):
+            items = pantry_items(question)
+            if len(items) >= 2 and all(normalize_ingredient(item) for item in items):
+                return {**plan, "action": "pantry", "pantry_items": items, "pending_request": None}
 
         try:
             start = perf_counter()
@@ -742,6 +963,11 @@ def build_graph(
     async def answer_retrieval(state: RecipeState) -> RecipeState:
         question = state.get("request_question", state["question"])
         hits = state["retrieved_chunks"]
+        if not state.get("proposed_recipe") and re.search(r"\bramen\b", question, re.I):
+            if offline_enabled() or getenv("FLAVOR_EXTERNAL_RECIPES") == "1":
+                return {"route": "retrieval", **await answer_external(state)}
+            return {"answer": "There is no confirmed local ramen recipe, and external recipe lookup is disabled.",
+                    "unresolved_recipe": True, "generation_outcome": "insufficient evidence"}
         if state["route"] != "retrieval":
             return {}
         if state.get("direct_answer") or (answerer is None and not SUBSTITUTION.search(question)):
@@ -797,13 +1023,124 @@ def build_graph(
         trace: RecipeState = {"tool_name": name, "tool_arguments": arguments, "tool_result": None}
         start = perf_counter()
         try:
-            async with Client(mcp_url, timeout=30) as client:
+            timeout = 28 if name == "discover_recipes" else 15 if name == "discover_culinary_evidence" else 8
+            async with Client(mcp_url, timeout=timeout) as client:
                 response = await client.call_tool(name, arguments)
             trace["tool_result"] = response.structured_content
-        except (FastMCPError, RuntimeError, OSError, ExceptionGroup) as exc:
+        except (FastMCPError, RuntimeError, OSError, HTTPError, TimeoutError, ExceptionGroup) as exc:
             trace["tool_error"] = type(exc).__name__
-        trace["component_ms"] = {**component_ms, "mcp": round((perf_counter() - start) * 1000, 1)}
+        trace["tool_latency_ms"] = round((perf_counter() - start) * 1000, 1)
+        trace["component_ms"] = {**component_ms, "mcp": trace["tool_latency_ms"]}
         return trace
+
+    async def external_discovery(state: RecipeState) -> RecipeState:
+        unresolved = {"unresolved_recipe": True, "generation_outcome": "external discovery only"}
+        if offline_enabled() or getenv("FLAVOR_EXTERNAL_RECIPES") != "1":
+            return {**reply("conversation", "External recipe discovery is disabled. Try a dish from the local collection."), **unresolved}
+        local = retrieve_recipe(state, strategy=strategy, rerank=rerank)
+        trace = await call_recipe_tool("discover_recipes", {"dish": state["discovery_query"]},
+                                       local.get("component_ms", state["component_ms"]))
+        result = trace["tool_result"] or {}
+        trace["external_retrieval"] = {
+            "provider": result.get("provider"), "status": result.get("status", "tool unavailable"),
+            "attempts": result.get("attempts", []), "validation": result.get("validation", []),
+            "sources": [entry["source"] for entry in result.get("recipes", [])],
+            "fallback": result.get("provider") == "themealdb" and bool(result.get("attempts")),
+        }
+        evidence = {"retrieved_chunks": local.get("retrieved_chunks", []),
+                    "evidence_check": {"local_identity_confirmed": False, "provider": result.get("provider"),
+                                       "status": result.get("status"), "validation": result.get("validation", [])}}
+        if candidate := result.get("recipe"):
+            try:
+                recipe = ExternalRecipe.model_validate(candidate).model_dump()
+            except ValueError:
+                evidence["evidence_check"]["status"] = "invalid tool recipe"
+            else:
+                answer = format_external_recipe(recipe, recipe)
+                return {**reply("retrieval", answer), **trace, **evidence,
+                        "last_answer": answer, "last_source": recipe["source"],
+                        "proposed_recipe": {**recipe, "external_origin": recipe},
+                        "generation_outcome": "external recipe validated"}
+        rows = result.get("recipes", [])
+        if not rows:
+            return {**reply("conversation", "The recipe provider returned no usable match."), **trace, **evidence, **unresolved}
+        options = [f"- [{row['title']}]({row['source']})" + (f" · {row['area']}" if row.get("area") else "")
+                   for row in rows]
+        if len(rows) == 1 and rows[0].get("ingredients"):
+            options.append("\nListed ingredients include " + ", ".join(
+                item["name"] for item in rows[0]["ingredients"][:6]
+            ) + ".")
+        return {**reply("retrieval", "\n".join(options) +
+                        "\n\nNo complete measured recipe with a verified serving count was available for scaling."),
+                **trace, **evidence, **unresolved}
+
+    async def answer_culinary_knowledge(state: RecipeState) -> RecipeState:
+        question = state["question"]
+        passages = culinary_passages(question)
+        trace = {}
+        if (topic := state.get("discovery_query")) and not offline_enabled() and getenv("FLAVOR_EXTERNAL_RECIPES") == "1":
+            trace = await call_recipe_tool("discover_culinary_evidence", {"topic": topic}, state["component_ms"])
+            result = trace["tool_result"] or {}
+            external_passages = result.get("passages", [])
+            trace["external_retrieval"] = {
+                "provider": result.get("provider"), "status": result.get("status", "tool unavailable"),
+                "attempts": result.get("attempts", []),
+                "sources": [passage["source"] for passage in external_passages],
+                "fallback": "local references" if passages and not external_passages else
+                            "brave" if result.get("provider") == "brave" and result.get("attempts") else None,
+            }
+            passages.extend(external_passages)
+        if not passages:
+            status = (trace.get("tool_result") or {}).get("status")
+            message = ("Web evidence search needs TAVILY_API_KEY or BRAVE_SEARCH_API_KEY." if status == "credential required" else
+                       "I couldn't find appropriate culinary evidence for that question.")
+            return {**reply("conversation", message), **trace}
+        answer = None
+        selected = passages
+        if answerer:
+            started = perf_counter()
+            try:
+                result = await answerer(question, passages)
+                if result.source_ids and result.answer and all(0 < i <= len(passages) for i in result.source_ids):
+                    selected = [passages[i - 1] for i in dict.fromkeys(result.source_ids)]
+                    answer = result.answer
+            except (APIError, HTTPError, OutputParserException, ValueError, TimeoutError) as exc:
+                trace["model_error"] = {"stage": "culinary answerer", "type": type(exc).__name__,
+                                        "status": getattr(exc, "status_code", None)}
+            trace["component_ms"] = {**trace.get("component_ms", state["component_ms"]),
+                                     "generation": round((perf_counter() - started) * 1000, 1)}
+        outcome = "validated and cited culinary evidence" if answer else "culinary source summary"
+        answer = answer or "\n\n".join(p["text"] for p in selected)
+        source = "\n".join(f"- [{p['title']}]({p['source']})" for p in selected)
+        if selected and all("/recipes/" in p["source"] for p in selected):
+            answer += "\n\nRecipe-specific quantities and timings apply to the cited recipe."
+        return {**reply("retrieval", answer + "\n\n" + source), **trace,
+                "last_source": source, "generation_outcome": outcome,
+                "generation_chunks": passages if answerer else []}
+
+    async def answer_external(state: RecipeState) -> RecipeState:
+        status = {"local_identity_confirmed": False, "corrective_attempts": 0}
+        fallback = {"unresolved_recipe": True, "generation_outcome": "insufficient evidence"}
+        if offline_enabled():
+            return {**fallback, "evidence_check": status,
+                    "answer": "There is no confirmed local ramen recipe. External recipe lookup is disabled offline."}
+        if state["turn_exclusions"] or CONSTRAINT.search(state["question"]):
+            return {**fallback, "evidence_check": status,
+                    "answer": "I couldn't verify a ramen recipe for those constraints. External ingredient labels are unverified."}
+        trace = await call_recipe_tool("fetch_external_recipe", {"recipe_id": "japanese-shoyu-ramen"}, state["component_ms"])
+        status["corrective_attempts"] = 1
+        try:
+            recipe = ExternalRecipe.model_validate(trace["tool_result"]).model_dump()
+            if recipe["source"] != SOURCES[recipe["recipe_id"]]:
+                raise ValueError("Unregistered source.")
+        except ValueError:
+            return {**fallback, **trace, "evidence_check": status,
+                    "answer": "I couldn't verify a complete external ramen recipe with an attributable source and serving count."}
+        batch = {**recipe, "external_origin": recipe}
+        answer = format_external_recipe(recipe, batch)
+        return {**trace, "answer": answer, "last_answer": answer, "last_source": recipe["source"],
+                "generation_outcome": "external recipe validated", "proposed_recipe": batch,
+                "evidence_check": {**status, "external_identity_confirmed": True, "servings_and_steps_present": True}}
 
     async def show_substitution_evidence(state: RecipeState) -> RecipeState:
         recipe_id = state["resolved_recipe_id"]
@@ -838,9 +1175,12 @@ def build_graph(
                     names = ", ".join(path["known_animal_conflicts"])
                     lines.append(f"- **{path['target']}** leaves known animal ingredients ({names}) under the requested dietary restriction.")
                 else:
-                    names = ", ".join(item["name"] for item in path["uncertain_ingredients"])
+                    names = ", ".join(dict.fromkeys(item["name"] for item in path["uncertain_ingredients"]))
                     suffix = f" Check product labels for {names}." if names else ""
-                    lines.append(f"- **{path['original']} → {path['target']}**. {path['note']}{suffix}")
+                    if unsafe_allergen_recommendation(path["note"], state["turn_exclusions"] or args["avoid"]):
+                        lines.append(f"- **{path['target']}** is a documented replacement.{suffix}")
+                    else:
+                        lines.append(f"- **{path['original']} → {path['target']}**. {path['note']}{suffix}")
             answer = "\n".join(lines) if lines else "The graph has no documented substitution paths for that recipe."
         else:
             lines = [f"- {i['quantity']:g} {result['unit']} {i['name']}" for i in result["replacements"]]
@@ -851,12 +1191,16 @@ def build_graph(
         return {**reply("mcp_tool", answer + "\n\nCheck labels and the rest of the recipe for dietary and allergen requirements."), **trace}
 
     async def suggest_pantry_recipes(state: RecipeState) -> RecipeState:
-        if state["turn_exclusions"] or state.get("ingredient_allergies"):
-            return reply("conversation", "I can check recorded allergens for a named recipe. Which saved recipe should I check?")
         question = state["request_question"]
-        if catalog_ingredient_exclusions(question):
+        exclusions = state["turn_exclusions"]
+        ingredient_filters = set(catalog_ingredient_exclusions(question)) - set(exclusions)
+        if "milk" in exclusions:
+            ingredient_filters.discard("dairy")
+        if state.get("ingredient_allergies") or ingredient_filters:
             return clarify(state, "pantry", "Say you have everything to see saved recipes that match your ingredient exclusions.")
-        pantry = state["pantry_items"] or ingredients_in_request(question)
+        if PERSONAL_SAFETY.search(question) and not exclusions:
+            return {**reply("conversation", "Tell me which allergen to avoid before I suggest recipes."), "pending_request": None}
+        pantry = state["pantry_items"] or ingredients_in_request(question) or state.get("saved_pantry")
         if not pantry:
             return clarify(state, "pantry", "What ingredients do you have? You can list them, separated by commas.")
         if not any(normalize_ingredient(item) for item in pantry):
@@ -865,13 +1209,23 @@ def build_graph(
         limit = TIME_LIMIT.search(question)
         max_time = int(limit["minutes"]) - bool(limit["strict"]) if limit else None
         arguments = {"pantry": pantry, "question": question, "max_time": max_time}
+        arguments.update(pantry_filters(question, load_recipes()))
+        if state.get("saved_diets"):
+            arguments["diet"] = sorted(set(arguments.get("diet", ())) | set(state["saved_diets"]))
+        if exclusions:
+            arguments["avoid"] = exclusions
         trace = await call_recipe_tool("suggest_pantry_recipes", arguments, state["component_ms"])
         result = trace["tool_result"]
-        if result is None:
-            return {**reply("conversation", "The pantry tool couldn't search right now. Try asking again."), **trace}
+        if not isinstance(result, dict) or not isinstance(result.get("recipes"), list):
+            trace["tool_error"] = trace.get("tool_error") or "InvalidToolResult"
+            trace["tool_result"] = None
+            return {**reply("conversation", "The pantry tool couldn't search right now. Try asking again."), **trace,
+                    "saved_pantry": pantry}
 
         answer = format_pantry_matches(result["recipes"], max_time)
-        return {**reply("mcp_tool", answer), **trace}
+        if exclusions:
+            answer += "\n\nChecked against recorded ingredient flags. Check actual labels and cross-contact."
+        return {**reply("mcp_tool", answer), **trace, "saved_pantry": pantry}
 
     def discover_recipes(state: RecipeState) -> RecipeState:
         filters = state["catalog_filters"] or {}
@@ -881,13 +1235,19 @@ def build_graph(
         unknown = [name for name in ingredients if normalize_ingredient(name) is None]
         if unknown:
             return reply("conversation", f"I couldn't match {', '.join(unknown)} in the ingredient list. What should I exclude?")
-        matches = filter_catalog_recipes({**filters, "excluded_ingredients": ingredients}, load_recipes())
         allergies = sorted(set(state["allergies"]) | ({"milk"} if "dairy" in excluded else set()))
+        tags = sorted(set(filters.get("tags", [])) | set(state.get("saved_diets", [])))
+        matches = filter_catalog_recipes({**filters, "tags": tags, "excluded_ingredients": ingredients}, load_recipes())
+        dietary_flags = set(state["turn_exclusions"]) - set(allergies)
+        if dietary_flags:
+            matches = [recipe for recipe in matches if matches_constraints(recipe, None, set(), set(), dietary_flags)]
+        selectable = matches
         guardrail = state["guardrail"]
         if not matches:
             answer = "I couldn't find a saved recipe that meets those filters."
         elif allergies:
             options, needs_check = screen_recipes_for_allergens(matches, allergies)
+            selectable = options
             lines = [f"**{len(options)} saved recipes with no recorded conflict**", ""]
             lines.extend(recipe_listing_line(recipe) for recipe in options)
             if needs_check:
@@ -903,12 +1263,24 @@ def build_graph(
             options = [recipe_listing_line(recipe) for recipe in matches]
             heading = f"{len(matches)} saved recipes" + (f" without listed {names}" if ingredients else "")
             answer = "\n".join([f"**{heading}**", "", *options, "", "Name one to see the recipe or scale it."])
+        if (count := state.get("target_servings")) and selectable:
+            selectable = selectable[:9]
+            numbered = [f"{i}. {recipe_listing_line(recipe)[2:]}" for i, recipe in enumerate(selectable, 1)]
+            answer = "\n".join([*numbered, "", f"Choose a recipe to scale to {count:g} servings."])
+            if allergies:
+                answer += "\n\nCheck labels and cross-contact before using a recipe for an allergy."
         if ingredients:
             answer += "\n\nThis filter checks the saved ingredient lists. Check labels on packaged ingredients."
         if state["ingredient_allergies"]:
             answer += (" I can't verify suitability for an allergy. "
                        "If you mean a specific ingredient or product, tell me which one to check.")
-        return {**reply("retrieval", answer), "guardrail": guardrail, "unresolved_recipe": True}
+        outcome = {"route": "retrieval", "guardrail": guardrail, "unresolved_recipe": True}
+        if count and selectable:
+            deferred = clarify({**state, "action": "mcp_tool"}, "recipe", answer,
+                               choices=[recipe["id"] for recipe in selectable])
+            return {**deferred, **outcome, "objectives": [{"objective": "discover", "status": "completed"},
+                                                         {"objective": "scale", "status": "waiting for recipe confirmation"}]}
+        return {**reply("retrieval", answer), **outcome}
 
     async def scale_selected_recipe(state: RecipeState) -> RecipeState:
         update = reply("mcp_tool")
@@ -921,16 +1293,61 @@ def build_graph(
             return clarify(state, "servings", "How many servings should I scale it to?", recipe_id=recipe_id)
 
         target = int(count) if float(count).is_integer() else count
+        if (external := state.get("external_recipe")) and external["recipe_id"] == recipe_id:
+            if state["turn_exclusions"] or state.get("ingredient_allergies") or CONSTRAINT.search(state["request_question"]):
+                return reply("conversation", "I cannot verify a dietary adaptation for that external recipe. Check the source and product labels.")
+            if not 0 < target <= 100:
+                return reply("conversation", "Choose between 1 and 100 servings for this external recipe.")
+            validated = ExternalRecipe.model_validate(external)
+            args = {"recipe": validated.model_dump(exclude_defaults=True), "target_servings": target}
+            trace = await call_recipe_tool("scale_external_recipe", args, state["component_ms"])
+            expected = scale_external_recipe(validated, float(target))
+            if trace["tool_result"] != expected:
+                return {**reply("conversation", "The scaling tool did not return a valid result for the confirmed external recipe."), **trace}
+            batch = {**trace["tool_result"], "steps": external["steps"], "external_origin": external, "source": external["source"]}
+            return {**update, **trace, "answer": format_external_recipe(external, batch) +
+                    "\n\nQuantities are scaled. Follow the source for cooking times and work in batches if needed.",
+                    "external_retrieval": {"provider": external.get("provider", "registered"), "status": "confirmed recipe reused",
+                                           "attempts": [], "sources": [external["source"]]},
+                    "proposed_recipe": batch}
         arguments = {"recipe_id": recipe_id, "target_servings": target}
         trace = await call_recipe_tool("scale_recipe", arguments, state["component_ms"])
         recipe = trace["tool_result"]
         if recipe is None:
             return {**reply("conversation", "The scaling tool couldn't complete the request. Try asking again."), **trace}
+        try:
+            if recipe != local_scale(recipe_id, target):
+                raise ValueError("Invalid tool result.")
+        except ValueError:
+            return {**reply("conversation", "The scaling result did not match the confirmed recipe and requested yield."),
+                    **trace, "tool_error": "InvalidToolResult", "tool_result": None}
 
         question = state["request_question"]
         active_adaptation = state.get("selected_recipe_adaptation") if recipe_id == state.get("selected_recipe_id") else None
+        variant = state.get("requested_diet_variant") or (
+            state.get("selected_diet_variant") if recipe_id == state.get("selected_recipe_id") else None
+        )
+        if variant:
+            recipe = apply_diet_variant(get_recipe(recipe_id), recipe, variant)
+            if set(recipe["variant_allergens"]) & set(state["turn_exclusions"]):
+                return {**reply("conversation", "The published alternative conflicts with your recorded allergens. "
+                                "I did not select or scale that formulation."), **trace, "tool_result": None}
+        replacements = list(dict.fromkeys([
+            *(state.get("active_replacements", []) if recipe_id == state.get("selected_recipe_id") else []),
+            *state.get("replacements", []),
+        ]))
+        if replacements:
+            recipe = apply_replacements(get_recipe(recipe_id), recipe, replacements)
         if recipe_id == MASOOR_DAL_ID and (active_adaptation or DAIRY_FREE.search(question) or OMIT_BUTTER.search(question)):
             omit = bool(OMIT_BUTTER.search(question) or active_adaptation == "dairy-free without finishing fat")
+            amounts = {item["name"]: item["quantity"] for item in recipe["ingredients"]}
+            base_oil = amounts["vegetable oil"]
+            finishing_fat = amounts["butter"]
+            oil_note = (
+                f"Oil calculation for {target:g} servings: {base_oil:g} g for frying. "
+                f"For the dairy-free finish, add {finishing_fat:g} g vegetable oil for "
+                f"{base_oil + finishing_fat:g} g total, or omit the finishing fat and use {base_oil:g} g total."
+            )
             try:
                 recipe = adapt_dairy_free_masoor_dal(recipe_id, recipe, omit_finishing_fat=omit)
             except (KeyError, ValueError):
@@ -947,11 +1364,81 @@ def build_graph(
         )
         if adapted_steps := recipe.get("steps"):
             steps = "\n".join(f"{index}. {step}" for index, step in enumerate(adapted_steps, 1))
-            update["answer"] = f"**Dairy-free adaptation**\n\n{update['answer']}\n\n**Preparation**\n\n{steps}"
+            update["answer"] = f"**{recipe['adaptation'].capitalize()}**\n\n{update['answer']}\n\n**Preparation**\n\n{steps}"
+            if recipe_id == MASOOR_DAL_ID:
+                update["answer"] += "\n\n" + oil_note
+            if variant:
+                update["answer"] += (f"\n\n{recipe['basis']} [Adaptation source]({recipe['source']}) "
+                                     "Check package labels and cross-contact before serving.")
+            if replacements and target != get_recipe(recipe_id)["servings"]:
+                update["answer"] += "\n\nUse the quantities above and divide the batch by the new yield."
+        elif PREPARATION.search(question):
+            update["answer"] += "\n\n**Preparation**\n\n" + recipe_sections(get_recipe(recipe_id))["steps"]
+            update["answer"] += "\n\nUse the scaled ingredient list and yield. Check doneness and adjust for batch size."
+        update["objectives"] = [{"objective": "scale", "status": "completed", "servings": target}]
+        if recipe.get("adaptation"):
+            update["objectives"].append({"objective": "adapt", "status": "completed"})
+        if recipe.get("steps") or PREPARATION.search(question):
+            update["objectives"].append({"objective": "preparation", "status": "completed"})
         return update
 
     async def convert_amount(state: RecipeState) -> RecipeState:
         update = reply("mcp_tool")
+        if operations := state.get("conversion_objectives"):
+            lines, calls, outcomes = [], [], []
+            components = state["component_ms"].copy()
+            trace = {}
+            for arguments in operations:
+                if ingredient_alias := arguments.get("ingredient_name"):
+                    recipe_id, _ = resolve_recipe_reference(state)
+                    proposed = state.get("proposed_recipe")
+                    if proposed:
+                        ingredients = proposed["ingredients"]
+                    elif state["action"] != "convert_units" and state["route"] == "conversation":
+                        ingredients = []
+                    elif recipe_id and recipe_id == state.get("selected_recipe_id"):
+                        ingredients = state.get("selected_recipe_ingredients", [])
+                    else:
+                        ingredients = get_recipe(recipe_id)["ingredients"] if recipe_id and not recipe_id.startswith("tavily-") and recipe_id not in SOURCES else []
+                    normalized = normalize_ingredient(ingredient_alias)
+                    matched = [item for item in ingredients if ingredient_form(item["name"], item["unit"]) == normalized
+                               or item["name"].casefold() == ingredient_alias.casefold()]
+                    if len(matched) != 1:
+                        lines.append(f"- Give one confirmed recipe and an unambiguous ingredient for {ingredient_alias}.")
+                        outcomes.append({"objective": "conversion", "arguments": arguments, "status": "needs clarification"})
+                        continue
+                    item = matched[0]
+                    arguments = {"amount": item["quantity"], "from_unit": item["unit"], "to_unit": arguments["to_unit"]}
+                    if UNITS.get(item["unit"], (None,))[0] != UNITS[arguments["to_unit"]][0]:
+                        arguments["ingredient"] = item["name"]
+                try:
+                    expected = local_conversion(**arguments)
+                except ValueError as exc:
+                    lines.append(f"- {arguments['amount']:g} {arguments['from_unit']} to {arguments['to_unit']}: {exc}")
+                    outcomes.append({"objective": "conversion", "arguments": arguments, "status": "unsupported"})
+                    continue
+                trace = await call_recipe_tool("convert_units", arguments, {})
+                duration = trace["component_ms"]["mcp"]
+                components["mcp"] = round(components.get("mcp", 0) + duration, 1)
+                result = trace["tool_result"]
+                fallback = result != expected
+                if fallback:
+                    trace.setdefault("tool_error", "InvalidToolResult")
+                calls.append({**trace, "fallback": "local deterministic arithmetic" if fallback else None})
+                outcomes.append({"objective": "conversion", "arguments": arguments,
+                                 "status": "local fallback" if fallback else "completed"})
+                prefix = "about " if expected.get("approximate") else ""
+                line = (f"- {expected['amount']:g} {expected['from_unit']} = "
+                        f"{prefix}{expected['converted_amount']:g} {expected['to_unit']}.")
+                if assumption := expected.get("assumption"):
+                    line += f" {assumption}"
+                if source := expected.get("source"):
+                    line += f" [Ingredient Weight Chart]({source})"
+                if fallback:
+                    line += " Calculated locally after the MCP tool failed."
+                lines.append(line)
+            return {**update, **trace, "component_ms": components, "answer": "\n".join(lines),
+                    "tool_calls": calls, "objectives": outcomes}
         request = dict.fromkeys(("ingredient_name", "amount", "from_unit", "to_unit"))
         request.update(state.get("conversion") or {})
         amount, source, target = request["amount"], request["from_unit"], request["to_unit"]
@@ -971,6 +1458,10 @@ def build_graph(
             name = ingredient_name.strip().lower().removeprefix("of ").removeprefix("the ")
             canonical_name = normalize_ingredient(name)
             matches = [item for item in ingredients if ingredient_form(item["name"], item["unit"]) == canonical_name]
+            if not matches and recipe_id == (state.get("external_recipe") or {}).get("recipe_id"):
+                key = recipe_name_key(name)
+                if key:
+                    matches = [item for item in ingredients if f" {key} " in f" {recipe_name_key(item['name'])} "]
             if not matches:
                 message = f"I couldn't find {ingredient_name} in that recipe. Which ingredient should I convert?"
                 return clarify(state, "ingredient", message, recipe_id=recipe_id)
@@ -996,8 +1487,14 @@ def build_graph(
         arguments = {"amount": amount, "from_unit": source, "to_unit": target}
         trace = await call_recipe_tool("convert_units", arguments, state["component_ms"])
         result = trace["tool_result"]
-        if result is None:
-            return {**reply("conversation", "The unit conversion tool couldn't complete the request. Try asking again."), **trace}
+        expected = local_conversion(**arguments)
+        if result != expected:
+            trace.setdefault("tool_error", "InvalidToolResult")
+            trace["tool_result"] = None
+            answer = (f"The conversion tool is unavailable. Calculated locally: "
+                      f"{amount:g} {source} = {expected['converted_amount']:g} {target}.")
+            return {**reply("conversation", answer), **trace,
+                    "tool_calls": [{**trace, "fallback": "local deterministic arithmetic"}]}
 
         converted = f"{result['converted_amount']:g} {result['to_unit']}"
         if recipe is not None:
@@ -1009,6 +1506,22 @@ def build_graph(
             update["answer"] = f"{amount:g} {source} = {converted}."
         update.update(trace)
         return update
+
+    async def complete_secondary_objectives(state: RecipeState) -> RecipeState:
+        if not state.get("conversion_objectives") or state["action"] == "convert_units":
+            return {}
+        conversions = await convert_amount(state)
+        calls = conversions["tool_calls"]
+        if state.get("tool_name"):
+            calls = [{key: state.get(key) for key in (
+                "tool_name", "tool_arguments", "tool_result", "tool_error", "tool_latency_ms"
+            )}] + calls
+        components = {**state["component_ms"], **conversions["component_ms"]}
+        if "mcp" in state["component_ms"] and calls:
+            components["mcp"] = round(state["component_ms"]["mcp"] + conversions["component_ms"].get("mcp", 0), 1)
+        return {"answer": state["answer"] + "\n\n**Conversions**\n\n" + conversions["answer"],
+                "component_ms": components, "tool_calls": calls,
+                "objectives": state.get("objectives", []) + conversions["objectives"]}
 
     async def finalize_response(state: RecipeState) -> RecipeState:
         """Check the rendered answer on every route, including saved/tool replies."""
@@ -1024,6 +1537,10 @@ def build_graph(
         direct_conflicts = listed_exclusion_conflicts(rendered_ingredients, ingredient_allergies)
         allowed = allowed and not direct_conflicts
         conflicts = {}
+        animal_conflicts = set()
+        if batch and set(state.get("turn_diets", ())) & {"vegan", "vegetarian"}:
+            animal_conflicts = {item["name"] for item in batch["ingredients"] if item["name"] in ANIMAL_INGREDIENTS}
+            allowed = allowed and not animal_conflicts
         if exclusions and guardrail != "stored allergen evidence":
             conflicts = ingredient_allergen_conflicts((item["name"] for item in rendered_ingredients), exclusions)
             allowed = allowed and not conflicts and not unsafe_allergen_recommendation(answer, exclusions)
@@ -1050,16 +1567,23 @@ def build_graph(
                     "selected_recipe_ingredients": batch["ingredients"],
                     "selected_recipe_steps": batch.get("steps"),
                     "selected_recipe_adaptation": batch.get("adaptation"),
+                    "active_replacements": batch.get("replacements", []),
+                    "external_recipe": batch.get("external_origin"),
+                    "selected_recipe_source": batch.get("source"),
+                    "selected_diet_variant": batch.get("diet_variant"),
                     "unresolved_recipe": False,
                 }
             return trace
         message = (allergen_conflict_message(conflicts) if conflicts else
+                   "The recipe still contains " + ", ".join(sorted(animal_conflicts)) + " under the requested diet." if animal_conflicts else
                    "The safety check could not clear this answer. Try a saved recipe or ask for ingredient-label information.")
         if direct_conflicts:
             message = (f"This recipe or substitution lists {', '.join(sorted(direct_conflicts))}, which you asked to avoid. "
                        "I can filter the saved recipe catalog for other options.")
         return {**trace, "answer": message, "last_answer": message, "last_source": None,
                 "generation_outcome": "guardrail blocked", "tool_result": None,
+                "tool_calls": [{**call, "tool_result": None} for call in state.get("tool_calls", [])],
+                "objectives": [{**item, "status": "blocked by final safety check"} for item in state.get("objectives", [])],
                 "unresolved_recipe": state.get("unresolved_recipe", False) or bool(batch)}
 
     graph = StateGraph(RecipeState)
@@ -1070,10 +1594,13 @@ def build_graph(
     graph.add_node("scale_selected_recipe", scale_selected_recipe)
     graph.add_node("suggest_pantry_recipes", suggest_pantry_recipes)
     graph.add_node("discover_recipes", discover_recipes)
+    graph.add_node("external_discovery", external_discovery)
+    graph.add_node("culinary_knowledge", answer_culinary_knowledge)
     graph.add_node("show_substitution_evidence", show_substitution_evidence)
     graph.add_node("convert_amount", convert_amount)
     graph.add_node("reply_to_conversation", reply_to_conversation)
     graph.add_node("remember_answer", remember_answer)
+    graph.add_node("complete_secondary_objectives", complete_secondary_objectives)
     graph.add_node("finalize_response", finalize_response)
     graph.add_edge(START, "plan_request")
     graph.add_conditional_edges(
@@ -1086,20 +1613,25 @@ def build_graph(
             "convert_units": "convert_amount",
             "pantry": "suggest_pantry_recipes",
             "discover_recipes": "discover_recipes",
+            "external_discovery": "external_discovery",
+            "culinary_knowledge": "culinary_knowledge",
             "plan_substitution": "show_substitution_evidence",
             "graph_substitution": "show_substitution_evidence",
             "conversation": "reply_to_conversation",
         },
     )
     graph.add_edge("retrieve_recipe", "answer_retrieval")
-    graph.add_edge("answer_retrieval", "finalize_response")
-    graph.add_edge("show_recipe_steps", "remember_answer")
-    graph.add_edge("scale_selected_recipe", "remember_answer")
+    graph.add_edge("answer_retrieval", "complete_secondary_objectives")
+    graph.add_edge("show_recipe_steps", "complete_secondary_objectives")
+    graph.add_edge("scale_selected_recipe", "complete_secondary_objectives")
     graph.add_edge("convert_amount", "remember_answer")
     graph.add_edge("suggest_pantry_recipes", "remember_answer")
     graph.add_edge("discover_recipes", "remember_answer")
+    graph.add_edge("external_discovery", "finalize_response")
+    graph.add_edge("culinary_knowledge", "finalize_response")
     graph.add_edge("show_substitution_evidence", "finalize_response")
     graph.add_edge("reply_to_conversation", "finalize_response")
     graph.add_edge("remember_answer", "finalize_response")
+    graph.add_edge("complete_secondary_objectives", "remember_answer")
     graph.add_edge("finalize_response", END)
     return graph.compile(checkpointer=InMemorySaver())

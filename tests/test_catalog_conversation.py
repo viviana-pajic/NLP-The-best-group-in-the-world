@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock, patch
 from agent.graph import build_graph
 from agent.routing import route_offline
 from agent.telemetry import run_turn
+from mcp_server.scaling import scale_recipe
 
 
 SUGAR_REQUEST = "What could I cook in less than 40 minutes without sugar"
@@ -110,3 +111,20 @@ class CatalogConversationTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Chipa", catalog["answer"])
         self.assertNotIn("Bhindi Masala", catalog["answer"])
         self.assert_catalog_excludes_sugar_under(revised, 40)
+
+    async def test_filtered_catalog_can_wait_for_a_scale_choice(self):
+        graph = build_graph()
+        with patch("agent.graph.Client") as client:
+            tool = client.return_value.__aenter__.return_value.call_tool
+            tool.return_value = SimpleNamespace(structured_content=scale_recipe("kachumber", 8))
+            catalog = await run_turn(
+                graph, "List Pakistani recipes under 15 minutes without sugar and scale one to 8 servings.", self.config,
+            )
+            tool.assert_not_awaited()
+            scaled = await run_turn(graph, "the first one", self.config)
+
+        self.assertIn("Choose a recipe to scale to 8 servings", catalog["answer"])
+        self.assertNotIn("Sweet Lassi", catalog["answer"])
+        self.assertNotIn("Doodh Chai", catalog["answer"])
+        tool.assert_awaited_once_with("scale_recipe", {"recipe_id": "kachumber", "target_servings": 8})
+        self.assertEqual(scaled["selected_recipe_servings"], 8)
