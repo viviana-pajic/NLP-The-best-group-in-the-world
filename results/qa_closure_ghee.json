@@ -1,0 +1,16 @@
+{
+  "question": "Can I use ghee instead of vegetable oil in this recipe to make it taste richer?",
+  "answer": "That conflicts with the dietary restriction for this chat. ghee contains milk. Check the actual product labels and cross-contact. Keep the vegetable oil called for in the recipe. If the directions include browning aromatics, take the time to brown them for more flavor.",
+  "guardrail": "ingredient allergen conflict",
+  "allergies": [
+    "milk"
+  ],
+  "telemetry": {
+    "groq_calls": 0,
+    "model_call_count": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "latency_ms": 78.3,
+    "ttft_ms": null
+  }
+}

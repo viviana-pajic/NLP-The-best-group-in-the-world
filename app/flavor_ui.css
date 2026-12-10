@@ -1,0 +1,72 @@
+﻿:root {
+    --flavor-herb: #42634d;
+    --flavor-forest: #243c2c;
+    --flavor-ivory: #faf9f6;
+    --flavor-oat: #eeece6;
+    --flavor-copper: #c58a50;
+}
+[data-testid="stMainBlockContainer"] { max-width: 52rem; padding-top: 4.65rem; }
+.flavor-hero { padding: clamp(1.7rem, 7vh, 5rem) 0 1.15rem; text-align: center; }
+.flavor-hero h1 {
+    font: 500 clamp(2.15rem, 5.2vw, 3.8rem)/1.07 Georgia, serif;
+    letter-spacing: -.045em; margin: 0; padding: 0 0 .75rem; text-wrap: balance;
+}
+.flavor-hero p { margin: 0; text-wrap: balance; }
+.flavor-hero .flavor-name { font-size: .86rem; font-weight: 650; letter-spacing: .13em; margin: .85rem 0 .75rem; }
+.flavor-icon {
+    display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 1.15rem;
+    color: var(--flavor-ivory); background: var(--flavor-forest); border: 1px solid var(--flavor-copper);
+    font-size: 2rem; line-height: 1;
+}
+.st-key-starters { max-width: 40rem; margin-inline: auto; }
+.st-key-starters button {
+    justify-content: flex-start; text-align: left; min-height: 3.5rem;
+    border-radius: .85rem; padding: .8rem 1rem;
+    background: color-mix(in srgb, currentColor 3%, transparent);
+}
+[data-testid="stSidebar"] button { justify-content: flex-start; text-align: left; }
+[data-testid="stSidebar"] button[kind="primary"] {
+    background: var(--flavor-forest); color: var(--flavor-ivory); border-color: var(--flavor-herb);
+}
+[data-testid="stSidebar"] button[kind="primary"]:hover { background: var(--flavor-herb); }
+[data-testid="stSidebarCollapseButton"] { visibility: visible !important; opacity: 1 !important; }
+[data-testid="stApp"] button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+[data-testid="stSidebar"] h2 { font: 500 1.68rem/1.2 Georgia, serif; }
+[data-testid="stChatMessage"] {
+    border-radius: 1rem; padding: 1rem .85rem; background: transparent;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    width: fit-content; max-width: 88%; margin-left: auto;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+}
+[data-testid="stChatMessageContent"] { min-width: 0; overflow-wrap: anywhere; }
+[data-testid="stChatMessageContent"] li + li { margin-top: .25rem; }
+[data-testid="stChatInput"] textarea { min-height: 2.85rem; }
+[data-testid="stChatInput"] > div { border-radius: 1rem; }
+.recipe-title { font: 500 1.65rem/1.2 Georgia, serif; margin: 0; padding: 0; }
+.recipe-meta { font-size: .83rem; opacity: .8; margin: .35rem 0 0; }
+.recipe-section { font-size: .96rem; font-weight: 650; margin: .85rem 0 .25rem; padding: 0; }
+[data-testid="stChatMessageContent"] .recipe-ingredients,
+[data-testid="stChatMessageContent"] .recipe-steps,
+[data-testid="stChatMessageContent"] .recipe-adaptation { margin: 0; }
+[data-testid="stChatMessageContent"] .recipe-ingredients { padding: 0; list-style: none; }
+.recipe-ingredients li {
+    display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: .75rem;
+    align-items: baseline; padding-block: .32rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+[data-testid="stChatMessageContent"] .recipe-ingredients li + li { margin-top: 0; }
+.recipe-ingredients li:last-child { border-bottom: 0; }
+.recipe-ingredients b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+[data-testid="stChatMessageContent"] .recipe-steps { padding-left: 1.35rem; }
+.turn-sources {
+    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    padding-top: .65rem; font-size: .85rem; font-weight: 650;
+}
+@media (max-width: 640px) {
+    [data-testid="stMainBlockContainer"] { padding-inline: 1rem; padding-top: 3.25rem; }
+    .flavor-hero { padding-top: clamp(.5rem, 6vh, 2.5rem); }
+    .st-key-starters [data-testid="stHorizontalBlock"] { gap: .55rem; }
+    .st-key-starters [data-testid="stColumn"] { min-width: 0 !important; flex: 1 1 0 !important; }
+    .st-key-starters button { font-size: .9rem; padding: .55rem .6rem; }
+}

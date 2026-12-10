@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-10",
+  "branch": "main",
+  "head": "8564afa1e3d54597e70cd3fd0aecee5d3d07a24e",
+  "remote_tracking": "8564afa1e3d54597e70cd3fd0aecee5d3d07a24e",
+  "tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "total": 71,
+    "passed": 71,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 30.331,
+    "prerequisites": [
+      "both Chroma indexes",
+      "live HTTP FastMCP",
+      "live Neo4j",
+      "actual NeMo overlay",
+      "registered external source"
+    ]
+  },
+  "streamlit_apptest": "Local rule mode with actual NeMo UI toggle and live HTTP MCP metric conversion passed.",
+  "frozen_ragas": {
+    "answers": 40,
+    "score_cells": 120,
+    "identical_input_reuses": 12
+  },
+  "modified_tracked": [
+    "README.md",
+    "agent/adaptations.py",
+    "agent/graph.py",
+    "agent/guardrails.py",
+    "agent/model_config.py",
+    "agent/pantry.py",
+    "app/session.py",
+    "app/streamlit_app.py",
+    "docs/genai_log.md",
+    "evaluation/safety_v3.py",
+    "extensions/nemo_adapter.py",
+    "flavor_data/index.py",
+    "flavor_data/pantry.py",
+    "mcp_server/conversions.py",
+    "mcp_server/scaling.py",
+    "mcp_server/server.py"
+  ],
+  "new_project_paths": [
+    "agent/culinary.py",
+    "agent/measurements.py",
+    "docs/RELEASE_QA_REGISTER.csv",
+    "docs/RELEASE_VALIDATION.md",
+    "evaluation/preflight.py",
+    "mcp_server/external_recipes.py",
+    "requirements-tested-win-py313.txt",
+    "results/release_20261210_cloud/cases.csv",
+    "results/release_20261210_cloud/config.json",
+    "results/release_20261210_cloud/model_calls.csv",
+    "results/release_20261210_cloud/summary.csv",
+    "results/release_20261210_cloud/turns.json",
+    "results/release_20261210_graph.json",
+    "results/release_20261210_local/cases.csv",
+    "results/release_20261210_local/config.json",
+    "results/release_20261210_local/local_ollama_after.json",
+    "results/release_20261210_local/local_ollama_before.json",
+    "results/release_20261210_local/model_calls.csv",
+    "results/release_20261210_local/summary.csv",
+    "results/release_20261210_local/turns.json",
+    "results/release_20261210_offline_proof.json",
+    "results/release_20261210_safety_baseline.json",
+    "results/release_20261210_safety_nemo.json",
+    "results/release_20261210_verification.json",
+    "tests/test_release_completion.py"
+  ],
+  "preexisting_untracked_reference_pdfs": [
+    "docs/Flavor_Chef_Final_Team_QA_and_Architecture_Report.pdf",
+    "docs/NLP_AgenticAI_Challenge_2026_2027 (1).pdf"
+  ],
+  "staged_files": []
+}

@@ -1,0 +1,39 @@
+{
+  "chicken_karahi": {
+    "dairy-free": {
+      "source": "https://www.pakistaneats.com/recipes/chicken-karahai/",
+      "basis": "Pakistan Eats documents a dairy-free preparation. This version applies its omission to the saved bone-in recipe and retains vegetable oil. Texture may differ.",
+      "omit": ["plain yogurt"],
+      "step_edits": {"3": "Finish with black pepper, garam masala, cilantro, and the remaining sliced ginger and chili."}
+    }
+  },
+  "sweet_lassi": {
+    "vegan": {
+      "source": "https://www.food.com/recipe/vegan-sweet-lassi-288331",
+      "basis": "A separately published soy-based sweet lassi formulation. It contains soy. Verify every product label and cross-contact.",
+      "allergens": ["soy"],
+      "servings": 4,
+      "ingredients": [
+        {"name": "plain soy cultured base", "quantity": 500, "unit": "g"},
+        {"name": "water", "quantity": 0.5, "unit": "cup"},
+        {"name": "lemon juice", "quantity": 3, "unit": "tbsp"},
+        {"name": "sugar", "quantity": 0.25, "unit": "cup"},
+        {"name": "ground cardamom", "quantity": 2, "unit": "tsp"},
+        {"name": "ground cinnamon", "quantity": 0.5, "unit": "tsp"}
+      ],
+      "steps": ["Blend the measured ingredients until smooth.", "Pour over ice and serve cold."]
+    }
+  },
+  "spaghetti_aglio_olio": {
+    "gluten-free": {
+      "source": "https://www.barilla.com/en-us/products/pasta/gluten-free/gluten-free-spaghetti",
+      "title": "Aglio e olio with gluten-free spaghetti",
+      "basis": "The saved recipe documents the substitution. The 1:1 dry weight is a local adaptation. Follow the timing and verify ingredients on the actual package.",
+      "replace": {"spaghetti": "gluten-free spaghetti"},
+      "step_edits": {
+        "0": "Cook the gluten-free spaghetti in salted boiling water according to the package directions. Reserve some of the cooking water.",
+        "3": "Toss the drained gluten-free spaghetti with a splash of the cooking water until glossy."
+      }
+    }
+  }
+}

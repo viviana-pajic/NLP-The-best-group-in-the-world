@@ -1,0 +1,10 @@
+{
+  "production_checks_passed": 18,
+  "production_checks_credential_gated": 1,
+  "deferred_execution_check_passed": true,
+  "project_environment": {"tests": 76, "passed": 76, "failures": 0, "skips": 0, "seconds": 58.144},
+  "fresh_base_environment": {"tests": 75, "passed": 59, "failures": 0, "skips": 16, "seconds": 26.620},
+  "fresh_environment_with_live_services": {"tests": 76, "passed": 76, "failures": 0, "skips": 0, "seconds": 59.768},
+  "frozen_ragas": {"saved_answers": 40, "precision": 40, "recall": 40, "faithfulness": 40},
+  "historical_qa_and_ragas_artifacts_retained": true
+}

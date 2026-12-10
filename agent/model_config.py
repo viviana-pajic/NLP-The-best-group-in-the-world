@@ -12,6 +12,8 @@ from .streaming import create_streaming_answerer
 
 STRICT_GROQ_MODELS = {GROQ_MODEL, "openai/gpt-oss-120b", "qwen/qwen3.8-27b"}
 LIGHT_ROUTER = "allam-2-7b"
+OLLAMA_PROFILES = {"lightweight": "qwen2.5:1.5b-instruct-q4_K_M",
+                   "quality": "qwen3.5:4b-q4_K_M", "defense": "qwen3.5:9b-q4_K_M"}
 
 
 @dataclass(frozen=True)
@@ -32,10 +34,14 @@ class ModelSpec:
 
 def default_specs(provider="Groq"):
     use_local = provider.lower() == "ollama"
-    fallback = (f"ollama:{getenv('FLAVOR_OLLAMA_MODEL', 'qwen2.5:0.5b')}" if use_local else f"groq:{GROQ_MODEL}")
     if use_local:
-        return tuple(ModelSpec.parse(f"ollama:{getenv('FLAVOR_OLLAMA_' + role, fallback.split(':', 1)[1])}")
+        model = OLLAMA_PROFILES.get(getenv("FLAVOR_OLLAMA_PROFILE", "quality"))
+        if model is None:
+            raise ValueError("Ollama profile must be lightweight, quality, or defense.")
+        fallback = getenv("FLAVOR_OLLAMA_MODEL", model)
+        return tuple(ModelSpec.parse(f"ollama:{getenv('FLAVOR_OLLAMA_' + role, fallback)}")
                      for role in ("ROUTER", "ANSWERER"))
+    fallback = f"groq:{GROQ_MODEL}"
     return tuple(ModelSpec.parse(getenv("FLAVOR_" + role + "_MODEL", fallback)) for role in ("ROUTER", "ANSWERER"))
 
 

@@ -40,7 +40,7 @@ DISCOVERY_REQUEST = re.compile(
     r"(?P<verb>suggest|recommend|find|show|give|list)\s+(?:(?:me|us)\s+)?"
     r"(?:(?P<article>all(?:\s+the)?|the|a|an|some)\s+)?)"
     r"(?:(?P<filters>[\w-]+(?:[\s,]+[\w-]+)*)\s+)?"
-    r"(?P<subject>recipes?|dishes?|meals?)\b(?P<tail>.*)",
+    r"(?P<subject>recipes?|dish(?:es)?|meals?)\b(?P<tail>.*)",
     re.IGNORECASE,
 )
 DISCOVERY_AVAILABILITY = re.compile(
@@ -97,6 +97,8 @@ def ingredients_in_request(question: str) -> list[str]:
     if not match:
         return []
     text = TIME_LIMIT.sub("", match["items"]).strip(" ,.?!")
+    text = re.split(r"\s*(?:[.?!]|\b(?:and make it|it must be|preferably|but (?:keep it|no))\b)", text,
+                    maxsplit=1, flags=re.I)[0].strip(" ,")
     if not PANTRY_REFERENCE.fullmatch(text):
         return pantry_items(text)
     declaration = question[:match.start()].strip().rstrip(".!?").strip()
@@ -128,6 +130,15 @@ def assumes_all_ingredients(question: str, *, standalone: bool = False) -> bool:
 
 def _filter_name(text: str) -> str:
     return re.sub(r"[-\s]+", " ", text.strip().casefold())
+
+
+def pantry_filters(question: str, recipes: list[dict]) -> dict[str, list[str]]:
+    """Return the dietary and cuisine filters accepted by the pantry MCP tool."""
+    cleaned = _filter_name(question)
+    diet = sorted(tag for tag in DIETARY_TAGS if re.search(rf"\b{re.escape(_filter_name(tag))}\b", cleaned))
+    cuisine = sorted({recipe["cuisine"] for recipe in recipes
+                      if re.search(rf"\b{re.escape(_filter_name(recipe['cuisine']))}\b", cleaned)})
+    return {key: values for key, values in (("diet", diet), ("cuisine", cuisine)) if values}
 
 
 def _excluded_ingredients(text: str) -> list[str] | None:

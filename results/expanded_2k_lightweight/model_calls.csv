@@ -1,0 +1,3 @@
+preset,id,repeat,turn,provider,model,stage,mode,prompt_tokens,completion_tokens,first_content_ms,latency_ms,load_ms,tokens_per_second,error,fallback
+local,vivi-02,1,1,ollama,qwen2.5:1.5b-instruct-q4_K_M,router,native schema stream,915,32,4106.1,5936.1,2637.96,17.5,,
+local,muneeb-04,1,1,ollama,qwen2.5:1.5b-instruct-q4_K_M,answerer,native schema stream,495,51,995.1,3583.0,10.64,19.72,,

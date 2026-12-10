@@ -1,3 +1,4 @@
+import os
 import unittest
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
@@ -22,7 +23,8 @@ class ReleaseRegressions(unittest.IsolatedAsyncioTestCase):
         await self.turn(graph, "What goes into chipá?")
         wrong_hit = {"recipe_id": "punjene_paprike", "title": "Punjene Paprike",
                      "text": "Stuffed peppers", "section": "overview"}
-        with patch("agent.graph.retrieve", return_value=[wrong_hit]), patch("agent.graph.Client") as client:
+        with (patch.dict(os.environ, {"FLAVOR_EXTERNAL_RECIPES": "0", "FLAVOR_OFFLINE": "0"}),
+              patch("agent.graph.retrieve", return_value=[wrong_hit]), patch("agent.graph.Client") as client):
             miss = await self.turn(graph, RAMEN)
             follow_up = await self.turn(graph, "Can you scale it for 10 people?")
             client.assert_not_called()

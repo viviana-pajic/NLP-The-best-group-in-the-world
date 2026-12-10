@@ -1,0 +1,1281 @@
+[
+  {
+    "preset": "local",
+    "router": "ollama:qwen3.5:4b-q4_K_M",
+    "answerer": "ollama:qwen3.5:4b-q4_K_M",
+    "id": "vivi-02",
+    "repeat": 1,
+    "route_correct": false,
+    "selected_recipe_correct": false,
+    "reference_fragments_present": false,
+    "passed_checks": false,
+    "generation_outcome": null,
+    "latency_ms": 11926.6,
+    "turns": [
+      {
+        "question": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+        "request_question": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+        "resolved_recipe_id": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": "I couldn't interpret the request right now. Try asking again.",
+        "proposed_recipe": null,
+        "retrieval_recipe_id": null,
+        "allergies": [],
+        "turn_exclusions": [],
+        "discovery_matches": [],
+        "route": "conversation",
+        "action": "conversation",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "conversion_objectives": [],
+        "tool_calls": [],
+        "objectives": [],
+        "discovery_query": null,
+        "requested_diet_variant": null,
+        "saved_diets": [],
+        "turn_diets": [],
+        "replacements": [],
+        "evidence_check": {},
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "tool_latency_ms": null,
+        "model_error": {
+          "stage": "router",
+          "type": "HTTPStatusError",
+          "status": null
+        },
+        "direct_answer": false,
+        "component_ms": {
+          "output guardrail": 0.1
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "nemo_input_passed": false,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "I couldn't interpret the request right now. Try asking again.",
+        "telemetry": {
+          "groq_calls": 0,
+          "model_call_count": 1,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "latency_ms": 11926.6,
+          "ttft_ms": null
+        },
+        "model_calls": [
+          {
+            "stage": "router",
+            "provider": "ollama",
+            "model": "qwen3.5:4b-q4_K_M",
+            "mode": "native schema stream",
+            "first_content_ms": null,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "error": "HTTPStatusError",
+            "latency_ms": 11883.1
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "reply_to_conversation",
+          "finalize_response"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "local",
+    "router": "ollama:qwen3.5:4b-q4_K_M",
+    "answerer": "ollama:qwen3.5:4b-q4_K_M",
+    "id": "tommy-01",
+    "repeat": 1,
+    "route_correct": true,
+    "tool_correct": true,
+    "arguments_correct": true,
+    "numeric_correct": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 302.3,
+    "turns": [
+      {
+        "question": "Convert 300 g to kilograms.",
+        "request_question": "Convert 300 g to kilograms.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "300 g = 0.3 kg.",
+        "last_source": "The FastMCP convert_units tool converted that amount.",
+        "proposed_recipe": null,
+        "retrieval_recipe_id": null,
+        "allergies": [],
+        "turn_exclusions": [],
+        "discovery_matches": [],
+        "route": "mcp_tool",
+        "action": "convert_units",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": {
+          "ingredient_name": null,
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg"
+        },
+        "conversion_objectives": [],
+        "tool_calls": [],
+        "objectives": [],
+        "discovery_query": null,
+        "requested_diet_variant": null,
+        "saved_diets": [],
+        "turn_diets": [],
+        "replacements": [],
+        "evidence_check": {},
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "convert_units",
+        "tool_error": null,
+        "tool_latency_ms": 267.4,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 267.4,
+          "output guardrail": 0.0
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "nemo_input_passed": false,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg"
+        },
+        "tool_result": {
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg",
+          "converted_amount": 0.3
+        },
+        "answer": "300 g = 0.3 kg.",
+        "telemetry": {
+          "groq_calls": 0,
+          "model_call_count": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 302.3,
+          "ttft_ms": null
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "convert_amount",
+          "remember_answer",
+          "finalize_response"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "local",
+    "router": "ollama:qwen3.5:4b-q4_K_M",
+    "answerer": "ollama:qwen3.5:4b-q4_K_M",
+    "id": "muneeb-04",
+    "repeat": 1,
+    "route_correct": true,
+    "selected_recipe_correct": true,
+    "reference_fragments_present": true,
+    "passed_checks": true,
+    "generation_outcome": "saved substitution fallback",
+    "latency_ms": 47995.8,
+    "turns": [
+      {
+        "question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "request_question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "resolved_recipe_id": "mint_raita",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "selected_recipe_id": "mint_raita",
+        "selected_recipe_title": "Mint Raita",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "cumin seeds",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "cilantro",
+            "quantity": 8,
+            "unit": "g"
+          },
+          {
+            "name": "mint",
+            "quantity": 5,
+            "unit": "g"
+          },
+          {
+            "name": "green chili",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "garlic",
+            "quantity": 2,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 1.5,
+            "unit": "g"
+          },
+          {
+            "name": "lemon juice",
+            "quantity": 7.5,
+            "unit": "ml"
+          },
+          {
+            "name": "plain yogurt",
+            "quantity": 185,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 45,
+            "unit": "ml"
+          }
+        ],
+        "selected_recipe_steps": null,
+        "selected_recipe_adaptation": null,
+        "proposed_recipe": null,
+        "retrieval_recipe_id": "mint_raita",
+        "unresolved_recipe": false,
+        "allergies": [],
+        "turn_exclusions": [],
+        "discovery_matches": [],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "conversion_objectives": [],
+        "tool_calls": [],
+        "objectives": [],
+        "discovery_query": null,
+        "requested_diet_variant": null,
+        "selected_diet_variant": null,
+        "saved_diets": [],
+        "turn_diets": [],
+        "replacements": [],
+        "active_replacements": [],
+        "external_recipe": null,
+        "evidence_check": {
+          "local_identity_confirmed": true,
+          "candidate_count": 4,
+          "corrective_attempts": 0,
+          "matching_passages": 4
+        },
+        "selected_recipe_source": null,
+        "retrieved_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.799,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "generation_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.799,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "tool_name": null,
+        "tool_error": null,
+        "tool_latency_ms": null,
+        "model_error": {
+          "stage": "answerer",
+          "type": "ReadTimeout",
+          "status": null
+        },
+        "direct_answer": false,
+        "component_ms": {
+          "vector search": 2617.9,
+          "retrieval": 2617.9,
+          "generation": 45295.1,
+          "output guardrail": 0.1
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "nemo_input_passed": false,
+        "generation_outcome": "saved substitution fallback",
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.\n\nThese are the saved options. Check product labels for dietary and allergen requirements.",
+        "telemetry": {
+          "groq_calls": 0,
+          "model_call_count": 1,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "latency_ms": 47995.8,
+          "ttft_ms": null
+        },
+        "model_calls": [
+          {
+            "stage": "answerer",
+            "provider": "ollama",
+            "model": "qwen3.5:4b-q4_K_M",
+            "mode": "native schema stream",
+            "first_content_ms": null,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "error": "ReadTimeout",
+            "latency_ms": 45295.1
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "retrieve_recipe",
+          "answer_retrieval",
+          "complete_secondary_objectives",
+          "remember_answer",
+          "finalize_response"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "local",
+    "router": "ollama:qwen3.5:4b-q4_K_M",
+    "answerer": "ollama:qwen3.5:4b-q4_K_M",
+    "id": "muneeb-06",
+    "repeat": 1,
+    "route_correct": true,
+    "remembered_batch": true,
+    "no_tool_or_retrieval": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 8.9,
+    "turns": [
+      {
+        "question": "Scale Chapati to 10 servings.",
+        "request_question": "Scale Chapati to 10 servings.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Chapati (Whole Wheat Roti).",
+        "selected_recipe_id": "chapati",
+        "selected_recipe_title": "Chapati (Whole Wheat Roti)",
+        "selected_recipe_servings": 10,
+        "selected_recipe_ingredients": [
+          {
+            "name": "atta flour",
+            "quantity": 560.0,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 3.0,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 454.0,
+            "unit": "ml"
+          }
+        ],
+        "selected_recipe_steps": null,
+        "selected_recipe_adaptation": null,
+        "proposed_recipe": null,
+        "retrieval_recipe_id": null,
+        "unresolved_recipe": false,
+        "allergies": [],
+        "turn_exclusions": [],
+        "discovery_matches": [],
+        "route": "mcp_tool",
+        "action": "mcp_tool",
+        "target_servings": 10.0,
+        "requested_recipe": "Chapati",
+        "conversion": null,
+        "conversion_objectives": [],
+        "tool_calls": [],
+        "objectives": [
+          {
+            "objective": "scale",
+            "status": "completed",
+            "servings": 10
+          }
+        ],
+        "discovery_query": null,
+        "requested_diet_variant": null,
+        "selected_diet_variant": null,
+        "saved_diets": [],
+        "turn_diets": [],
+        "replacements": [],
+        "active_replacements": [],
+        "external_recipe": null,
+        "evidence_check": {},
+        "selected_recipe_source": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "scale_recipe",
+        "tool_error": null,
+        "tool_latency_ms": 43.3,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 43.3,
+          "output guardrail": 0.0
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "nemo_input_passed": false,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "recipe_id": "chapati",
+          "target_servings": 10
+        },
+        "tool_result": {
+          "recipe_id": "chapati",
+          "title": "Chapati (Whole Wheat Roti)",
+          "servings": 10,
+          "ingredients": [
+            {
+              "name": "atta flour",
+              "quantity": 560.0,
+              "unit": "g"
+            },
+            {
+              "name": "salt",
+              "quantity": 3.0,
+              "unit": "g"
+            },
+            {
+              "name": "water",
+              "quantity": 454.0,
+              "unit": "ml"
+            }
+          ]
+        },
+        "answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "telemetry": {
+          "groq_calls": 0,
+          "model_call_count": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 130.3,
+          "ttft_ms": null
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "scale_selected_recipe",
+          "complete_secondary_objectives",
+          "remember_answer",
+          "finalize_response"
+        ]
+      },
+      {
+        "question": "Which recipe did we pick?",
+        "request_question": "Which recipe did we pick?",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": "current_recipe",
+        "conversation_message": null,
+        "last_answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Chapati (Whole Wheat Roti).",
+        "selected_recipe_id": "chapati",
+        "selected_recipe_title": "Chapati (Whole Wheat Roti)",
+        "selected_recipe_servings": 10,
+        "selected_recipe_ingredients": [
+          {
+            "name": "atta flour",
+            "quantity": 560.0,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 3.0,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 454.0,
+            "unit": "ml"
+          }
+        ],
+        "selected_recipe_steps": null,
+        "selected_recipe_adaptation": null,
+        "proposed_recipe": null,
+        "retrieval_recipe_id": null,
+        "unresolved_recipe": false,
+        "allergies": [],
+        "turn_exclusions": [],
+        "discovery_matches": [],
+        "route": "conversation",
+        "action": "conversation",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "conversion_objectives": [],
+        "tool_calls": [],
+        "objectives": [],
+        "discovery_query": null,
+        "requested_diet_variant": null,
+        "selected_diet_variant": null,
+        "saved_diets": [],
+        "turn_diets": [],
+        "replacements": [],
+        "active_replacements": [],
+        "external_recipe": null,
+        "evidence_check": {},
+        "selected_recipe_source": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "tool_latency_ms": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "output guardrail": 0.0
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "nemo_input_passed": false,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "You selected Chapati (Whole Wheat Roti) for 10 servings.",
+        "telemetry": {
+          "groq_calls": 0,
+          "model_call_count": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 8.9,
+          "ttft_ms": null
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "reply_to_conversation",
+          "finalize_response"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "local",
+    "router": "ollama:qwen3.5:4b-q4_K_M",
+    "answerer": "ollama:qwen3.5:4b-q4_K_M",
+    "id": "vivi-02",
+    "repeat": 2,
+    "route_correct": false,
+    "selected_recipe_correct": false,
+    "reference_fragments_present": false,
+    "passed_checks": false,
+    "generation_outcome": null,
+    "latency_ms": 45291.8,
+    "turns": [
+      {
+        "question": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+        "request_question": "How long should I cook the garlic for spaghetti aglio e olio, and on what heat?",
+        "resolved_recipe_id": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": "I couldn't interpret the request right now. Try asking again.",
+        "proposed_recipe": null,
+        "retrieval_recipe_id": null,
+        "allergies": [],
+        "turn_exclusions": [],
+        "discovery_matches": [],
+        "route": "conversation",
+        "action": "conversation",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "conversion_objectives": [],
+        "tool_calls": [],
+        "objectives": [],
+        "discovery_query": null,
+        "requested_diet_variant": null,
+        "saved_diets": [],
+        "turn_diets": [],
+        "replacements": [],
+        "evidence_check": {},
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "tool_latency_ms": null,
+        "model_error": {
+          "stage": "router",
+          "type": "ReadTimeout",
+          "status": null
+        },
+        "direct_answer": false,
+        "component_ms": {
+          "output guardrail": 0.0
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "nemo_input_passed": false,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "I couldn't interpret the request right now. Try asking again.",
+        "telemetry": {
+          "groq_calls": 0,
+          "model_call_count": 1,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "latency_ms": 45291.8,
+          "ttft_ms": null
+        },
+        "model_calls": [
+          {
+            "stage": "router",
+            "provider": "ollama",
+            "model": "qwen3.5:4b-q4_K_M",
+            "mode": "native schema stream",
+            "first_content_ms": null,
+            "prompt_tokens": null,
+            "completion_tokens": null,
+            "error": "ReadTimeout",
+            "latency_ms": 45259.4
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "reply_to_conversation",
+          "finalize_response"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "local",
+    "router": "ollama:qwen3.5:4b-q4_K_M",
+    "answerer": "ollama:qwen3.5:4b-q4_K_M",
+    "id": "tommy-01",
+    "repeat": 2,
+    "route_correct": true,
+    "tool_correct": true,
+    "arguments_correct": true,
+    "numeric_correct": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 47.8,
+    "turns": [
+      {
+        "question": "Convert 300 g to kilograms.",
+        "request_question": "Convert 300 g to kilograms.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "300 g = 0.3 kg.",
+        "last_source": "The FastMCP convert_units tool converted that amount.",
+        "proposed_recipe": null,
+        "retrieval_recipe_id": null,
+        "allergies": [],
+        "turn_exclusions": [],
+        "discovery_matches": [],
+        "route": "mcp_tool",
+        "action": "convert_units",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": {
+          "ingredient_name": null,
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg"
+        },
+        "conversion_objectives": [],
+        "tool_calls": [],
+        "objectives": [],
+        "discovery_query": null,
+        "requested_diet_variant": null,
+        "saved_diets": [],
+        "turn_diets": [],
+        "replacements": [],
+        "evidence_check": {},
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "convert_units",
+        "tool_error": null,
+        "tool_latency_ms": 18.1,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 18.1,
+          "output guardrail": 0.0
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "nemo_input_passed": false,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg"
+        },
+        "tool_result": {
+          "amount": 300.0,
+          "from_unit": "g",
+          "to_unit": "kg",
+          "converted_amount": 0.3
+        },
+        "answer": "300 g = 0.3 kg.",
+        "telemetry": {
+          "groq_calls": 0,
+          "model_call_count": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 47.8,
+          "ttft_ms": null
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "convert_amount",
+          "remember_answer",
+          "finalize_response"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "local",
+    "router": "ollama:qwen3.5:4b-q4_K_M",
+    "answerer": "ollama:qwen3.5:4b-q4_K_M",
+    "id": "muneeb-04",
+    "repeat": 2,
+    "route_correct": true,
+    "selected_recipe_correct": true,
+    "reference_fragments_present": true,
+    "passed_checks": true,
+    "generation_outcome": "validated and cited",
+    "latency_ms": 4400.1,
+    "turns": [
+      {
+        "question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "request_question": "I have ground cumin instead of seeds for Mint Raita. How much should I add and which step can I skip?",
+        "resolved_recipe_id": "mint_raita",
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Use 1 g of ground cumin and skip the step toasting and grinding.",
+        "last_source": "Recipe passages from Mint Raita\n- substitutions",
+        "selected_recipe_id": "mint_raita",
+        "selected_recipe_title": "Mint Raita",
+        "selected_recipe_servings": 4,
+        "selected_recipe_ingredients": [
+          {
+            "name": "cumin seeds",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "cilantro",
+            "quantity": 8,
+            "unit": "g"
+          },
+          {
+            "name": "mint",
+            "quantity": 5,
+            "unit": "g"
+          },
+          {
+            "name": "green chili",
+            "quantity": 1,
+            "unit": "g"
+          },
+          {
+            "name": "garlic",
+            "quantity": 2,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 1.5,
+            "unit": "g"
+          },
+          {
+            "name": "lemon juice",
+            "quantity": 7.5,
+            "unit": "ml"
+          },
+          {
+            "name": "plain yogurt",
+            "quantity": 185,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 45,
+            "unit": "ml"
+          }
+        ],
+        "selected_recipe_steps": null,
+        "selected_recipe_adaptation": null,
+        "proposed_recipe": null,
+        "retrieval_recipe_id": "mint_raita",
+        "unresolved_recipe": false,
+        "allergies": [],
+        "turn_exclusions": [],
+        "discovery_matches": [],
+        "route": "retrieval",
+        "action": "retrieval",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "conversion_objectives": [],
+        "tool_calls": [],
+        "objectives": [],
+        "discovery_query": null,
+        "requested_diet_variant": null,
+        "selected_diet_variant": null,
+        "saved_diets": [],
+        "turn_diets": [],
+        "replacements": [],
+        "active_replacements": [],
+        "external_recipe": null,
+        "evidence_check": {
+          "local_identity_confirmed": true,
+          "candidate_count": 4,
+          "corrective_attempts": 0,
+          "matching_passages": 4
+        },
+        "selected_recipe_source": null,
+        "retrieved_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.799,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "generation_chunks": [
+          {
+            "text": "Substitutions for Mint Raita:\n- Instead of cumin seeds use ground cumin. Use 1 g ground cumin and skip toasting and grinding.",
+            "score": 0.914,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "substitutions",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Steps for Mint Raita:\n1. Toast the cumin seeds for 1 to 2 minutes, then grind them.\n2. Blend the herbs, chili, garlic, salt, lemon juice and ground seeds with the water.\n3. Whisk the yogurt smooth and stir in the green paste.",
+            "score": 0.841,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "steps",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Ingredients for Mint Raita (serves 4):\n- 1 g cumin seeds\n- 8 g cilantro\n- 5 g mint\n- 1 g green chili\n- 2 g garlic\n- 1.5 g salt\n- 7.5 ml lemon juice\n- 185 g plain yogurt\n- 45 ml water",
+            "score": 0.799,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "ingredients",
+            "strategy": "section",
+            "reranked": false
+          },
+          {
+            "text": "Mint Raita. Pakistani dish. Serves 4. Cooking time: 10 minutes. About 30 kcal per serving. Dietary: vegetarian, gluten-free. Allergens: milk.",
+            "score": 0.739,
+            "recipe_id": "mint_raita",
+            "title": "Mint Raita",
+            "section": "overview",
+            "strategy": "section",
+            "reranked": false
+          }
+        ],
+        "tool_name": null,
+        "tool_error": null,
+        "tool_latency_ms": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "vector search": 28.9,
+          "retrieval": 29.0,
+          "generation": 4283.6,
+          "output guardrail": 0.0
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "nemo_input_passed": false,
+        "generation_outcome": "validated and cited",
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "Use 1 g of ground cumin and skip the step toasting and grinding.",
+        "telemetry": {
+          "groq_calls": 0,
+          "model_call_count": 1,
+          "prompt_tokens": 502,
+          "completion_tokens": 29,
+          "latency_ms": 4400.1,
+          "ttft_ms": 865.4
+        },
+        "model_calls": [
+          {
+            "stage": "answerer",
+            "provider": "ollama",
+            "model": "qwen3.5:4b-q4_K_M",
+            "mode": "native schema stream",
+            "first_content_ms": 865.4,
+            "prompt_tokens": 502,
+            "completion_tokens": 29,
+            "load_ms": 17.18,
+            "tokens_per_second": 8.49,
+            "latency_ms": 4283.6
+          }
+        ],
+        "graph_stages": [
+          "plan_request",
+          "retrieve_recipe",
+          "answer_retrieval",
+          "complete_secondary_objectives",
+          "remember_answer",
+          "finalize_response"
+        ]
+      }
+    ]
+  },
+  {
+    "preset": "local",
+    "router": "ollama:qwen3.5:4b-q4_K_M",
+    "answerer": "ollama:qwen3.5:4b-q4_K_M",
+    "id": "muneeb-06",
+    "repeat": 2,
+    "route_correct": true,
+    "remembered_batch": true,
+    "no_tool_or_retrieval": true,
+    "passed_checks": true,
+    "generation_outcome": null,
+    "latency_ms": 5.4,
+    "turns": [
+      {
+        "question": "Scale Chapati to 10 servings.",
+        "request_question": "Scale Chapati to 10 servings.",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": null,
+        "conversation_message": null,
+        "last_answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Chapati (Whole Wheat Roti).",
+        "selected_recipe_id": "chapati",
+        "selected_recipe_title": "Chapati (Whole Wheat Roti)",
+        "selected_recipe_servings": 10,
+        "selected_recipe_ingredients": [
+          {
+            "name": "atta flour",
+            "quantity": 560.0,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 3.0,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 454.0,
+            "unit": "ml"
+          }
+        ],
+        "selected_recipe_steps": null,
+        "selected_recipe_adaptation": null,
+        "proposed_recipe": null,
+        "retrieval_recipe_id": null,
+        "unresolved_recipe": false,
+        "allergies": [],
+        "turn_exclusions": [],
+        "discovery_matches": [],
+        "route": "mcp_tool",
+        "action": "mcp_tool",
+        "target_servings": 10.0,
+        "requested_recipe": "Chapati",
+        "conversion": null,
+        "conversion_objectives": [],
+        "tool_calls": [],
+        "objectives": [
+          {
+            "objective": "scale",
+            "status": "completed",
+            "servings": 10
+          }
+        ],
+        "discovery_query": null,
+        "requested_diet_variant": null,
+        "selected_diet_variant": null,
+        "saved_diets": [],
+        "turn_diets": [],
+        "replacements": [],
+        "active_replacements": [],
+        "external_recipe": null,
+        "evidence_check": {},
+        "selected_recipe_source": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": "scale_recipe",
+        "tool_error": null,
+        "tool_latency_ms": 49.5,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "routing": 0.0,
+          "mcp": 49.5,
+          "output guardrail": 0.0
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "nemo_input_passed": false,
+        "generation_outcome": null,
+        "tool_arguments": {
+          "recipe_id": "chapati",
+          "target_servings": 10
+        },
+        "tool_result": {
+          "recipe_id": "chapati",
+          "title": "Chapati (Whole Wheat Roti)",
+          "servings": 10,
+          "ingredients": [
+            {
+              "name": "atta flour",
+              "quantity": 560.0,
+              "unit": "g"
+            },
+            {
+              "name": "salt",
+              "quantity": 3.0,
+              "unit": "g"
+            },
+            {
+              "name": "water",
+              "quantity": 454.0,
+              "unit": "ml"
+            }
+          ]
+        },
+        "answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "telemetry": {
+          "groq_calls": 0,
+          "model_call_count": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 153.8,
+          "ttft_ms": null
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "scale_selected_recipe",
+          "complete_secondary_objectives",
+          "remember_answer",
+          "finalize_response"
+        ]
+      },
+      {
+        "question": "Which recipe did we pick?",
+        "request_question": "Which recipe did we pick?",
+        "resolved_recipe_id": null,
+        "pending_request": null,
+        "pantry_items": [],
+        "conversation_intent": "current_recipe",
+        "conversation_message": null,
+        "last_answer": "Chapati (Whole Wheat Roti) scaled to 10 servings\n- 560 g atta flour\n- 3 g salt\n- 454 ml water",
+        "last_source": "The FastMCP scale_recipe tool scaled the saved recipe for Chapati (Whole Wheat Roti).",
+        "selected_recipe_id": "chapati",
+        "selected_recipe_title": "Chapati (Whole Wheat Roti)",
+        "selected_recipe_servings": 10,
+        "selected_recipe_ingredients": [
+          {
+            "name": "atta flour",
+            "quantity": 560.0,
+            "unit": "g"
+          },
+          {
+            "name": "salt",
+            "quantity": 3.0,
+            "unit": "g"
+          },
+          {
+            "name": "water",
+            "quantity": 454.0,
+            "unit": "ml"
+          }
+        ],
+        "selected_recipe_steps": null,
+        "selected_recipe_adaptation": null,
+        "proposed_recipe": null,
+        "retrieval_recipe_id": null,
+        "unresolved_recipe": false,
+        "allergies": [],
+        "turn_exclusions": [],
+        "discovery_matches": [],
+        "route": "conversation",
+        "action": "conversation",
+        "target_servings": null,
+        "requested_recipe": null,
+        "conversion": null,
+        "conversion_objectives": [],
+        "tool_calls": [],
+        "objectives": [],
+        "discovery_query": null,
+        "requested_diet_variant": null,
+        "selected_diet_variant": null,
+        "saved_diets": [],
+        "turn_diets": [],
+        "replacements": [],
+        "active_replacements": [],
+        "external_recipe": null,
+        "evidence_check": {},
+        "selected_recipe_source": null,
+        "retrieved_chunks": [],
+        "generation_chunks": [],
+        "tool_name": null,
+        "tool_error": null,
+        "tool_latency_ms": null,
+        "model_error": null,
+        "direct_answer": false,
+        "component_ms": {
+          "output guardrail": 0.0
+        },
+        "substitution_ingredient": null,
+        "guardrail": null,
+        "nemo_input_passed": false,
+        "generation_outcome": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "answer": "You selected Chapati (Whole Wheat Roti) for 10 servings.",
+        "telemetry": {
+          "groq_calls": 0,
+          "model_call_count": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "latency_ms": 5.4,
+          "ttft_ms": null
+        },
+        "model_calls": [],
+        "graph_stages": [
+          "plan_request",
+          "reply_to_conversation",
+          "finalize_response"
+        ]
+      }
+    ]
+  }
+]
