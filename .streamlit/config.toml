@@ -1,0 +1,13 @@
+[theme.light]
+primaryColor = "#42634D"
+backgroundColor = "#FAF9F6"
+secondaryBackgroundColor = "#EEECE6"
+textColor = "#243C2C"
+
+[theme.dark]
+primaryColor = "#A6C8AE"
+backgroundColor = "#171D19"
+secondaryBackgroundColor = "#222B25"
+textColor = "#F2EFE8"
+[client]
+toolbarMode = "minimal"

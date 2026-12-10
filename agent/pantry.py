@@ -24,7 +24,7 @@ TIME_LIMIT = re.compile(rf"\b(?:(?P<strict>{STRICT_TIME})|{INCLUSIVE_TIME})\s+{M
 DISCOVERY_REQUEST = re.compile(
     r"^\s*(?:(?:can|could|would) you\s+)?(?:please\s+)?"
     r"(?:suggest|recommend|find|show|give)\s+(?:(?:me|us)\s+)?(?:(?:a|an|some|all)\s+)?"
-    r"(?:(?P<filters>[\w-]+(?:[\s,]+[\w-]+)*)\s+)?(?:recipes?|dishes?|meals?)\b"
+    r"(?:(?P<filters>[\w-]+(?:[\s,]+[\w-]+)*)\s+)?(?:recipes?|dish(?:es)?|meals?)\b"
     r"(?P<tail>[^.!?]*)[.!?]?\s*$",
     re.IGNORECASE,
 )
@@ -48,6 +48,8 @@ def ingredients_in_request(question: str) -> list[str]:
     if not match:
         return []
     text = TIME_LIMIT.sub("", match["items"]).strip(" ,.?!")
+    text = re.split(r"\s*(?:[.?!]|\b(?:and make it|it must be|preferably|but (?:keep it|no))\b)", text,
+                    maxsplit=1, flags=re.I)[0].strip(" ,")
     if not PANTRY_REFERENCE.fullmatch(text):
         return pantry_items(text)
     declaration = question[:match.start()].strip().rstrip(".!?").strip()
@@ -68,6 +70,14 @@ def looks_like_discovery(question: str) -> bool:
 
 def _filter_name(text: str) -> str:
     return re.sub(r"[-\s]+", " ", text.strip().casefold())
+
+
+def pantry_filters(question: str, recipes: list[dict]) -> dict:
+    cleaned = _filter_name(question)
+    diet = sorted(tag for tag in DIETARY_TAGS if re.search(rf"\b{re.escape(_filter_name(tag))}\b", cleaned))
+    cuisine = sorted({recipe["cuisine"] for recipe in recipes
+                      if re.search(rf"\b{re.escape(_filter_name(recipe['cuisine']))}\b", cleaned)})
+    return {key: values for key, values in (("diet", diet), ("cuisine", cuisine)) if values}
 
 
 def find_discovery_matches(question: str, recipes: list[dict]) -> list[dict] | None:
@@ -101,7 +111,7 @@ def find_discovery_matches(question: str, recipes: list[dict]) -> list[dict] | N
         if not required_tags.issubset(recipe["dietary_tags"]):
             continue
         minutes = recipe["cooking_time_min"]
-        if max_time is not None and (minutes > max_time or (strict and minutes == max_time)):
+        if max_time is not None and (recipe.get("time_prerequisite") or minutes > max_time or (strict and minutes == max_time)):
             continue
         matches.append(recipe)
     return sorted(matches, key=lambda recipe: (recipe["cooking_time_min"], recipe["title"].casefold()))

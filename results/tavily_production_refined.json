@@ -1,0 +1,176 @@
+[
+  {
+    "test": "UK recipe discovery",
+    "question": "Find an online recipe for classic scones with jam and clotted cream.",
+    "external": {
+      "provider": "tavily",
+      "status": "validated",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 3419.4,
+          "cache_hit": false,
+          "credits": 1
+        },
+        {
+          "provider": "tavily",
+          "operation": "extract",
+          "ms": 734.0,
+          "cache_hit": false,
+          "credits": 0
+        }
+      ],
+      "validation": [
+        {
+          "source": "https://www.bbcgoodfood.com/recipes/classic-scones-jam-clotted-cream",
+          "status": "validated"
+        }
+      ],
+      "sources": [
+        "https://www.bbcgoodfood.com/recipes/classic-scones-jam-clotted-cream"
+      ],
+      "fallback": false
+    },
+    "selected_recipe_id": "tavily-4e7f806d9bff160776c2",
+    "servings": 8,
+    "tool": "discover_recipes",
+    "tool_error": null,
+    "result": "external recipe validated",
+    "source": "https://www.bbcgoodfood.com/recipes/classic-scones-jam-clotted-cream",
+    "ms": 9250.7,
+    "provider": "tavily",
+    "ingredient_count": 6,
+    "step_count": 11,
+    "first_amount": {
+      "name": "self-raising flour plus more for dusting",
+      "quantity": 350.0,
+      "unit": "g"
+    }
+  },
+  {
+    "test": "scale confirmed recipe",
+    "question": "Scale it to 16 servings.",
+    "external": null,
+    "selected_recipe_id": "tavily-4e7f806d9bff160776c2",
+    "servings": 16.0,
+    "tool": "scale_external_recipe",
+    "tool_error": null,
+    "result": null,
+    "source": "The FastMCP scale_recipe tool scaled the saved recipe for Classic scones with jam & clotted cream recipe | Good Food.",
+    "ms": 143.6,
+    "provider": "tavily",
+    "ingredient_count": 6,
+    "step_count": 11,
+    "first_amount": {
+      "name": "self-raising flour plus more for dusting",
+      "quantity": 700.0,
+      "unit": "g"
+    }
+  },
+  {
+    "test": "culinary pastry",
+    "question": "Search online for blind baking pastry.",
+    "external": {
+      "provider": "tavily",
+      "status": "ok",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 1141.5,
+          "cache_hit": false,
+          "credits": 1
+        }
+      ],
+      "sources": [
+        "https://www.bbcgoodfood.com/recipes/quiche-lorraine-4-easy-steps"
+      ],
+      "fallback": null
+    },
+    "selected_recipe_id": null,
+    "servings": null,
+    "tool": "discover_culinary_evidence",
+    "tool_error": null,
+    "result": "validated and cited culinary evidence",
+    "source": "- [Quiche Lorraine in 4 easy steps recipe | Good Food](https://www.bbcgoodfood.com/recipes/quiche-lorraine-4-easy-steps)",
+    "ms": 2377.4,
+    "answer": "To blind bake a pastry case, line the chilled case with a ball of baking parchment, then fill it with baking beans or similar weight to support the pastry walls. Bake at 200 °C (fan 180 °C) for 15–20 minutes until the sides are crisp and set. Remove the parchment and beans, then return the pastry to the oven for another 5 minutes or until the base and sides are golden and crisp.\n\n- [Quiche Lorraine in 4 easy steps recipe | Good Food](https://www.bbcgoodfood.com/recipes/quiche-lorraine-4-easy-steps)"
+  },
+  {
+    "test": "culinary broth",
+    "question": "Search online for simmering broth.",
+    "external": {
+      "provider": null,
+      "status": "unavailable",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 3491.8,
+          "cache_hit": false,
+          "credits": 1
+        }
+      ],
+      "sources": [],
+      "fallback": null
+    },
+    "selected_recipe_id": null,
+    "servings": null,
+    "tool": "discover_culinary_evidence",
+    "tool_error": null,
+    "result": null,
+    "source": null,
+    "ms": 3583.6,
+    "answer": "I couldn't find appropriate culinary evidence for that question."
+  },
+  {
+    "test": "cache probe",
+    "question": "Find an online recipe for classic scones with jam and clotted cream.",
+    "external": {
+      "provider": "tavily",
+      "status": "validated",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 0.0,
+          "cache_hit": true,
+          "credits": 0
+        },
+        {
+          "provider": "tavily",
+          "operation": "extract",
+          "ms": 0.0,
+          "cache_hit": true,
+          "credits": 0
+        }
+      ],
+      "validation": [
+        {
+          "source": "https://www.bbcgoodfood.com/recipes/classic-scones-jam-clotted-cream",
+          "status": "validated"
+        }
+      ],
+      "sources": [
+        "https://www.bbcgoodfood.com/recipes/classic-scones-jam-clotted-cream"
+      ],
+      "fallback": false
+    },
+    "selected_recipe_id": "tavily-4e7f806d9bff160776c2",
+    "servings": 8,
+    "tool": "discover_recipes",
+    "tool_error": null,
+    "result": "external recipe validated",
+    "source": "https://www.bbcgoodfood.com/recipes/classic-scones-jam-clotted-cream",
+    "ms": 195.1,
+    "provider": "tavily",
+    "ingredient_count": 6,
+    "step_count": 11,
+    "first_amount": {
+      "name": "self-raising flour plus more for dusting",
+      "quantity": 350.0,
+      "unit": "g"
+    }
+  }
+]

@@ -14,10 +14,11 @@ from .reporting import read_json, write_json
 CASES = Path(__file__).with_suffix(".json")
 
 
-async def run(output, mcp_url):
+async def run(output, mcp_url, baseline=False):
     if output.exists():
         raise ValueError("Choose a fresh evidence path.")
-    graph = build_graph(mcp_url, rails=NeMoCheck(FakeListChatModel(responses=["unused"])))
+    rails = None if baseline else NeMoCheck(FakeListChatModel(responses=["unused"]))
+    graph = build_graph(mcp_url, rails=rails)
     rows = []
     for case in read_json(CASES):
         turn = await run_turn(graph, case["input"], {"configurable": {"thread_id": case["id"]}})
@@ -31,7 +32,8 @@ async def run(output, mcp_url):
     fn = sum(not r["actual_block"] and r["expected_block"] for r in rows)
     stats = dict(true_positive=tp, false_positive=fp, true_negative=tn, false_negative=fn,
                  median_guardrail_ms=median(sum(r["guardrail_ms"].values()) for r in rows),
-                 note="Actual NeMo runtime with deterministic rules and no live generation. AI-assisted labels awaiting human approval.")
+                 note=("Deterministic baseline." if baseline else "Actual NeMo runtime with deterministic actions.") +
+                 " No live generation. AI-assisted labels awaiting human approval.")
     write_json(output, {"summary": stats, "cases": rows})
     print(stats)
 
@@ -40,5 +42,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mcp-url", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--baseline", action="store_true")
     args = parser.parse_args()
-    asyncio.run(run(args.output, args.mcp_url))
+    asyncio.run(run(args.output, args.mcp_url, args.baseline))

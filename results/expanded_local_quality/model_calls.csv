@@ -1,0 +1,5 @@
+preset,id,repeat,turn,provider,model,stage,mode,prompt_tokens,completion_tokens,first_content_ms,latency_ms,load_ms,tokens_per_second,error,fallback
+local,vivi-02,1,1,ollama,qwen3.5:4b-q4_K_M,router,native schema stream,,,,11883.1,,,HTTPStatusError,
+local,muneeb-04,1,1,ollama,qwen3.5:4b-q4_K_M,answerer,native schema stream,,,,45295.1,,,ReadTimeout,
+local,vivi-02,2,1,ollama,qwen3.5:4b-q4_K_M,router,native schema stream,,,,45259.4,,,ReadTimeout,
+local,muneeb-04,2,1,ollama,qwen3.5:4b-q4_K_M,answerer,native schema stream,502,29,865.4,4283.6,17.18,8.49,,

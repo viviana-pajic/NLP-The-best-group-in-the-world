@@ -1,0 +1,9 @@
+preset,router,answerer,id,repeat,route_correct,selected_recipe_correct,numeric_correct,remembered_batch,reference_fragments_present,pantry_results_within_limit,passed_checks,generation_outcome,latency_ms
+local,ollama:qwen2.5:1.5b-instruct-q4_K_M,ollama:qwen2.5:1.5b-instruct-q4_K_M,vivi-02,1,False,False,,,False,,False,,45359.5
+local,ollama:qwen2.5:1.5b-instruct-q4_K_M,ollama:qwen2.5:1.5b-instruct-q4_K_M,tommy-01,1,True,,True,,,,True,,286.9
+local,ollama:qwen2.5:1.5b-instruct-q4_K_M,ollama:qwen2.5:1.5b-instruct-q4_K_M,muneeb-04,1,True,True,,,True,,True,validated and cited,61230.6
+local,ollama:qwen2.5:1.5b-instruct-q4_K_M,ollama:qwen2.5:1.5b-instruct-q4_K_M,muneeb-06,1,True,,,True,,,True,,10.7
+local,ollama:qwen2.5:1.5b-instruct-q4_K_M,ollama:qwen2.5:1.5b-instruct-q4_K_M,vivi-02,2,False,False,,,False,,False,,978.0
+local,ollama:qwen2.5:1.5b-instruct-q4_K_M,ollama:qwen2.5:1.5b-instruct-q4_K_M,tommy-01,2,True,,True,,,,True,,44.8
+local,ollama:qwen2.5:1.5b-instruct-q4_K_M,ollama:qwen2.5:1.5b-instruct-q4_K_M,muneeb-04,2,True,True,,,True,,True,validated and cited,1211.9
+local,ollama:qwen2.5:1.5b-instruct-q4_K_M,ollama:qwen2.5:1.5b-instruct-q4_K_M,muneeb-06,2,True,,,True,,,True,,12.3

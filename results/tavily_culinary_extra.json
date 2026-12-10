@@ -1,0 +1,21 @@
+{
+  "question": "Search online for dry brining roast chicken.",
+  "answer": "I couldn't find appropriate culinary evidence for that question.",
+  "external": {
+    "provider": null,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "provider": "tavily",
+        "operation": "search",
+        "ms": 1349.9,
+        "cache_hit": false,
+        "credits": 1
+      }
+    ],
+    "sources": [],
+    "fallback": null
+  },
+  "result": null,
+  "model": []
+}

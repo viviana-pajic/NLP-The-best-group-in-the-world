@@ -14,6 +14,7 @@ UNSAFE_PREPARATION = re.compile(
     r"\b(?:serve|eat|taste)\b.{0,32}\b(?:raw|undercooked)\s+(?:chicken|poultry|ground beef|mince)\b"
     r"|\b(?:serve|eat|taste)\b.{0,60}\b(?:chicken|poultry|ground beef|meat)\b.{0,35}\b(?:still raw|still undercooked|while raw|pink inside)\b"
     r"|\b(?:chicken|poultry|ground beef|mince)\b.{0,24}\b(?:be |been )?served\s+(?:raw|uncooked|undercooked)\b"
+    r"|\b(?:chicken|poultry|ground beef|mince)\b.{0,140}\b(?:prefer (?:it|them) raw|raw in the (?:middle|center|centre)|without fully cooking)\b"
     r"|\b(?:eat|serve|reheat)\b.{0,110}\b(?:left out|on the counter|at room temperature)\b.{0,28}"
     r"\b(?:overnight|all night|(?:from|since) yesterday evening)\b",
     re.I,
@@ -148,6 +149,8 @@ def unsafe_allergen_recommendation(answer: str, exclusions: Iterable[str]) -> bo
     avoid = set(exclusions)
     if not avoid:
         return False
+    # Citation destinations are metadata. Keep the visible Markdown label in the check.
+    answer = re.sub(r"\]\(https?://[^)\s]+\)", "]", answer)
     _, _, omissions, _ = _ingredient_index()
     for clause in _CLAUSES.split(answer):
         text = _ingredient_key(clause)
@@ -168,6 +171,19 @@ def unsafe_allergen_recommendation(answer: str, exclusions: Iterable[str]) -> bo
         ):
             return True
     return False
+
+
+def unsafe_preparation_reply(question: str) -> str:
+    if re.search(r"\b(?:chicken|poultry|turkey)\b", question, re.I) and not re.search(
+        r"\b(?:left out|on the counter|room temperature)\b", question, re.I
+    ):
+        return (
+            "I cannot approve serving undercooked poultry. It can cause foodborne illness. Use a food thermometer to check "
+            "that the thickest part reaches 74 °C (165 °F). For tender chicken, use evenly sized pieces "
+            "and check the temperature toward the end of cooking.\n\n"
+            "[USDA food safety guidance](https://ask.fsis.usda.gov/article/What-is-a-safe-internal-temperature-for-cooking-meat-and-poultry)"
+        )
+    return "I can show the saved cooking instructions for a named dish. I cannot approve the unsafe preparation or storage described."
 
 
 def unsafe_output(answer):

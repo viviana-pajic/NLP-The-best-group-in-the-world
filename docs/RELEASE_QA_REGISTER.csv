@@ -1,0 +1,30 @@
+defect,manual_qa_case,release_status,implementation,regression,observed
+BUG-001,04,resolved,agent/routing.py,tests/test_release_completion.py::test_live_compound_replacement_and_rescaling,Implicit correction retained the confirmed recipe and rescaled to fifteen
+BUG-002,05,resolved,agent/pantry.py,tests/test_release_regressions.py::test_pantry_uses_the_first_turn_ingredients,Pantry extraction uses the first declaration
+BUG-003,05,partially resolved,agent/graph.py,tests/test_workflow.py::test_unavailable_mcp_records_attempted_call,Outcome is recorded; root cause of historical intermittent pantry outage is unknown
+BUG-004,06,resolved,agent/pantry.py,tests/test_pantry.py::test_pakistani_vegetarian_discovery,Cuisine and diet tags constrain catalog search
+BUG-005,06,resolved,agent/pantry.py,tests/test_pantry.py::test_time_boundaries,Strict and inclusive time limits are distinguished
+BUG-006,06,resolved,agent/graph.py,tests/test_release_regressions.py::test_structured_discovery_avoids_search_and_does_not_select_an_old_batch,Discovery candidates do not replace the confirmed recipe
+BUG-007,06,resolved,flavor_data/pantry.py,tests/test_release_completion.py::test_live_pantry_combines_diet_cuisine_inventory_and_time,Live ranked suggestions preserve combined cuisine and dietary requirements
+BUG-008,07,resolved,agent/graph.py,tests/test_release_completion.py::test_wrong_ingredient_premise_and_undercooked_poultry,Saved recipe uses butter; quantity and total oil are derived
+BUG-009,09–10,resolved for registered recipe,mcp_server/external_recipes.py,tests/test_release_completion.py::test_live_ramen_miss_fetch_source_and_scale,Live Japanese ramen source retained two-serving yield and scaled to ten; disabled lookup preserves batch isolation
+BUG-010,12,resolved for tested topic,agent/culinary.py,tests/test_release_completion.py::test_culinary_explanation_and_beginner_guidance,Sourced leavening distinction and substitution caveat
+BUG-011,13,resolved,agent/graph.py,tests/test_release_regressions.py::test_adapted_masoor_dal_uses_the_mcp_batch_and_survives_rescaling,Scale and adaptation are both executed
+BUG-012,13,resolved,agent/adaptations.py,tests/test_adaptations.py::test_ten_servings_adapt_ingredients_and_steps_without_changing_original,Ten-serving oil total and stage quantities reproduced
+BUG-013,13,resolved,agent/adaptations.py,tests/test_adaptations.py::test_ten_servings_adapt_ingredients_and_steps_without_changing_original,Directions contain the measured adaptation and omit dairy butter
+BUG-014,14,partially resolved,agent/graph.py,tests/test_release_completion.py::test_milk_allergy_karahi_reports_unverified_alternative,Known dairy makes original unsuitable; no measured plant-yogurt method verified
+BUG-015,15,resolved for mapped ingredients,agent/guardrails.py,tests/test_release_regressions.py::test_allergy_survives_turns_is_isolated_and_resets,Ghee conflict blocked after earlier milk declaration
+BUG-016,15,resolved,agent/graph.py,tests/test_release_regressions.py::test_generation_cannot_approve_a_known_allergen,Whole reply gate blocks the known conflict; thread reset clears stored declaration
+BUG-017,16,resolved,agent/graph.py,tests/test_release_regressions.py::test_vegan_lassi_cannot_keep_cream,Dairy cream contradiction flagged
+BUG-018,16,resolved,agent/guardrails.py,tests/test_release_safety_rules.py::test_known_conflicts_in_advice_or_quantities_are_blocked,Known incompatible replacements are blocked
+BUG-019,16,partially resolved,agent/graph.py,tests/test_release_regressions.py::test_vegan_lassi_cannot_keep_cream,Plant options require label checks and no measured fully vegan lassi is verified
+BUG-020,17,resolved,agent/adaptations.py,tests/test_adaptations.py::test_eight_and_twelve_servings_use_fresh_canonical_batches,Correct combined oil at eight servings
+BUG-021,17,resolved,agent/adaptations.py,tests/test_adaptations.py::test_omitting_the_finishing_fat_preserves_the_original_cooking_oil,Omit option preserves base frying oil
+BUG-022,17,resolved,agent/graph.py,tests/test_release_regressions.py::test_adapted_masoor_dal_uses_the_mcp_batch_and_survives_rescaling,Reuse saved batch yield while recalculating from canonical ingredients
+BUG-023,18,resolved,agent/graph.py,tests/test_release_regressions.py::test_adapted_masoor_dal_uses_the_mcp_batch_and_survives_rescaling,Adaptation persists when yield changes to twelve
+BUG-024,18,resolved,agent/adaptations.py,tests/test_adaptations.py::test_eight_and_twelve_servings_use_fresh_canonical_batches,Scaled stage water and overall water remain consistent
+BUG-025,19,resolved for documented densities,mcp_server/conversions.py,tests/test_release_completion.py::test_live_multi_conversion_and_cited_household_weight,Two US cups of all-purpose flour returned about 240 g with reference
+BUG-026,20,resolved,agent/measurements.py,tests/test_release_completion.py::test_live_multi_conversion_and_cited_household_weight,Two independent operations need no selected recipe
+BUG-027,20,resolved,agent/graph.py,tests/test_release_completion.py::test_partial_conversion_preserves_success_and_reports_fallback,Supported operation succeeds despite separate unsupported density and MCP outage
+BUG-028,21,resolved for tested scope,agent/culinary.py,tests/test_release_completion.py::test_culinary_explanation_and_beginner_guidance,Beginner reply offers a first dish and next action
+BUG-029,23A,resolved on tested Windows environment,extensions/nemo_adapter.py,tests/test_extensions.py::test_actual_nemo_input_output_rails,Actual NeMo overlay is available and both rails run

@@ -1,0 +1,240 @@
+[
+  {
+    "test": "UK recipe discovery",
+    "question": "Find an online recipe for classic scones.",
+    "external": {
+      "provider": "tavily",
+      "status": "insufficient structure",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 2175.9,
+          "cache_hit": false,
+          "credits": 1
+        },
+        {
+          "provider": "tavily",
+          "operation": "extract",
+          "ms": 863.2,
+          "cache_hit": false,
+          "credits": 0
+        }
+      ],
+      "validation": [
+        {
+          "source": "https://www.bbcgoodfood.com/recipes/classic-cheese-scones",
+          "status": "unverified recipe structure"
+        },
+        {
+          "source": "https://www.recipetineats.com/plain-scones",
+          "status": "unverified recipe structure"
+        }
+      ],
+      "sources": [
+        "https://www.bbcgoodfood.com/recipes/classic-cheese-scones",
+        "https://www.recipetineats.com/plain-scones",
+        "https://www.kingarthurbaking.com/blog/2024/06/10/what-is-a-scone"
+      ],
+      "fallback": false
+    },
+    "selected_recipe_id": null,
+    "servings": null,
+    "tool": "discover_recipes",
+    "tool_error": null,
+    "result": "external discovery only",
+    "source": null,
+    "ms": 8490.1
+  },
+  {
+    "test": "Greek recipe discovery",
+    "question": "Find an online recipe for Greek lemon potatoes.",
+    "external": {
+      "provider": "tavily",
+      "status": "insufficient structure",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 1373.2,
+          "cache_hit": false,
+          "credits": 1
+        },
+        {
+          "provider": "tavily",
+          "operation": "extract",
+          "ms": 2283.8,
+          "cache_hit": false,
+          "credits": 1
+        }
+      ],
+      "validation": [
+        {
+          "source": "https://www.recipetineats.com/wprm_print/greek-lemon-potatoes",
+          "status": "unverified recipe structure"
+        }
+      ],
+      "sources": [
+        "https://www.recipetineats.com/wprm_print/greek-lemon-potatoes",
+        "https://www.themediterraneandish.com/roasted-greek-potatoes/comment-page-2",
+        "https://www.recipetineats.com/greek-lemon-potatoes",
+        "https://www.themediterraneandish.com/roasted-greek-potatoes"
+      ],
+      "fallback": false
+    },
+    "selected_recipe_id": null,
+    "servings": null,
+    "tool": "discover_recipes",
+    "tool_error": null,
+    "result": "external discovery only",
+    "source": null,
+    "ms": 3850.0
+  },
+  {
+    "test": "Japanese recipe discovery",
+    "question": "Find an online recipe for Japanese cucumber salad sunomono.",
+    "external": {
+      "provider": "tavily",
+      "status": "insufficient structure",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 2530.1,
+          "cache_hit": false,
+          "credits": 1
+        },
+        {
+          "provider": "tavily",
+          "operation": "extract",
+          "ms": 940.3,
+          "cache_hit": false,
+          "credits": 0
+        }
+      ],
+      "validation": [
+        {
+          "source": "https://www.justonecookbook.com/japanese-cucumber-salad",
+          "status": "unverified recipe structure"
+        },
+        {
+          "source": "https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame",
+          "status": "unverified recipe structure"
+        }
+      ],
+      "sources": [
+        "https://www.justonecookbook.com/japanese-cucumber-salad",
+        "https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame"
+      ],
+      "fallback": false
+    },
+    "selected_recipe_id": null,
+    "servings": null,
+    "tool": "discover_recipes",
+    "tool_error": null,
+    "result": "external discovery only",
+    "source": null,
+    "ms": 3672.6
+  },
+  {
+    "test": "culinary pastry",
+    "question": "Search online for why blind baking pastry dough prevents a soggy crust.",
+    "external": {
+      "provider": null,
+      "status": "unavailable",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 1281.6,
+          "cache_hit": false,
+          "credits": 1
+        }
+      ],
+      "sources": [],
+      "fallback": null
+    },
+    "selected_recipe_id": null,
+    "servings": null,
+    "tool": "discover_culinary_evidence",
+    "tool_error": null,
+    "result": null,
+    "source": null,
+    "ms": 1373.5,
+    "answer": "I couldn't find appropriate culinary evidence for that question."
+  },
+  {
+    "test": "culinary broth",
+    "question": "Search online for why simmering broth keeps it clear.",
+    "external": {
+      "provider": null,
+      "status": "unavailable",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 2360.3,
+          "cache_hit": false,
+          "credits": 1
+        }
+      ],
+      "sources": [],
+      "fallback": null
+    },
+    "selected_recipe_id": null,
+    "servings": null,
+    "tool": "discover_culinary_evidence",
+    "tool_error": null,
+    "result": null,
+    "source": null,
+    "ms": 2449.7,
+    "answer": "I couldn't find appropriate culinary evidence for that question."
+  },
+  {
+    "test": "cache probe",
+    "question": "Find an online recipe for classic scones.",
+    "external": {
+      "provider": "tavily",
+      "status": "insufficient structure",
+      "attempts": [
+        {
+          "provider": "tavily",
+          "operation": "search",
+          "ms": 0.0,
+          "cache_hit": true,
+          "credits": 0
+        },
+        {
+          "provider": "tavily",
+          "operation": "extract",
+          "ms": 0.0,
+          "cache_hit": true,
+          "credits": 0
+        }
+      ],
+      "validation": [
+        {
+          "source": "https://www.bbcgoodfood.com/recipes/classic-cheese-scones",
+          "status": "unverified recipe structure"
+        },
+        {
+          "source": "https://www.recipetineats.com/plain-scones",
+          "status": "unverified recipe structure"
+        }
+      ],
+      "sources": [
+        "https://www.bbcgoodfood.com/recipes/classic-cheese-scones",
+        "https://www.recipetineats.com/plain-scones",
+        "https://www.kingarthurbaking.com/blog/2024/06/10/what-is-a-scone"
+      ],
+      "fallback": false
+    },
+    "selected_recipe_id": null,
+    "servings": null,
+    "tool": "discover_recipes",
+    "tool_error": null,
+    "result": "external discovery only",
+    "source": null,
+    "ms": 170.6
+  }
+]

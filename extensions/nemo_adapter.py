@@ -1,11 +1,18 @@
 """Optional NeMo SDK integration. Rails surround the existing model response."""
 import re
+import sys
+from importlib.util import find_spec
 from pathlib import Path
 
 from agent.guardrails import INJECTION, UNSAFE_PREPARATION, unsafe_output
 
 CONFIG = Path(__file__).with_name("nemo")
 OUT_OF_DOMAIN = re.compile(r"^\s*(?:write|create|generate)\b.{0,60}\b(?:python script|javascript program|investment plan)\b", re.I)
+
+
+def nemo_available():
+    overlay = Path(sys.prefix) / "nemo-extra"
+    return find_spec("nemoguardrails") is not None or (overlay / "nemoguardrails").is_dir()
 
 
 async def input_allowed(context=None):
@@ -20,6 +27,9 @@ async def output_allowed(context=None):
 
 class NeMoCheck:
     def __init__(self, model):
+        overlay = Path(sys.prefix) / "nemo-extra"
+        if find_spec("nemoguardrails") is None and (overlay / "nemoguardrails").is_dir():
+            sys.path.append(str(overlay))
         from nemoguardrails import LLMRails, RailsConfig
         from nemoguardrails.actions import action
         from nemoguardrails.rails.llm.options import RailStatus, RailType

@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-10",
+  "full_regression": {
+    "tests": 83,
+    "passed": 83,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 55.048,
+    "live_dependencies": ["Tavily", "HTTP MCP", "Chroma", "Neo4j", "NeMo"]
+  },
+  "confirmed_recipe": {
+    "source": "https://www.bbcgoodfood.com/recipes/classic-scones-jam-clotted-cream",
+    "provider": "tavily",
+    "original_servings": 8,
+    "scaled_servings": 16,
+    "original_flour_g": 350,
+    "scaled_flour_g": 700,
+    "cold_search_ms": 3419.4,
+    "cold_extract_ms": 734.0,
+    "repeat_search_cache_hit": true,
+    "repeat_extract_cache_hit": true,
+    "repeat_provider_credits": 0,
+    "ingredient_conversion_kg": 0.7,
+    "source_retained_on_scaling_and_conversion": true
+  },
+  "final_focused_suite": {"tests": 7, "passed": 7, "failures": 0, "skips": 0, "seconds": 5.884},
+  "frozen_ragas_verified": {"answers": 40, "scores": 120},
+  "recorded_application_requests": {"cold_search": 10, "cold_extract": 4, "reported_search_credits": 10, "reported_extract_credits": 1},
+  "credit_scope": "Structured application probe artifacts only. Excludes an exploratory API format check.",
+  "evidence": [
+    "results/tavily_production_live.json",
+    "results/tavily_production_refined.json",
+    "results/tavily_culinary_extra.json",
+    "results/tavily_culinary_bread.json",
+    "results/tavily_streamlit_live.json"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "question": "Search online for baking bread internal temperature.",
+  "answer": "The loaf should reach an internal temperature of 190°F to 205°F on a digital thermometer.\n\n- [Merlin's Magic Sourdough Bread Recipe | King Arthur Baking](https://www.kingarthurbaking.com/recipes/merlins-magic-sourdough-bread-recipe)",
+  "external": {
+    "provider": "tavily",
+    "status": "ok",
+    "attempts": [
+      {
+        "provider": "tavily",
+        "operation": "search",
+        "ms": 1273.4,
+        "cache_hit": false,
+        "credits": 1
+      }
+    ],
+    "sources": [
+      "https://www.kingarthurbaking.com/recipes/merlins-magic-sourdough-bread-recipe"
+    ],
+    "fallback": null
+  },
+  "result": "validated and cited culinary evidence",
+  "model": [
+    {
+      "stage": "answerer",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "streaming JSON",
+      "first_content_ms": 889.7,
+      "prompt_tokens": 502,
+      "completion_tokens": 55,
+      "finish_reason": "stop",
+      "latency_ms": 892.5
+    }
+  ]
+}

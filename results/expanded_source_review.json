@@ -1,0 +1,4584 @@
+[
+  {
+    "id": "alfajores_de_maicena",
+    "source": "https://especias51.com.ar/receta/alfajores-de-maicena",
+    "http": 200,
+    "recipe_card": {
+      "title": "Alfajores de maicena",
+      "yield": "24 alfajores",
+      "duration": "PT50M",
+      "published_ingredient_count": 12
+    },
+    "literal_metric_amount_screen": {
+      "flour": {
+        "local_quantity": 200,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cornstarch": {
+        "local_quantity": 300,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "baking powder": {
+        "local_quantity": 10,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "butter": {
+        "local_quantity": 150,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "powdered sugar": {
+        "local_quantity": 120,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "vanilla extract": {
+        "local_quantity": 5,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "dulce de leche": {
+        "local_quantity": 400,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "shredded coconut": {
+        "local_quantity": 120,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 24,
+    "local_time_min": 60,
+    "local_diets": [
+      "vegetarian"
+    ],
+    "local_ingredients": [
+      {
+        "name": "flour",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "cornstarch",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "baking powder",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "butter",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "powdered sugar",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "egg yolk",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "eggs",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "vanilla extract",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "dulce de leche",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "shredded coconut",
+        "quantity": 120,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "eggs",
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "milk",
+      "eggs"
+    ],
+    "check_label": {
+      "baking powder": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "aloo_anday",
+    "source": "https://www.teaforturmeric.com/scrambled-egg-and-potato-curry/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Aloo Anday Ki Bhujia (Bhurji)",
+      "yield": [
+        "4",
+        "4 servings"
+      ],
+      "duration": "PT35M",
+      "published_ingredient_count": 13
+    },
+    "literal_metric_amount_screen": {
+      "vegetable oil": {
+        "local_quantity": 54,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cumin seeds": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "onion": {
+        "local_quantity": 150,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "tomatoes": {
+        "local_quantity": 100,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "potatoes": {
+        "local_quantity": 320,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground cumin": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground coriander": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cayenne": {
+        "local_quantity": 1,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "turmeric": {
+        "local_quantity": 1.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 6,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cilantro": {
+        "local_quantity": 5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green chili": {
+        "local_quantity": 5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 40,
+    "local_diets": [
+      "vegetarian",
+      "gluten-free",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "vegetable oil",
+        "quantity": 54,
+        "unit": "g"
+      },
+      {
+        "name": "cumin seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "tomatoes",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "potatoes",
+        "quantity": 320,
+        "unit": "g"
+      },
+      {
+        "name": "ground cumin",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "ground coriander",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "cayenne",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "turmeric",
+        "quantity": 1.5,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "eggs",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "green chili",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "eggs"
+    ],
+    "declared_allergens": [
+      "eggs"
+    ],
+    "check_label": {
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "aloo_gobi",
+    "source": "https://www.teaforturmeric.com/aloo-gobi/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Cauliflower and Potato Curry (Aloo Gobi)",
+      "yield": [
+        "4",
+        "4 servings"
+      ],
+      "duration": "PT50M",
+      "published_ingredient_count": 19
+    },
+    "literal_metric_amount_screen": {
+      "vegetable oil": {
+        "local_quantity": 54,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cumin seeds": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "onion": {
+        "local_quantity": 150,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garlic": {
+        "local_quantity": 20,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ginger": {
+        "local_quantity": 8,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "tomatoes": {
+        "local_quantity": 160,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground coriander": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground cumin": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "turmeric": {
+        "local_quantity": 1.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cayenne": {
+        "local_quantity": 0.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "black pepper": {
+        "local_quantity": 0.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 6,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cauliflower": {
+        "local_quantity": 450,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "potatoes": {
+        "local_quantity": 250,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green chili": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "lemon juice": {
+        "local_quantity": 5,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "cilantro": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 50,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "gluten-free",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "vegetable oil",
+        "quantity": 54,
+        "unit": "g"
+      },
+      {
+        "name": "cumin seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "ginger",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "tomatoes",
+        "quantity": 160,
+        "unit": "g"
+      },
+      {
+        "name": "ground coriander",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "ground cumin",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "turmeric",
+        "quantity": 1.5,
+        "unit": "g"
+      },
+      {
+        "name": "cayenne",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "cauliflower",
+        "quantity": 450,
+        "unit": "g"
+      },
+      {
+        "name": "potatoes",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "green chili",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "lemon juice",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "aloo_palak",
+    "source": "https://www.teaforturmeric.com/easy-spinach-potato-curry-aloo-palak/",
+    "http": 200,
+    "recipe_card": {
+      "title": "30-Minute Aloo Palak (Spinach and Potato Curry)",
+      "yield": [
+        "3",
+        "3 servings"
+      ],
+      "duration": "PT30M",
+      "published_ingredient_count": 17
+    },
+    "literal_metric_amount_screen": {
+      "spinach": {
+        "local_quantity": 450,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "potatoes": {
+        "local_quantity": 250,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "vegetable oil": {
+        "local_quantity": 54,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cumin seeds": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "onion": {
+        "local_quantity": 150,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green chili": {
+        "local_quantity": 5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garlic": {
+        "local_quantity": 12,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ginger": {
+        "local_quantity": 5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "tomatoes": {
+        "local_quantity": 125,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground coriander": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground cumin": {
+        "local_quantity": 1,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "turmeric": {
+        "local_quantity": 1,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cayenne": {
+        "local_quantity": 0.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "lemon juice": {
+        "local_quantity": 5,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 3,
+    "local_time_min": 35,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "gluten-free",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "spinach",
+        "quantity": 450,
+        "unit": "g"
+      },
+      {
+        "name": "potatoes",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 54,
+        "unit": "g"
+      },
+      {
+        "name": "cumin seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "green chili",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "ginger",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "tomatoes",
+        "quantity": 125,
+        "unit": "g"
+      },
+      {
+        "name": "ground coriander",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "ground cumin",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "turmeric",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "cayenne",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "lemon juice",
+        "quantity": 5,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "begova_corba",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 6,
+    "local_time_min": 90,
+    "local_diets": [
+      "high-protein"
+    ],
+    "local_ingredients": [
+      {
+        "name": "chicken",
+        "quantity": 800,
+        "unit": "g"
+      },
+      {
+        "name": "carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "celery root",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "parsley root",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "dried okra",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "butter",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "flour",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "sour cream",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "parsley",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "water",
+        "quantity": 2,
+        "unit": "l"
+      }
+    ],
+    "mapped_allergens": [
+      "celery",
+      "eggs",
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "eggs",
+      "milk",
+      "celery"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "bhindi_masala",
+    "source": "https://www.teaforturmeric.com/bhindi-okra-curry/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Easy & Authentic Bhindi Masala (Okra Curry)",
+      "yield": [
+        "4",
+        "4 servings"
+      ],
+      "duration": "PT40M",
+      "published_ingredient_count": 15
+    },
+    "literal_metric_amount_screen": {
+      "fresh okra": {
+        "local_quantity": 454,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "vegetable oil": {
+        "local_quantity": 75,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "onion": {
+        "local_quantity": 180,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garlic": {
+        "local_quantity": 8,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ginger": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "tomatoes": {
+        "local_quantity": 240,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cumin seeds": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground coriander": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground cumin": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "turmeric": {
+        "local_quantity": 1.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cayenne": {
+        "local_quantity": 0.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green chili": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "lemon juice": {
+        "local_quantity": 2.5,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 40,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "gluten-free",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "fresh okra",
+        "quantity": 454,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "ginger",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "tomatoes",
+        "quantity": 240,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "cumin seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "ground coriander",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "ground cumin",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "turmeric",
+        "quantity": 1.5,
+        "unit": "g"
+      },
+      {
+        "name": "cayenne",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "green chili",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "lemon juice",
+        "quantity": 2.5,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "bosanski_lonac",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 6,
+    "local_time_min": 180,
+    "local_diets": [
+      "gluten-free",
+      "dairy-free",
+      "high-protein"
+    ],
+    "local_ingredients": [
+      {
+        "name": "stewing beef",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "lamb",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "potatoes",
+        "quantity": 800,
+        "unit": "g"
+      },
+      {
+        "name": "cabbage",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "carrot",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "onion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "tomatoes",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "garlic",
+        "quantity": 8,
+        "unit": "clove"
+      },
+      {
+        "name": "parsley",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "salt",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "water",
+        "quantity": 1,
+        "unit": "l"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "bosnian_grah",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 4,
+    "local_time_min": 110,
+    "local_diets": [
+      "gluten-free",
+      "dairy-free",
+      "high-protein"
+    ],
+    "local_ingredients": [
+      {
+        "name": "white beans",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "smoked beef",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "sweet paprika",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "tomato paste",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "bay leaf",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "water",
+        "quantity": 2,
+        "unit": "l"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {
+      "smoked beef": [],
+      "vegetable oil": [],
+      "tomato paste": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "burek",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 6,
+    "local_time_min": 75,
+    "local_diets": [
+      "high-protein"
+    ],
+    "local_ingredients": [
+      {
+        "name": "yufka",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "minced beef",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "plain yogurt",
+        "quantity": 500,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "milk"
+    ],
+    "check_label": {
+      "yufka": [],
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "cevapi",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 4,
+    "local_time_min": 150,
+    "local_diets": [
+      "high-protein"
+    ],
+    "local_ingredients": [
+      {
+        "name": "minced beef",
+        "quantity": 700,
+        "unit": "g"
+      },
+      {
+        "name": "minced lamb",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 3,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "baking soda",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "water",
+        "quantity": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "somun",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "onion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "kajmak",
+        "quantity": 150,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "milk"
+    ],
+    "check_label": {
+      "somun": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "chapati",
+    "source": "https://www.teaforturmeric.com/roti-chapati/",
+    "http": 200,
+    "recipe_card": {
+      "title": "EASY ROTI RECIPE (CHAPATI) - Puffs Every Time!",
+      "yield": [
+        "5",
+        "5 rotis"
+      ],
+      "duration": "PT20M",
+      "published_ingredient_count": 4
+    },
+    "literal_metric_amount_screen": {
+      "atta flour": {
+        "local_quantity": 280,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 1.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "water": {
+        "local_quantity": 227,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 5,
+    "local_time_min": 40,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "atta flour",
+        "quantity": 280,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 1.5,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 227,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [
+      "gluten"
+    ],
+    "declared_allergens": [
+      "gluten"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "chicken_karahi",
+    "source": "https://www.teaforturmeric.com/chicken-karahi/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Pakistani Chicken Karahi",
+      "yield": [
+        "6",
+        "6 servings"
+      ],
+      "duration": "PT45M",
+      "published_ingredient_count": 18
+    },
+    "literal_metric_amount_screen": {
+      "chicken": {
+        "local_quantity": 920,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "vegetable oil": {
+        "local_quantity": 54,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "onion": {
+        "local_quantity": 90,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garlic": {
+        "local_quantity": 32,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ginger": {
+        "local_quantity": 16,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green chili": {
+        "local_quantity": 12,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "tomatoes": {
+        "local_quantity": 650,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground coriander": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground cumin": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cayenne": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 7,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "plain yogurt": {
+        "local_quantity": 60,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "black pepper": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garam masala": {
+        "local_quantity": 1,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cilantro": {
+        "local_quantity": 3,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 6,
+    "local_time_min": 50,
+    "local_diets": [],
+    "local_ingredients": [
+      {
+        "name": "chicken",
+        "quantity": 920,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 54,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 32,
+        "unit": "g"
+      },
+      {
+        "name": "ginger",
+        "quantity": 16,
+        "unit": "g"
+      },
+      {
+        "name": "green chili",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "tomatoes",
+        "quantity": 650,
+        "unit": "g"
+      },
+      {
+        "name": "ground coriander",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "ground cumin",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "cayenne",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 7,
+        "unit": "g"
+      },
+      {
+        "name": "plain yogurt",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "garam masala",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk"
+    ],
+    "check_label": {
+      "vegetable oil": [],
+      "garam masala": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "chipa",
+    "source": "https://cuk-it.com/recetas/chipa/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Chipa Casero, simple y rico!",
+      "yield": "20",
+      "duration": null,
+      "published_ingredient_count": 8
+    },
+    "literal_metric_amount_screen": {
+      "cassava starch": {
+        "local_quantity": 300,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "butter": {
+        "local_quantity": 50,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "milk": {
+        "local_quantity": 50,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "orange juice": {
+        "local_quantity": 50,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "sardo cheese": {
+        "local_quantity": 50,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "pategras cheese": {
+        "local_quantity": 150,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 20,
+    "local_time_min": 30,
+    "local_diets": [
+      "gluten-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "cassava starch",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "butter",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "milk",
+        "quantity": 50,
+        "unit": "ml"
+      },
+      {
+        "name": "orange juice",
+        "quantity": 50,
+        "unit": "ml"
+      },
+      {
+        "name": "eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "sardo cheese",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "pategras cheese",
+        "quantity": 150,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "eggs",
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk",
+      "eggs"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "doodh_chai",
+    "source": "https://www.teaforturmeric.com/authentic-pakistani-chai/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Authentic Pakistani Chai",
+      "yield": [
+        "2",
+        "2 servings"
+      ],
+      "duration": null,
+      "published_ingredient_count": 5
+    },
+    "literal_metric_amount_screen": {
+      "water": {
+        "local_quantity": 295,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "milk": {
+        "local_quantity": 240,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "black tea leaves": {
+        "local_quantity": 3,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green cardamom": {
+        "local_quantity": 0.4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "sugar": {
+        "local_quantity": 8,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 2,
+    "local_time_min": 10,
+    "local_diets": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "water",
+        "quantity": 295,
+        "unit": "ml"
+      },
+      {
+        "name": "milk",
+        "quantity": 240,
+        "unit": "ml"
+      },
+      {
+        "name": "black tea leaves",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "green cardamom",
+        "quantity": 0.4,
+        "unit": "g"
+      },
+      {
+        "name": "sugar",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "empanadas_saltenas",
+    "source": "https://cocinerosargentinos.com/recetas/carne/empanadas-saltenas-4",
+    "http": 200,
+    "local_servings": 8,
+    "local_time_min": 120,
+    "local_diets": [],
+    "local_ingredients": [
+      {
+        "name": "flour",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "beef tallow",
+        "quantity": 125,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 600,
+        "unit": "ml"
+      },
+      {
+        "name": "stewing beef",
+        "quantity": 1000,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "bell pepper",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "potatoes",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "scallion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "ground cumin",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "chili flakes",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "sweet paprika",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "salt",
+        "quantity": 8,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "eggs",
+      "gluten"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "eggs"
+    ],
+    "check_label": {
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "ensalada_criolla",
+    "source": "https://www.paulinacocina.net/salsa-criolla-argentina/21716",
+    "http": 200,
+    "recipe_card": {
+      "title": "Salsa Criolla tradicional: clásico Argentino",
+      "yield": null,
+      "duration": null,
+      "published_ingredient_count": 0
+    },
+    "literal_metric_amount_screen": {
+      "apple cider vinegar": {
+        "local_quantity": 15,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "olive oil": {
+        "local_quantity": 30,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 10,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "gluten-free",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "tomatoes",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "bell pepper",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "apple cider vinegar",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {
+      "apple cider vinegar": [
+        "sulphites"
+      ]
+    },
+    "unmapped": []
+  },
+  {
+    "id": "faina",
+    "source": "https://cuadernoderecetas.com.ar/faina",
+    "http": 200,
+    "recipe_card": {
+      "title": "Fainá",
+      "yield": "8 porciones finas",
+      "duration": null,
+      "published_ingredient_count": 6
+    },
+    "literal_metric_amount_screen": {
+      "chickpea flour": {
+        "local_quantity": 250,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "water": {
+        "local_quantity": 750,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "olive oil": {
+        "local_quantity": 60,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "black pepper": {
+        "local_quantity": 1,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 8,
+    "local_time_min": 150,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "gluten-free",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "chickpea flour",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 750,
+        "unit": "ml"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "flan_de_dulce_de_leche",
+    "source": "https://www.laserenisima.com.ar/recetaslaserenisima/receta.php?receta=93-flan-de-dulce-de-leche",
+    "http": 200,
+    "local_servings": 6,
+    "local_time_min": 315,
+    "local_diets": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "milk",
+        "quantity": 500,
+        "unit": "ml"
+      },
+      {
+        "name": "dulce de leche",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "vanilla extract",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "egg yolk",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "name": "sugar",
+        "quantity": 260,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 25,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [
+      "eggs",
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk",
+      "eggs"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "guiso_de_lentejas",
+    "source": "https://www.granopampa.com/post/guiso-de-lentejas-casero-vegetariano-f%C3%A1cil",
+    "http": 200,
+    "local_servings": 4,
+    "local_time_min": 60,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "gluten-free",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "dried lentils",
+        "quantity": 190,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "bell pepper",
+        "quantity": 0.5,
+        "unit": "piece"
+      },
+      {
+        "name": "carrot",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "potatoes",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "tomatoes",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "water",
+        "quantity": 750,
+        "unit": "ml"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "humita_en_olla",
+    "source": "https://cocinerosargentinos.com/recetas/guisos-y-sopas/humita-en-olla-4",
+    "http": 200,
+    "local_servings": 4,
+    "local_time_min": 35,
+    "local_diets": [
+      "gluten-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "scallion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "bell pepper",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "sweet corn kernels",
+        "quantity": 800,
+        "unit": "g"
+      },
+      {
+        "name": "milk",
+        "quantity": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "cremoso cheese",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "cornstarch",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "dried oregano",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "chili flakes",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "ground cinnamon",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "water",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp"
+      }
+    ],
+    "mapped_allergens": [
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "kachumber",
+    "source": "https://www.teaforturmeric.com/kachumber-salad/",
+    "http": 200,
+    "recipe_card": {
+      "title": "SUPER SIMPLE KACHUMBER SALAD",
+      "yield": [
+        "4",
+        "4 servings"
+      ],
+      "duration": "PT5M",
+      "published_ingredient_count": 7
+    },
+    "literal_metric_amount_screen": {
+      "tomatoes": {
+        "local_quantity": 120,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cucumber": {
+        "local_quantity": 120,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "onion": {
+        "local_quantity": 35,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cilantro": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "lemon juice": {
+        "local_quantity": 10,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 1.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "black pepper": {
+        "local_quantity": 0.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 5,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "gluten-free",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "tomatoes",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "cucumber",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "lemon juice",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "salt",
+        "quantity": 1.5,
+        "unit": "g"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "lasagne_alla_bolognese",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 8,
+    "local_time_min": 210,
+    "local_diets": [],
+    "local_ingredients": [
+      {
+        "name": "lasagne sheets",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "minced beef",
+        "quantity": 450,
+        "unit": "g"
+      },
+      {
+        "name": "pancetta",
+        "quantity": 225,
+        "unit": "g"
+      },
+      {
+        "name": "carrot",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "celery",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "tomato passata",
+        "quantity": 450,
+        "unit": "g"
+      },
+      {
+        "name": "dry white wine",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "milk",
+        "quantity": 1.15,
+        "unit": "l"
+      },
+      {
+        "name": "butter",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "flour",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "parmesan",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "nutmeg",
+        "quantity": 1,
+        "unit": "pinch"
+      },
+      {
+        "name": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "mapped_allergens": [
+      "celery",
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "eggs",
+      "milk",
+      "celery"
+    ],
+    "check_label": {
+      "lasagne sheets": [
+        "eggs"
+      ],
+      "pancetta": [],
+      "tomato passata": [],
+      "dry white wine": [
+        "sulphites"
+      ]
+    },
+    "unmapped": []
+  },
+  {
+    "id": "locro_argentino",
+    "source": "https://alimentosargentinos.magyp.gob.ar/HomeAlimentos/seguridad-alimentaria-y-nutricion/pdf/DAA_Recetario_de_Legumbres.pdf#page=49",
+    "http": 403,
+    "local_servings": 12,
+    "local_time_min": 860,
+    "local_diets": [
+      "gluten-free",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "dried white corn",
+        "quantity": 1500,
+        "unit": "g"
+      },
+      {
+        "name": "winter squash",
+        "quantity": 1000,
+        "unit": "g"
+      },
+      {
+        "name": "stewing beef",
+        "quantity": 1000,
+        "unit": "g"
+      },
+      {
+        "name": "white beans",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "scallion",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "bell pepper",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 5000,
+        "unit": "ml"
+      },
+      {
+        "name": "ground cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "sweet paprika",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "chili flakes",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "salt",
+        "quantity": 2,
+        "unit": "tsp"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "masoor_dal",
+    "source": "https://www.teaforturmeric.com/masoor-dal/",
+    "http": 200,
+    "recipe_card": {
+      "title": "My Go-To Masoor Dal Recipe (Red Lentil Dal)",
+      "yield": [
+        "4",
+        "4 servings"
+      ],
+      "duration": "PT45M",
+      "published_ingredient_count": 19
+    },
+    "literal_metric_amount_screen": {
+      "split red lentils": {
+        "local_quantity": 190,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "water": {
+        "local_quantity": 1005,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "vegetable oil": {
+        "local_quantity": 54,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cumin seeds": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "onion": {
+        "local_quantity": 110,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garlic": {
+        "local_quantity": 16,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ginger": {
+        "local_quantity": 5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "tomatoes": {
+        "local_quantity": 160,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green chili": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground cumin": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ground coriander": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cayenne": {
+        "local_quantity": 0.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "turmeric": {
+        "local_quantity": 1.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 6,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "butter": {
+        "local_quantity": 14,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "lemon juice": {
+        "local_quantity": 5,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "cilantro": {
+        "local_quantity": 3,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 45,
+    "local_diets": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "split red lentils",
+        "quantity": 190,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 1005,
+        "unit": "ml"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 54,
+        "unit": "g"
+      },
+      {
+        "name": "cumin seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 110,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 16,
+        "unit": "g"
+      },
+      {
+        "name": "ginger",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "tomatoes",
+        "quantity": 160,
+        "unit": "g"
+      },
+      {
+        "name": "green chili",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "ground cumin",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "ground coriander",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "cayenne",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "turmeric",
+        "quantity": 1.5,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "butter",
+        "quantity": 14,
+        "unit": "g"
+      },
+      {
+        "name": "lemon juice",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk"
+    ],
+    "check_label": {
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "matar_pulao",
+    "source": "https://www.teaforturmeric.com/matar-pulao-peas-pulao/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Matar Pulao (Peas Pulao) - 20-Minute Prep!",
+      "yield": [
+        "4"
+      ],
+      "duration": "PT40M",
+      "published_ingredient_count": 19
+    },
+    "literal_metric_amount_screen": {
+      "basmati rice": {
+        "local_quantity": 285,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "vegetable oil": {
+        "local_quantity": 40,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "onion": {
+        "local_quantity": 90,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garlic": {
+        "local_quantity": 12,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ginger": {
+        "local_quantity": 7,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "bay leaf": {
+        "local_quantity": 0.2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cumin seeds": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "coriander seeds": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cinnamon stick": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "tomatoes": {
+        "local_quantity": 80,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "black pepper": {
+        "local_quantity": 0.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 6,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green peas": {
+        "local_quantity": 145,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "water": {
+        "local_quantity": 650,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 55,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "gluten-free",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "basmati rice",
+        "quantity": 285,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "ginger",
+        "quantity": 7,
+        "unit": "g"
+      },
+      {
+        "name": "bay leaf",
+        "quantity": 0.2,
+        "unit": "g"
+      },
+      {
+        "name": "cumin seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "coriander seeds",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "cinnamon stick",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "tomatoes",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "green peas",
+        "quantity": 145,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 650,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "milanesa_napolitana",
+    "source": "https://especias51.com.ar/receta/milanesa-napolitana",
+    "http": 200,
+    "recipe_card": {
+      "title": "Milanesa napolitana",
+      "yield": "4 porciones",
+      "duration": "PT60M",
+      "published_ingredient_count": 9
+    },
+    "literal_metric_amount_screen": {
+      "cooked breaded beef cutlet": {
+        "local_quantity": 660,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "canned tomatoes": {
+        "local_quantity": 250,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cooked ham": {
+        "local_quantity": 80,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "mozzarella": {
+        "local_quantity": 225,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garlic powder": {
+        "local_quantity": 1.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "dried oregano": {
+        "local_quantity": 1,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "black pepper": {
+        "local_quantity": 0.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 28,
+    "local_diets": [],
+    "local_ingredients": [
+      {
+        "name": "cooked breaded beef cutlet",
+        "quantity": 660,
+        "unit": "g"
+      },
+      {
+        "name": "canned tomatoes",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "cooked ham",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "mozzarella",
+        "quantity": 225,
+        "unit": "g"
+      },
+      {
+        "name": "garlic powder",
+        "quantity": 1.5,
+        "unit": "g"
+      },
+      {
+        "name": "dried oregano",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "pinch"
+      }
+    ],
+    "mapped_allergens": [
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "eggs",
+      "milk"
+    ],
+    "check_label": {
+      "cooked breaded beef cutlet": [
+        "gluten",
+        "eggs"
+      ],
+      "canned tomatoes": [],
+      "cooked ham": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "minestrone",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 4,
+    "local_time_min": 50,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "carrot",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "celery",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "name": "zucchini",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "potatoes",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "canned tomatoes",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable stock",
+        "quantity": 1.2,
+        "unit": "l"
+      },
+      {
+        "name": "white beans",
+        "quantity": 240,
+        "unit": "g"
+      },
+      {
+        "name": "ditalini",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "mapped_allergens": [
+      "celery",
+      "gluten"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "celery"
+    ],
+    "check_label": {
+      "canned tomatoes": [],
+      "vegetable stock": [
+        "celery"
+      ]
+    },
+    "unmapped": []
+  },
+  {
+    "id": "mint_raita",
+    "source": "https://www.teaforturmeric.com/cilantro-mint-raita-dahi-pudina-chutney/",
+    "http": 200,
+    "recipe_card": {
+      "title": "10-Minute Mint Raita (Restaurant-Style)",
+      "yield": [
+        "4",
+        "4 servings"
+      ],
+      "duration": "PT10M",
+      "published_ingredient_count": 8
+    },
+    "literal_metric_amount_screen": {
+      "cumin seeds": {
+        "local_quantity": 1,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cilantro": {
+        "local_quantity": 8,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "mint": {
+        "local_quantity": 5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green chili": {
+        "local_quantity": 1,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garlic": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 1.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "lemon juice": {
+        "local_quantity": 7.5,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "plain yogurt": {
+        "local_quantity": 185,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "water": {
+        "local_quantity": 45,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 10,
+    "local_diets": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "cumin seeds",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "mint",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "green chili",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 1.5,
+        "unit": "g"
+      },
+      {
+        "name": "lemon juice",
+        "quantity": 7.5,
+        "unit": "ml"
+      },
+      {
+        "name": "plain yogurt",
+        "quantity": 185,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 45,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "panqueques_con_dulce_de_leche",
+    "source": "https://cuk-it.com/recetas/panqueques-con-dulce-de-leche/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Panqueques con Dulce de Leche",
+      "yield": [
+        "6",
+        "6 Panqueques"
+      ],
+      "duration": null,
+      "published_ingredient_count": 6
+    },
+    "literal_metric_amount_screen": {
+      "flour": {
+        "local_quantity": 60,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "milk": {
+        "local_quantity": 125,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "vanilla extract": {
+        "local_quantity": 5,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "butter": {
+        "local_quantity": 25,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "dulce de leche": {
+        "local_quantity": 120,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 6,
+    "local_time_min": 18,
+    "local_diets": [
+      "vegetarian"
+    ],
+    "local_ingredients": [
+      {
+        "name": "flour",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "milk",
+        "quantity": 125,
+        "unit": "ml"
+      },
+      {
+        "name": "eggs",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "sugar",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "vanilla extract",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "butter",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "dulce de leche",
+        "quantity": 120,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "eggs",
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "milk",
+      "eggs"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "pastel_de_papa",
+    "source": "https://cocinerosargentinos.com/recetas/economicas/pastel-de-papa-1",
+    "http": 200,
+    "local_servings": 4,
+    "local_time_min": 55,
+    "local_diets": [],
+    "local_ingredients": [
+      {
+        "name": "minced beef",
+        "quantity": 1000,
+        "unit": "g"
+      },
+      {
+        "name": "mashed potatoes",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "tomato passata",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "bell pepper",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "name": "eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "scallion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "cremoso cheese",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "parmesan",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "dried oregano",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "chili flakes",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "nutmeg",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "mapped_allergens": [
+      "eggs",
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk",
+      "eggs"
+    ],
+    "check_label": {
+      "mashed potatoes": [
+        "milk"
+      ],
+      "tomato passata": [],
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "pizza_margherita",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 4,
+    "local_time_min": 540,
+    "local_diets": [
+      "vegetarian"
+    ],
+    "local_ingredients": [
+      {
+        "name": "flour",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 390,
+        "unit": "ml"
+      },
+      {
+        "name": "salt",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "yeast",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "canned tomatoes",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "mozzarella",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "parmesan",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "basil",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 4,
+        "unit": "tbsp"
+      }
+    ],
+    "mapped_allergens": [
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "milk"
+    ],
+    "check_label": {
+      "yeast": [],
+      "canned tomatoes": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "provoleta",
+    "source": "https://andrejthechef.com/recipes/provoleta-a-la-parrilla",
+    "http": 200,
+    "recipe_card": {
+      "title": "Provoleta a la Parrilla",
+      "yield": "4 servings",
+      "duration": "PT20M",
+      "published_ingredient_count": 5
+    },
+    "literal_metric_amount_screen": {
+      "provolone": {
+        "local_quantity": 400,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "olive oil": {
+        "local_quantity": 15,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 20,
+    "local_diets": [
+      "gluten-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "provolone",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "dried oregano",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "chili flakes",
+        "quantity": 1,
+        "unit": "pinch"
+      }
+    ],
+    "mapped_allergens": [
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk"
+    ],
+    "check_label": {
+      "provolone": [
+        "eggs"
+      ]
+    },
+    "unmapped": []
+  },
+  {
+    "id": "punjene_paprike",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 5,
+    "local_time_min": 100,
+    "local_diets": [
+      "high-protein"
+    ],
+    "local_ingredients": [
+      {
+        "name": "bell pepper",
+        "quantity": 10,
+        "unit": "piece"
+      },
+      {
+        "name": "minced beef",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "rice",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "garlic",
+        "quantity": 2,
+        "unit": "clove"
+      },
+      {
+        "name": "sweet paprika",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "parsley",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "flour",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "tomato passata",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 500,
+        "unit": "ml"
+      },
+      {
+        "name": "sour cream",
+        "quantity": 200,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "milk"
+    ],
+    "check_label": {
+      "vegetable oil": [],
+      "tomato passata": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "risotto_ai_funghi",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 4,
+    "local_time_min": 45,
+    "local_diets": [
+      "gluten-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "arborio rice",
+        "quantity": 320,
+        "unit": "g"
+      },
+      {
+        "name": "dried porcini",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "mushrooms",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable stock",
+        "quantity": 1.2,
+        "unit": "l"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "dry white wine",
+        "quantity": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "butter",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "parmesan",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "parsley",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "mapped_allergens": [
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk",
+      "celery"
+    ],
+    "check_label": {
+      "vegetable stock": [
+        "celery"
+      ],
+      "dry white wine": [
+        "sulphites"
+      ]
+    },
+    "unmapped": []
+  },
+  {
+    "id": "sarma",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 6,
+    "local_time_min": 240,
+    "local_diets": [
+      "gluten-free",
+      "dairy-free",
+      "high-protein"
+    ],
+    "local_ingredients": [
+      {
+        "name": "sour cabbage",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "minced beef",
+        "quantity": 700,
+        "unit": "g"
+      },
+      {
+        "name": "rice",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "garlic",
+        "quantity": 3,
+        "unit": "clove"
+      },
+      {
+        "name": "smoked beef",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "sweet paprika",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "tomato paste",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "bay leaf",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "water",
+        "quantity": 2,
+        "unit": "l"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {
+      "sour cabbage": [],
+      "smoked beef": [],
+      "vegetable oil": [],
+      "tomato paste": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "seekh_kebab",
+    "source": "https://www.teaforturmeric.com/baked-pakistani-seekh-kabob/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Pakistani Seekh Kebab (Ground Beef Skewers)",
+      "yield": [
+        "10",
+        "10 kababs"
+      ],
+      "duration": "PT80M",
+      "published_ingredient_count": 16
+    },
+    "literal_metric_amount_screen": {
+      "minced beef": {
+        "local_quantity": 454,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "coriander seeds": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cumin seeds": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "onion": {
+        "local_quantity": 60,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green chili": {
+        "local_quantity": 12,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cilantro": {
+        "local_quantity": 8,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "mint": {
+        "local_quantity": 3,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garlic": {
+        "local_quantity": 9,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ginger": {
+        "local_quantity": 6,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "black pepper": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "chili flakes": {
+        "local_quantity": 1,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garam masala": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "vegetable oil": {
+        "local_quantity": 14,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 5,
+    "local_time_min": 80,
+    "local_diets": [
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "minced beef",
+        "quantity": 454,
+        "unit": "g"
+      },
+      {
+        "name": "coriander seeds",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "cumin seeds",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "green chili",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "mint",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 9,
+        "unit": "g"
+      },
+      {
+        "name": "ginger",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "chili flakes",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "garam masala",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 14,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [],
+    "declared_allergens": [],
+    "check_label": {
+      "garam masala": [],
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "sooji_halwa",
+    "source": "https://www.teaforturmeric.com/traditional-sooji-ka-halwa-semolina-halwa/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Sooji ka Halwa (Semolina Halwa) - 20 Minute Recipe!",
+      "yield": [
+        "4",
+        "4 servings"
+      ],
+      "duration": "PT20M",
+      "published_ingredient_count": 8
+    },
+    "literal_metric_amount_screen": {
+      "butter": {
+        "local_quantity": 113,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "semolina": {
+        "local_quantity": 165,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "water": {
+        "local_quantity": 590,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "sugar": {
+        "local_quantity": 150,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green cardamom": {
+        "local_quantity": 1,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 4,
+    "local_time_min": 20,
+    "local_diets": [
+      "vegetarian"
+    ],
+    "local_ingredients": [
+      {
+        "name": "butter",
+        "quantity": 113,
+        "unit": "g"
+      },
+      {
+        "name": "semolina",
+        "quantity": 165,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 590,
+        "unit": "ml"
+      },
+      {
+        "name": "sugar",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "green cardamom",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "mapped_allergens": [
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk",
+      "gluten"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "spaghetti_aglio_olio",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 2,
+    "local_time_min": 17,
+    "local_diets": [
+      "vegan",
+      "vegetarian",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "spaghetti",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "garlic",
+        "quantity": 4,
+        "unit": "clove"
+      },
+      {
+        "name": "chili flakes",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "parsley",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "mapped_allergens": [
+      "gluten"
+    ],
+    "declared_allergens": [
+      "gluten"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "spaghetti_carbonara",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 2,
+    "local_time_min": 20,
+    "local_diets": [],
+    "local_ingredients": [
+      {
+        "name": "spaghetti",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "guanciale",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "eggs",
+        "quantity": 3,
+        "unit": "piece"
+      },
+      {
+        "name": "pecorino romano",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "mapped_allergens": [
+      "eggs",
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "eggs",
+      "milk"
+    ],
+    "check_label": {
+      "guanciale": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "sweet_lassi",
+    "source": "https://www.teaforturmeric.com/lassi/",
+    "http": 200,
+    "recipe_card": {
+      "title": "The Perfect Sweet Lassi Recipe",
+      "yield": [
+        "2",
+        "2 lassis or 4 cups (32 oz) total"
+      ],
+      "duration": "PT5M",
+      "published_ingredient_count": 5
+    },
+    "literal_metric_amount_screen": {
+      "plain yogurt": {
+        "local_quantity": 365,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "milk": {
+        "local_quantity": 180,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "ice cubes": {
+        "local_quantity": 100,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "sugar": {
+        "local_quantity": 58,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "liquid whipping cream": {
+        "local_quantity": 45,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 2,
+    "local_time_min": 5,
+    "local_diets": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "plain yogurt",
+        "quantity": 365,
+        "unit": "g"
+      },
+      {
+        "name": "milk",
+        "quantity": 180,
+        "unit": "ml"
+      },
+      {
+        "name": "ice cubes",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "sugar",
+        "quantity": 58,
+        "unit": "g"
+      },
+      {
+        "name": "liquid whipping cream",
+        "quantity": 45,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "tandoori_chicken",
+    "source": "https://www.teaforturmeric.com/baked-tandoori-chicken-curry/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Baked Tandoori Chicken Curry (Easy & Authentic)",
+      "yield": [
+        "8",
+        "8 servings"
+      ],
+      "duration": "PT85M",
+      "published_ingredient_count": 16
+    },
+    "literal_metric_amount_screen": {
+      "chicken": {
+        "local_quantity": 1500,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "onion": {
+        "local_quantity": 150,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "plain yogurt": {
+        "local_quantity": 365,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "tomato paste": {
+        "local_quantity": 35,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "vegetable oil": {
+        "local_quantity": 41,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "garlic": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "ginger": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "tandoori masala": {
+        "local_quantity": 12,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cumin seeds": {
+        "local_quantity": 3,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "sweet paprika": {
+        "local_quantity": 2,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cayenne": {
+        "local_quantity": 0.5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 5,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "green chili": {
+        "local_quantity": 4,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "cilantro": {
+        "local_quantity": 8,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "lemon juice": {
+        "local_quantity": 10,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 8,
+    "local_time_min": 205,
+    "local_diets": [],
+    "local_ingredients": [
+      {
+        "name": "chicken",
+        "quantity": 1500,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "plain yogurt",
+        "quantity": 365,
+        "unit": "g"
+      },
+      {
+        "name": "tomato paste",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 41,
+        "unit": "g"
+      },
+      {
+        "name": "garlic",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "ginger",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "tandoori masala",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "cumin seeds",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "sweet paprika",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "cayenne",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "green chili",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "lemon juice",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [
+      "milk"
+    ],
+    "declared_allergens": [
+      "milk"
+    ],
+    "check_label": {
+      "tomato paste": [],
+      "vegetable oil": [],
+      "tandoori masala": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "tiramisu",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 8,
+    "local_time_min": 270,
+    "local_diets": [
+      "vegetarian"
+    ],
+    "local_ingredients": [
+      {
+        "name": "eggs",
+        "quantity": 4,
+        "unit": "piece"
+      },
+      {
+        "name": "sugar",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "mascarpone",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "savoiardi",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "espresso",
+        "quantity": 300,
+        "unit": "ml"
+      },
+      {
+        "name": "cocoa powder",
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "mapped_allergens": [
+      "eggs",
+      "gluten",
+      "milk"
+    ],
+    "declared_allergens": [
+      "gluten",
+      "eggs",
+      "milk"
+    ],
+    "check_label": {},
+    "unmapped": []
+  },
+  {
+    "id": "tomatican_cuyano",
+    "source": "https://www.guiadecocinafacil.com/recetas/tomatican-cuyano-n1548",
+    "http": 200,
+    "local_servings": 4,
+    "local_time_min": 25,
+    "local_diets": [
+      "vegetarian",
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "tomatoes",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "onion",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "eggs",
+        "quantity": 2,
+        "unit": "piece"
+      },
+      {
+        "name": "breadcrumbs",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp"
+      }
+    ],
+    "mapped_allergens": [
+      "eggs",
+      "gluten"
+    ],
+    "declared_allergens": [
+      "eggs",
+      "gluten"
+    ],
+    "check_label": {
+      "breadcrumbs": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "tortas_fritas",
+    "source": "https://cuk-it.com/recetas/tortas-fritas-criollas/",
+    "http": 200,
+    "recipe_card": {
+      "title": "Tortas Fritas con Levadura",
+      "yield": "25",
+      "duration": null,
+      "published_ingredient_count": 7
+    },
+    "literal_metric_amount_screen": {
+      "flour": {
+        "local_quantity": 500,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "water": {
+        "local_quantity": 250,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      },
+      "pork lard": {
+        "local_quantity": 50,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "yeast": {
+        "local_quantity": 15,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "salt": {
+        "local_quantity": 10,
+        "unit": "g",
+        "quantity_token_seen_in_card": false
+      },
+      "vegetable oil": {
+        "local_quantity": 500,
+        "unit": "ml",
+        "quantity_token_seen_in_card": false
+      }
+    },
+    "local_servings": 25,
+    "local_time_min": 55,
+    "local_diets": [
+      "dairy-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "flour",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "pork lard",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "yeast",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 500,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [
+      "gluten"
+    ],
+    "declared_allergens": [
+      "gluten"
+    ],
+    "check_label": {
+      "yeast": [],
+      "vegetable oil": []
+    },
+    "unmapped": []
+  },
+  {
+    "id": "tufahije",
+    "source": null,
+    "note": "No per-recipe publisher URL in checked ledgers.",
+    "local_servings": 6,
+    "local_time_min": 120,
+    "local_diets": [
+      "vegetarian",
+      "gluten-free"
+    ],
+    "local_ingredients": [
+      {
+        "name": "apples",
+        "quantity": 6,
+        "unit": "piece"
+      },
+      {
+        "name": "sugar",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "water",
+        "quantity": 1,
+        "unit": "l"
+      },
+      {
+        "name": "lemon",
+        "quantity": 1,
+        "unit": "piece"
+      },
+      {
+        "name": "walnuts",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "whipped cream",
+        "quantity": 200,
+        "unit": "ml"
+      }
+    ],
+    "mapped_allergens": [
+      "milk",
+      "nuts"
+    ],
+    "declared_allergens": [
+      "nuts",
+      "milk"
+    ],
+    "check_label": {},
+    "unmapped": []
+  }
+]

@@ -40,6 +40,7 @@ class ModelRoleTests(unittest.TestCase):
         from evaluation.reporting import ROOT
         with patch.dict(os.environ, {"FLAVOR_OFFLINE": "0"}):
             app = AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=45).run()
+            app.toggle(key="developer_mode").set_value(True).run()
             next(v for v in app.selectbox if v.label == "Model provider").set_value("Custom").run()
             next(v for v in app.text_input if v.label == "Router").set_value("ollama:qwen2.5:0.5b").run()
             next(v for v in app.text_input if v.label == "Answerer").set_value("ollama:qwen3.5:2b").run()

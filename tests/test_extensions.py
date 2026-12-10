@@ -1,3 +1,4 @@
+import json
 import os
 from types import SimpleNamespace
 import unittest
@@ -45,6 +46,25 @@ class SemanticsTests(unittest.TestCase):
 
 
 class StreamingTests(unittest.IsolatedAsyncioTestCase):
+    async def test_ollama_recovers_invalid_structure_with_one_json_request(self):
+        backend = OllamaBackend("qwen3.5:4b-q4_K_M")
+        formats = []
+        client = httpx.AsyncClient
+
+        def responder(request):
+            body = json.loads(request.content)
+            formats.append(body["format"])
+            content = '{"answer":null,"source_ids":[]}' if body["format"] == "json" else "{}"
+            return httpx.Response(200, text=json.dumps({"message": {"content": content},
+                                                       "done": True, "done_reason": "stop"}))
+
+        with patch("agent.ollama_backend.httpx.AsyncClient",
+                   side_effect=lambda **kwargs: client(transport=httpx.MockTransport(responder), **kwargs)):
+            self.assertIsNone((await backend.answer("What are the steps?", [])).answer)
+        self.assertEqual(len(formats), 2)
+        self.assertIsInstance(formats[0], dict)
+        self.assertEqual(formats[1], "json")
+
     async def test_ollama_protocol_with_simulated_local_response(self):
         backend = OllamaBackend()
         from agent.telemetry import stream_calls
