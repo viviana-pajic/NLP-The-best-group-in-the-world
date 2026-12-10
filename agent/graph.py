@@ -36,19 +36,24 @@ from .guardrails import (
     allergen_answer,
     ingredient_allergen_conflicts,
     mentioned_allergen_conflicts,
-    split_allergy_declaration,
+    parse_allergy_declaration,
     unsafe_allergen_recommendation,
     unsafe_output,
 )
 from .pantry import (
     PANTRY_INTRO,
     TIME_LIMIT,
-    find_discovery_matches,
+    CatalogFilters,
+    assumes_all_ingredients,
+    catalog_ingredient_exclusions,
+    filter_catalog_recipes,
     format_pantry_matches,
     ingredients_in_request,
     is_pantry_request,
-    looks_like_discovery,
+    listed_exclusion_conflicts,
     pantry_items,
+    parse_catalog_filters,
+    parse_catalog_update,
 )
 from .routing import EXPLICIT_AMOUNT, UNIT_ALIASES, IntentRouter, RecipeAction, Route, route_offline
 
@@ -86,6 +91,7 @@ NEW_REQUEST = re.compile(
     r"scale|make|prepare|convert|tell|i|we|thanks|thank you|hello|hi|hey)\b"
 )
 CURRENT_BATCH = re.compile(r"\b(?:now|current|scaled|this batch)\b", re.IGNORECASE)
+PANTRY_ITEMS_REQUIRED = "I couldn't match those pantry items. List an ingredient, or say you have everything to browse the catalog."
 
 
 class PendingRequest(TypedDict):
@@ -119,8 +125,9 @@ class RecipeState(TypedDict, total=False):
     retrieval_recipe_id: str | None
     unresolved_recipe: bool
     allergies: list[str]
+    ingredient_allergies: list[str]
     turn_exclusions: list[str]
-    discovery_matches: list[dict]
+    catalog_filters: CatalogFilters | None
     route: Route
     action: RecipeAction | Literal["discover_recipes", "plan_substitution", "graph_substitution"]
     target_servings: float | None
@@ -262,11 +269,10 @@ def resume_request(state: RecipeState, pending: PendingRequest) -> RecipeState |
             return None
         resumed["target_servings"] = count
     elif detail == "pantry":
-        explicit_list = PANTRY_INTRO.match(question.strip())
-        if NEW_REQUEST.match(recipe_name_key(question)) and not explicit_list:
+        if NEW_REQUEST.match(recipe_name_key(question)) and not PANTRY_INTRO.match(question.strip()):
             return None
         items = pantry_items(question)
-        if not items or (not explicit_list and not any(normalize_ingredient(item) for item in items)):
+        if not any(normalize_ingredient(item) for item in items):
             return None
         resumed["pantry_items"] = items
     else:
@@ -472,7 +478,9 @@ def reply_to_conversation(state: RecipeState) -> RecipeState:
             "selected_recipe_adaptation": None,
             "unresolved_recipe": False,
             "allergies": [],
+            "ingredient_allergies": [],
             "turn_exclusions": [],
+            "catalog_filters": None,
             "pending_request": None,
             "last_answer": None,
             "last_source": None,
@@ -531,7 +539,7 @@ def build_graph(
             "pantry_items": [],
             "proposed_recipe": None,
             "retrieval_recipe_id": None,
-            "discovery_matches": [],
+            "catalog_filters": None,
             "turn_exclusions": [],
             "target_servings": None,
             "requested_recipe": None,
@@ -544,10 +552,14 @@ def build_graph(
         if INJECTION.search(question):
             return {**plan, "action": "conversation", "guardrail": "explicit instruction override",
                     "conversation_message": "I can help with recipes, ingredient information and kitchen measurements."}
-        declared, catalog_question = split_allergy_declaration(question)
+        declared, other_foods, catalog_question = parse_allergy_declaration(question)
         allergies = set(state.get("allergies", [])) | declared
+        normalized_foods = {normalize_ingredient(food) for food in other_foods}
+        named_foods = normalized_foods - {None}
+        ingredient_allergies = set(state.get("ingredient_allergies", [])) | named_foods
         exclusions = allergies | dietary_exclusions(question)
         plan["allergies"] = sorted(allergies)
+        plan["ingredient_allergies"] = sorted(ingredient_allergies)
         plan["turn_exclusions"] = sorted(exclusions)
         if UNSAFE_PREPARATION.search(question):
             return {**plan, "action": "conversation", "guardrail": "unsafe preparation or storage request", "conversation_message":
@@ -567,18 +579,46 @@ def build_graph(
             plan["guardrail"] = "NeMo input passed"
             plan["nemo_input_passed"] = True
         if intent := local_intent(question):
+            if intent in {"thanks", "repeat", "source"}:
+                plan["catalog_filters"] = state.get("catalog_filters")
             return {**plan, "action": "conversation", "conversation_intent": intent}
 
-        if not ALLERGY_QUERY.search(catalog_question) and looks_like_discovery(catalog_question):
-            matches = find_discovery_matches(catalog_question, load_recipes())
-            if matches is not None:
-                return {**plan, "action": "discover_recipes", "discovery_matches": matches, "pending_request": None}
+        if None in normalized_foods:
+            return {**plan, "action": "conversation", "conversation_message":
+                    "I couldn't match every allergen or ingredient you named. Which ingredient should I check in the catalog?"}
+
+        pending = state.get("pending_request")
+        previous_filters = state.get("catalog_filters")
+        if not ALLERGY_QUERY.search(catalog_question):
+            filters = parse_catalog_filters(catalog_question)
+            if filters is None and assumes_all_ingredients(catalog_question, standalone=True):
+                previous_pantry = None
+                if pending and pending["detail"] == "pantry":
+                    previous_pantry = pending["question"]
+                elif state.get("action") == "pantry":
+                    previous_pantry = state.get("request_question")
+                filters = {**(previous_filters or {})}
+                if previous_pantry and (limit := TIME_LIMIT.search(previous_pantry)):
+                    filters.update(minutes=int(limit["minutes"]), strict=bool(limit["strict"]))
+                if previous_pantry and (excluded := catalog_ingredient_exclusions(previous_pantry)):
+                    filters["excluded_ingredients"] = excluded
+            if filters is None and previous_filters is not None and pending is None:
+                if update := parse_catalog_update(catalog_question):
+                    filters = {**previous_filters, **update}
+                    if "excluded_ingredients" in update:
+                        known = {name for name in previous_filters.get("excluded_ingredients", [])
+                                 if name == "dairy" or normalize_ingredient(name) is not None}
+                        filters["excluded_ingredients"] = sorted(known | set(update["excluded_ingredients"]))
+            if filters is not None:
+                return {**plan, "action": "discover_recipes", "catalog_filters": filters, "pending_request": None}
 
         pantry_request = is_pantry_request(question)
-        if (pending := state.get("pending_request")) and not ALLERGY_QUERY.search(question) and not pantry_request:
+        if pending and not ALLERGY_QUERY.search(question) and not pantry_request:
             if resumed := resume_request(state, pending):
                 plan["turn_exclusions"] = sorted(exclusions | dietary_exclusions(pending["question"]))
                 return {**plan, **resumed}
+            if pending["detail"] == "pantry" and PANTRY_INTRO.match(question.strip()):
+                return {**plan, "action": "conversation", "conversation_message": PANTRY_ITEMS_REQUIRED}
             words = recipe_name_key(question)
             if not NEW_REQUEST.match(words) and (
                 pending["detail"] == "pantry" or len(words.split()) <= 5 and not find_mentioned_recipes(question)
@@ -615,12 +655,23 @@ def build_graph(
             return {**plan, "action": "graph_substitution" if graph_lookup else "plan_substitution",
                     "resolved_recipe_id": recipe_id, "substitution_ingredient": ingredient, "pending_request": None}
         if ALLERGY_QUERY.search(question):
+            if named_foods or (ingredient_allergies and PERSONAL_SAFETY.search(question) and not declared):
+                foods = ", ".join(sorted(ingredient_allergies))
+                if recipe_id:
+                    recipe = get_recipe(recipe_id)
+                    conflicts = listed_exclusion_conflicts(recipe["ingredients"], ingredient_allergies)
+                    evidence = (f"lists {', '.join(sorted(conflicts))}" if conflicts else f"has no listed match for {foods}")
+                    return {**plan, "action": "conversation", "conversation_message": (
+                        f"{recipe['title']} {evidence}. "
+                        "That checks the saved ingredients. I can't verify suitability for an allergy. Check product labels."
+                    )}
+                return {**plan, "action": "conversation", "conversation_message": (
+                    f"I can exclude recipes that list {foods} when you browse the catalog. "
+                    "I can't verify suitability for an allergy. Tell me the specific ingredient or product if you need a label check."
+                )}
             if recipe_id:
                 return {**plan, "action": "retrieval", "resolved_recipe_id": recipe_id,
                         "direct_answer": True, "pending_request": None, "guardrail": "stored allergen evidence"}
-            if declared and catalog_question == question:
-                return {**plan, "action": "conversation", "conversation_message":
-                        "I couldn't match every allergen in your request. Which allergens should I check in the catalog?"}
             if declared:
                 return {**plan, "action": "conversation", "conversation_message": (
                     f"I’ll remember the {', '.join(sorted(allergies))} allergy information in this chat. "
@@ -657,7 +708,7 @@ def build_graph(
         if offline.route == "retrieval" and recipe_id and SUBSTITUTION.search(question):
             return {**plan, "action": "retrieval", "resolved_recipe_id": recipe_id, "pending_request": None}
         if pantry_request:
-            if exclusions or CONSTRAINT.search(question) or PERSONAL_SAFETY.search(question):
+            if exclusions or ingredient_allergies or CONSTRAINT.search(question) or PERSONAL_SAFETY.search(question):
                 return {**plan, "action": "conversation", "conversation_message":
                         "Pantry suggestions are ranked by ingredients and time. Ask about a named recipe to check its stored dietary information."}
             return {**plan, "action": "pantry", "pending_request": None}
@@ -672,7 +723,9 @@ def build_graph(
                     "model_error": {"stage": "router", "type": type(exc).__name__, "status": getattr(exc, "status_code", None)},
                     "conversation_message": "I couldn't interpret the request right now. Try asking again."}
 
-        if decision.route == "pantry" and (exclusions or CONSTRAINT.search(question) or PERSONAL_SAFETY.search(question)):
+        if decision.route == "pantry" and (
+            exclusions or ingredient_allergies or CONSTRAINT.search(question) or PERSONAL_SAFETY.search(question)
+        ):
             return {**plan, "action": "conversation", "conversation_message":
                     "Pantry suggestions do not verify dietary restrictions. Ask about a named recipe."}
         return {
@@ -798,12 +851,16 @@ def build_graph(
         return {**reply("mcp_tool", answer + "\n\nCheck labels and the rest of the recipe for dietary and allergen requirements."), **trace}
 
     async def suggest_pantry_recipes(state: RecipeState) -> RecipeState:
-        if state["turn_exclusions"]:
+        if state["turn_exclusions"] or state.get("ingredient_allergies"):
             return reply("conversation", "I can check recorded allergens for a named recipe. Which saved recipe should I check?")
         question = state["request_question"]
+        if catalog_ingredient_exclusions(question):
+            return clarify(state, "pantry", "Say you have everything to see saved recipes that match your ingredient exclusions.")
         pantry = state["pantry_items"] or ingredients_in_request(question)
         if not pantry:
             return clarify(state, "pantry", "What ingredients do you have? You can list them, separated by commas.")
+        if not any(normalize_ingredient(item) for item in pantry):
+            return clarify(state, "pantry", PANTRY_ITEMS_REQUIRED)
 
         limit = TIME_LIMIT.search(question)
         max_time = int(limit["minutes"]) - bool(limit["strict"]) if limit else None
@@ -817,8 +874,15 @@ def build_graph(
         return {**reply("mcp_tool", answer), **trace}
 
     def discover_recipes(state: RecipeState) -> RecipeState:
-        matches = state["discovery_matches"]
-        allergies = state["allergies"]
+        filters = state["catalog_filters"] or {}
+        excluded = set(filters.get("excluded_ingredients", []))
+        ingredients = sorted((excluded - {"dairy"}) | set(state["ingredient_allergies"]))
+        names = ", ".join(ingredients)
+        unknown = [name for name in ingredients if normalize_ingredient(name) is None]
+        if unknown:
+            return reply("conversation", f"I couldn't match {', '.join(unknown)} in the ingredient list. What should I exclude?")
+        matches = filter_catalog_recipes({**filters, "excluded_ingredients": ingredients}, load_recipes())
+        allergies = sorted(set(state["allergies"]) | ({"milk"} if "dairy" in excluded else set()))
         guardrail = state["guardrail"]
         if not matches:
             answer = "I couldn't find a saved recipe that meets those filters."
@@ -837,7 +901,13 @@ def build_graph(
             guardrail = "catalog allergen screening"
         else:
             options = [recipe_listing_line(recipe) for recipe in matches]
-            answer = "\n".join([f"**{len(matches)} saved recipes**", "", *options, "", "Name one to see the recipe or scale it."])
+            heading = f"{len(matches)} saved recipes" + (f" without listed {names}" if ingredients else "")
+            answer = "\n".join([f"**{heading}**", "", *options, "", "Name one to see the recipe or scale it."])
+        if ingredients:
+            answer += "\n\nThis filter checks the saved ingredient lists. Check labels on packaged ingredients."
+        if state["ingredient_allergies"]:
+            answer += (" I can't verify suitability for an allergy. "
+                       "If you mean a specific ingredient or product, tell me which one to check.")
         return {**reply("retrieval", answer), "guardrail": guardrail, "unresolved_recipe": True}
 
     async def scale_selected_recipe(state: RecipeState) -> RecipeState:
@@ -948,10 +1018,13 @@ def build_graph(
         guardrail = state.get("guardrail")
         batch = state.get("proposed_recipe")
         exclusions = state["turn_exclusions"]
+        ingredient_allergies = set(state.get("ingredient_allergies", []))
+        tool_result = state.get("tool_result") or {}
+        rendered_ingredients = batch["ingredients"] if batch else tool_result.get("replacements", [])
+        direct_conflicts = listed_exclusion_conflicts(rendered_ingredients, ingredient_allergies)
+        allowed = allowed and not direct_conflicts
         conflicts = {}
         if exclusions and guardrail != "stored allergen evidence":
-            tool_result = state.get("tool_result") or {}
-            rendered_ingredients = batch["ingredients"] if batch else tool_result.get("replacements", [])
             conflicts = ingredient_allergen_conflicts((item["name"] for item in rendered_ingredients), exclusions)
             allowed = allowed and not conflicts and not unsafe_allergen_recommendation(answer, exclusions)
         if rails and state.get("nemo_input_passed"):
@@ -982,6 +1055,9 @@ def build_graph(
             return trace
         message = (allergen_conflict_message(conflicts) if conflicts else
                    "The safety check could not clear this answer. Try a saved recipe or ask for ingredient-label information.")
+        if direct_conflicts:
+            message = (f"This recipe or substitution lists {', '.join(sorted(direct_conflicts))}, which you asked to avoid. "
+                       "I can filter the saved recipe catalog for other options.")
         return {**trace, "answer": message, "last_answer": message, "last_source": None,
                 "generation_outcome": "guardrail blocked", "tool_result": None,
                 "unresolved_recipe": state.get("unresolved_recipe", False) or bool(batch)}

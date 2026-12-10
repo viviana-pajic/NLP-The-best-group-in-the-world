@@ -99,20 +99,26 @@ def declared_allergens(question: str) -> frozenset[str]:
 
 def split_allergy_declaration(question: str) -> tuple[frozenset[str], str]:
     """Return the declared allergens and preserve any cooking request that follows."""
+    mapped, unmapped, remaining = parse_allergy_declaration(question)
+    return mapped, question if unmapped else remaining
+
+
+def parse_allergy_declaration(question: str) -> tuple[frozenset[str], tuple[str, ...], str]:
+    """Separate mapped allergens, other named foods, and the accompanying request."""
     statement = question.strip()
     boundary = _ALLERGY_DECLARATION_END.search(statement)
     if boundary and boundary[0] == "?":
-        return frozenset(), question
+        return frozenset(), (), question
     remaining = statement[boundary.end():].strip() if boundary else ""
     if boundary:
         statement = statement[:boundary.start()]
     declaration = _ALLERGY_DECLARATION.fullmatch(_ingredient_key(statement))
     if declaration is None:
-        return frozenset(), question
+        return frozenset(), (), question
     foods = next(value for value in declaration.groups() if value is not None)
     names = re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+|\s*&\s*", foods)
     exclusions = frozenset(_ALLERGEN_NAMES[name] for name in names if name in _ALLERGEN_NAMES)
-    return exclusions, remaining if all(name in _ALLERGEN_NAMES for name in names) else question
+    return exclusions, tuple(name for name in names if name not in _ALLERGEN_NAMES), remaining
 
 
 @lru_cache(maxsize=1)
