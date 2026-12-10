@@ -149,6 +149,7 @@ example = None
 if not session.turns:
     st.write("Find a dish, adapt a recipe or scale the ingredients for your table.")
     for label, query in [
+        ("List all recipes", "List all the recipes you have."),
         ("Cook from my pantry", "What can I cook in 25 minutes with tomatoes, cucumber, onion and lemon?"),
         ("Scale a recipe", "Scale Chapati to 10 servings."),
         ("Plan a flour substitution", "Substitution plan for atta flour in Chapati"),

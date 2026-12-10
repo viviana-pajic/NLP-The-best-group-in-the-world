@@ -47,6 +47,12 @@ _ALLERGY_DECLARATION = re.compile(
     rf"|(?:i|we|{_HOUSEHOLD_MEMBER}) (?:have|has) "
     r"(?:(?:an? )?allerg(?:y|ies) to\s+(?P<allergy_to>.+)|(?:an? )?(?P<allergy_name>.+) allerg(?:y|ies)))$",
 )
+_ALLERGY_DECLARATION_END = re.compile(
+    r"[.!?;\n]|(?:,\s*(?:(?:but|and|so)\s+)?|\s+(?:but|and|so)\s+)"
+    r"(?=(?:(?:i|we)\s+(?:want|need|would like|prefer)|(?:can|could|would)\s+(?:i|we|you)"
+    r"|what|which|how|please|list|browse|show|find|give|suggest|recommend)\b)",
+    re.I,
+)
 _CATEGORY_NAMES = "|".join(re.escape(name) for name in sorted(_ALLERGEN_NAMES, key=len, reverse=True))
 _ALLERGEN_CATEGORY = re.compile(
     rf"\b(?:allerg(?:y|ies) to|allergic to)\s+(?:{_CATEGORY_NAMES})\b"
@@ -88,15 +94,25 @@ def _ingredient_key(name: str) -> str:
 
 def declared_allergens(question: str) -> frozenset[str]:
     """Recognize explicit affirmative personal or household allergy declarations."""
-    statement, *rest = re.split(r"([.!?\n])", question.strip(), maxsplit=1)
-    if rest and rest[0] == "?":
-        return frozenset()
+    return split_allergy_declaration(question)[0]
+
+
+def split_allergy_declaration(question: str) -> tuple[frozenset[str], str]:
+    """Return the declared allergens and preserve any cooking request that follows."""
+    statement = question.strip()
+    boundary = _ALLERGY_DECLARATION_END.search(statement)
+    if boundary and boundary[0] == "?":
+        return frozenset(), question
+    remaining = statement[boundary.end():].strip() if boundary else ""
+    if boundary:
+        statement = statement[:boundary.start()]
     declaration = _ALLERGY_DECLARATION.fullmatch(_ingredient_key(statement))
     if declaration is None:
-        return frozenset()
+        return frozenset(), question
     foods = next(value for value in declaration.groups() if value is not None)
     names = re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+|\s*&\s*", foods)
-    return frozenset(_ALLERGEN_NAMES[name] for name in names if name in _ALLERGEN_NAMES)
+    exclusions = frozenset(_ALLERGEN_NAMES[name] for name in names if name in _ALLERGEN_NAMES)
+    return exclusions, remaining if all(name in _ALLERGEN_NAMES for name in names) else question
 
 
 @lru_cache(maxsize=1)

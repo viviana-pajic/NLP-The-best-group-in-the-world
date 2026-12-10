@@ -118,8 +118,9 @@ Run the demo with `python -m agent.demo --groq`. Groq’s `openai/gpt-oss-20b` i
 |---|---|
 | “Hi”, “Thanks, that was helpful!”, “Bye”, or “What can you do?” | Replies locally without sending the message to Groq, recipe search or FastMCP. |
 | “What can I cook in 25 minutes with what I have?” | Uses the ingredients you gave or asks for them, then uses FastMCP to show recipes that fit the time limit and what you still need. |
+| “List all the recipes you have” or “List all recipes under 30 minutes” | Lists the saved recipes with their cooking times and applies any time limit. |
 | “Suggest a vegetarian Pakistani recipe under 15 minutes.” | Filters the saved recipes by cuisine, dietary tag and cooking time. |
-| “I have a milk allergy.” | Remembers the allergy in this chat and flags known conflicts such as ghee. Check product labels and cross-contact. |
+| “I have a milk allergy, but I want to cook something in under 25 minutes.” | Remembers the allergy in this chat, filters the saved catalog, and separates recipes that need a product-label check. Check product labels and cross-contact. |
 | “Make Masoor Dal dairy-free for 10 people.” | Scales the recipe through FastMCP, applies the saved butter substitution, and keeps the adaptation when you change the serving count. |
 | “Which recipe did we pick?” | Shows the selected recipe and the current batch size. |
 | “Show me that again” or “Where did that come from?” | Repeats the last recipe answer or names the recipe or tool it came from. |

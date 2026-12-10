@@ -4,6 +4,7 @@ from agent.guardrails import (
     declared_allergens,
     ingredient_allergen_conflicts,
     mentioned_allergen_conflicts,
+    split_allergy_declaration,
     unsafe_allergen_recommendation,
 )
 
@@ -25,11 +26,28 @@ class AllergyRuleTests(unittest.TestCase):
             "Is ghee safe for someone with a milk allergy?",
             "I am allergic to milk?",
             "I am not allergic to dairy.",
+            "I'm not allergic to milk, but I want dinner in under 25 minutes.",
             "Can you make it dairy-free?",
             "I prefer to cook without milk.",
         ):
             with self.subTest(text=text):
                 self.assertFalse(declared_allergens(text))
+
+    def test_declaration_keeps_its_following_request(self):
+        cases = (
+            ("I'm allergic to milk, but I want to cook something in under 25 minutes",
+             {"milk"}, "I want to cook something in under 25 minutes"),
+            ("I'm allergic to dairy, eggs, and peanuts, so could you suggest dinner?",
+             {"milk", "eggs", "peanuts"}, "could you suggest dinner?"),
+            ("My child has a dairy allergy. What can we cook?",
+             {"milk"}, "What can we cook?"),
+            ("I’m allergic to milk!", {"milk"}, ""),
+            ("I am allergic to milk? Can I use ghee?", set(), "I am allergic to milk? Can I use ghee?"),
+        )
+        for text, expected, remaining in cases:
+            with self.subTest(text=text):
+                self.assertEqual(split_allergy_declaration(text), (expected, remaining))
+                self.assertEqual(declared_allergens(text), expected)
 
     def test_conflicts_resolve_known_aliases_without_matching_their_substrings(self):
         self.assertEqual(

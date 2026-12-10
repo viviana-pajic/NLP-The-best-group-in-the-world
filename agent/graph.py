@@ -17,6 +17,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from flavor_data import get_recipe, load_recipes, normalize as normalize_ingredient, retrieve
+from flavor_data.allergens import screen_recipes_for_allergens
 from flavor_data.connectivity import is_loopback, offline_enabled
 from flavor_data.recipes import recipe_sections
 from flavor_data.neo4j_graph import graph_configured
@@ -33,9 +34,9 @@ from .guardrails import (
     PERSONAL_SAFETY,
     UNSAFE_PREPARATION,
     allergen_answer,
-    declared_allergens,
     ingredient_allergen_conflicts,
     mentioned_allergen_conflicts,
+    split_allergy_declaration,
     unsafe_allergen_recommendation,
     unsafe_output,
 )
@@ -300,6 +301,13 @@ def format_ingredients(recipe: dict) -> str:
     )
 
 
+def recipe_listing_line(recipe: dict) -> str:
+    line = f"- {recipe['title']} ({recipe['cooking_time_min']:g} min)"
+    if prerequisite := recipe.get("time_prerequisite"):
+        line += f" · {prerequisite}"
+    return line
+
+
 def saved_batch(recipe: dict, state: RecipeState) -> dict:
     if recipe["id"] == state.get("selected_recipe_id") and state.get("selected_recipe_servings") is not None:
         return {
@@ -536,7 +544,7 @@ def build_graph(
         if INJECTION.search(question):
             return {**plan, "action": "conversation", "guardrail": "explicit instruction override",
                     "conversation_message": "I can help with recipes, ingredient information and kitchen measurements."}
-        declared = declared_allergens(question)
+        declared, catalog_question = split_allergy_declaration(question)
         allergies = set(state.get("allergies", [])) | declared
         exclusions = allergies | dietary_exclusions(question)
         plan["allergies"] = sorted(allergies)
@@ -560,6 +568,11 @@ def build_graph(
             plan["nemo_input_passed"] = True
         if intent := local_intent(question):
             return {**plan, "action": "conversation", "conversation_intent": intent}
+
+        if not ALLERGY_QUERY.search(catalog_question) and looks_like_discovery(catalog_question):
+            matches = find_discovery_matches(catalog_question, load_recipes())
+            if matches is not None:
+                return {**plan, "action": "discover_recipes", "discovery_matches": matches, "pending_request": None}
 
         pantry_request = is_pantry_request(question)
         if (pending := state.get("pending_request")) and not ALLERGY_QUERY.search(question) and not pantry_request:
@@ -605,10 +618,14 @@ def build_graph(
             if recipe_id:
                 return {**plan, "action": "retrieval", "resolved_recipe_id": recipe_id,
                         "direct_answer": True, "pending_request": None, "guardrail": "stored allergen evidence"}
+            if declared and catalog_question == question:
+                return {**plan, "action": "conversation", "conversation_message":
+                        "I couldn't match every allergen in your request. Which allergens should I check in the catalog?"}
             if declared:
                 return {**plan, "action": "conversation", "conversation_message": (
                     f"I’ll remember the {', '.join(sorted(allergies))} allergy information in this chat. "
-                    "Name a saved recipe and I can check its recorded ingredients. Check product labels and cross-contact."
+                    "Ask for a recipe list with a time limit, or name a recipe to check its recorded ingredients. "
+                    "Check product labels and cross-contact."
                 )}
             return {**plan, "action": "conversation", "conversation_message": (
                 "Name one saved recipe to see its allergen information. "
@@ -639,13 +656,6 @@ def build_graph(
                     "direct_answer": True, "pending_request": None}
         if offline.route == "retrieval" and recipe_id and SUBSTITUTION.search(question):
             return {**plan, "action": "retrieval", "resolved_recipe_id": recipe_id, "pending_request": None}
-        if looks_like_discovery(question):
-            matches = find_discovery_matches(question, load_recipes())
-            if matches is not None:
-                if allergies:
-                    return {**plan, "action": "conversation", "conversation_message":
-                            "I can check recorded allergens for a named recipe. Which saved recipe should I check?"}
-                return {**plan, "action": "discover_recipes", "discovery_matches": matches, "pending_request": None}
         if pantry_request:
             if exclusions or CONSTRAINT.search(question) or PERSONAL_SAFETY.search(question):
                 return {**plan, "action": "conversation", "conversation_message":
@@ -808,12 +818,27 @@ def build_graph(
 
     def discover_recipes(state: RecipeState) -> RecipeState:
         matches = state["discovery_matches"]
+        allergies = state["allergies"]
+        guardrail = state["guardrail"]
         if not matches:
             answer = "I couldn't find a saved recipe that meets those filters."
+        elif allergies:
+            options, needs_check = screen_recipes_for_allergens(matches, allergies)
+            lines = [f"**{len(options)} saved recipes with no recorded conflict**", ""]
+            lines.extend(recipe_listing_line(recipe) for recipe in options)
+            if needs_check:
+                lines.extend(["", f"**{len(needs_check)} recipes need a label check**", ""])
+                lines.extend(
+                    f"{recipe_listing_line(recipe)} · Check labels for {', '.join(ingredients)}."
+                    for recipe, ingredients in needs_check
+                )
+            lines.extend(["", "Check the labels on the products you plan to use and avoid cross-contact."])
+            answer = "\n".join(lines)
+            guardrail = "catalog allergen screening"
         else:
-            options = [f"- {recipe['title']} ({recipe['cooking_time_min']:g} min)" for recipe in matches]
-            answer = "\n".join(["These saved recipes match:", *options, "", "Name one to see the recipe or scale it."])
-        return {**reply("retrieval", answer), "unresolved_recipe": True}
+            options = [recipe_listing_line(recipe) for recipe in matches]
+            answer = "\n".join([f"**{len(matches)} saved recipes**", "", *options, "", "Name one to see the recipe or scale it."])
+        return {**reply("retrieval", answer), "guardrail": guardrail, "unresolved_recipe": True}
 
     async def scale_selected_recipe(state: RecipeState) -> RecipeState:
         update = reply("mcp_tool")

@@ -22,16 +22,27 @@ INCLUSIVE_TIME = r"(?:in\s+)?(?:up to|at most|no more than)|in|within"
 MINUTE_COUNT = r"(?P<minutes>[1-9]\d*)\s*(?:minutes?|mins?)\b"
 TIME_LIMIT = re.compile(rf"\b(?:(?P<strict>{STRICT_TIME})|{INCLUSIVE_TIME})\s+{MINUTE_COUNT}", re.IGNORECASE)
 DISCOVERY_REQUEST = re.compile(
-    r"^\s*(?:(?:can|could|would) you\s+)?(?:please\s+)?"
-    r"(?:suggest|recommend|find|show|give)\s+(?:(?:me|us)\s+)?(?:(?:a|an|some|all)\s+)?"
-    r"(?:(?P<filters>[\w-]+(?:[\s,]+[\w-]+)*)\s+)?(?:recipes?|dishes?|meals?)\b"
-    r"(?P<tail>[^.!?]*)[.!?]?\s*$",
+    r"(?:(?:what|which)\s+|(?:(?:can|could|would) you\s+)?(?:please\s+)?"
+    r"(?P<verb>suggest|recommend|find|show|give|list)\s+(?:(?:me|us)\s+)?"
+    r"(?:(?P<article>all(?:\s+the)?|the|a|an|some)\s+)?)"
+    r"(?:(?P<filters>[\w-]+(?:[\s,]+[\w-]+)*)\s+)?"
+    r"(?P<subject>recipes?|dishes?|meals?)\b(?P<tail>.*)",
+    re.IGNORECASE,
+)
+DISCOVERY_AVAILABILITY = re.compile(
+    r"^(?:(?:that\s+)?you have|do you have|are (?:available|saved)|in (?:the|your) catalog)\b",
+    re.IGNORECASE,
+)
+DISCOVERY_COOK = re.compile(
+    r"(?:(?:i|we)\s+(?:want|would like|need)\s+to\s+(?:cook|make|prepare)\s+(?:something|a (?:meal|dish))|"
+    r"(?:what|which recipes?)\s+(?:can|could|should)\s+(?:i|we)\s+(?:cook|make|prepare))\s+(?P<tail>.+)",
     re.IGNORECASE,
 )
 DISCOVERY_TIME = re.compile(
     rf"(?:(?:(?:that\s+)?(?:i|we)\s+can\s+(?:cook|make|prepare)|(?:that\s+is\s+)?ready|"
-    rf"with a cooking time)\s+)?(?:(?P<strict>{STRICT_TIME})|{INCLUSIVE_TIME})\s+"
-    rf"{MINUTE_COUNT}(?:\s+or less)?",
+    rf"with a cooking time|(?:that\s+)?takes?)\s+)?"
+    rf"(?:(?P<operator>(?P<strict>{STRICT_TIME})|{INCLUSIVE_TIME})\s+)?{MINUTE_COUNT}"
+    rf"(?P<or_less>\s+or less)?(?:\s+to\s+(?:cook|make|prepare))?",
     re.IGNORECASE,
 )
 
@@ -63,7 +74,39 @@ def is_pantry_request(question: str) -> bool:
 
 def looks_like_discovery(question: str) -> bool:
     """Check for a recipe suggestion before loading the catalog."""
-    return not is_pantry_request(question) and DISCOVERY_REQUEST.fullmatch(question) is not None
+    return _discovery_query(question) is not None
+
+
+def _discovery_bound(text: str) -> tuple[int, bool] | None:
+    if (match := DISCOVERY_TIME.fullmatch(text)) and (match["operator"] or match["or_less"]):
+        return int(match["minutes"]), bool(match["strict"])
+    return None
+
+
+def _discovery_query(question: str) -> tuple[str, tuple[int, bool] | None] | None:
+    if is_pantry_request(question):
+        return None
+    question = question.strip().rstrip(".?!").strip()
+    if (cook := DISCOVERY_COOK.fullmatch(question)) and (bound := _discovery_bound(cook["tail"])):
+        return "", bound
+    match = DISCOVERY_REQUEST.fullmatch(question)
+    if not match:
+        return None
+
+    tail = match["tail"].strip()
+    availability = DISCOVERY_AVAILABILITY.match(tail)
+    if availability:
+        tail = tail[availability.end():].strip()
+    bound = _discovery_bound(tail) if tail else None
+    if tail and not bound:
+        return None
+
+    filters = match["filters"] or ""
+    all_requested = (match["article"] or "").casefold().startswith("all")
+    list_requested = (match["verb"] or "").casefold() == "list" and match["subject"].casefold().endswith("s")
+    if filters or bound or availability or all_requested or list_requested:
+        return filters, bound
+    return None
 
 
 def _filter_name(text: str) -> str:
@@ -72,24 +115,19 @@ def _filter_name(text: str) -> str:
 
 def find_discovery_matches(question: str, recipes: list[dict]) -> list[dict] | None:
     """Return catalog matches, or None if the question is outside filter discovery."""
-    match = DISCOVERY_REQUEST.fullmatch(question)
-    if not match or is_pantry_request(question):
+    query = _discovery_query(question)
+    if query is None:
         return None
-
-    tail = match["tail"].strip()
-    limit = DISCOVERY_TIME.fullmatch(tail) if tail else None
-    if tail and not limit:
-        return None
-    max_time = int(limit["minutes"]) if limit else None
-    strict = bool(limit and limit["strict"])
+    filter_text, bound = query
+    max_time, strict = bound or (None, False)
 
     cuisines = {_filter_name(recipe["cuisine"]) for recipe in recipes}
     tags = {_filter_name(tag): tag for tag in DIETARY_TAGS}
-    qualifiers = _filter_name(match["filters"] or "")
+    qualifiers = _filter_name(filter_text)
     names = sorted(cuisines | tags.keys(), key=len, reverse=True)
     pattern = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b")
     filters = set(pattern.findall(qualifiers))
-    if re.sub(r"\band\b|[\s,]", "", pattern.sub("", qualifiers)) or not (filters or limit):
+    if re.sub(r"\band\b|[\s,]", "", pattern.sub("", qualifiers)) or (qualifiers and not filters):
         return None
 
     selected_cuisines = filters & cuisines
@@ -101,7 +139,9 @@ def find_discovery_matches(question: str, recipes: list[dict]) -> list[dict] | N
         if not required_tags.issubset(recipe["dietary_tags"]):
             continue
         minutes = recipe["cooking_time_min"]
-        if max_time is not None and (minutes > max_time or (strict and minutes == max_time)):
+        if max_time is not None and (
+            recipe.get("time_prerequisite") or minutes > max_time or (strict and minutes == max_time)
+        ):
             continue
         matches.append(recipe)
     return sorted(matches, key=lambda recipe: (recipe["cooking_time_min"], recipe["title"].casefold()))

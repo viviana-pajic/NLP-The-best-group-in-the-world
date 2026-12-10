@@ -115,3 +115,46 @@ class ReleaseRegressions(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("Karahi", result["answer"])
         self.assertEqual(follow_up["route"], "conversation")
         self.assertIsNone(follow_up["tool_arguments"])
+
+    async def test_catalog_lists_all_recipes_and_applies_strict_time_limit(self):
+        graph = build_graph()
+        with patch("agent.graph.retrieve") as retrieve, patch("agent.graph.Client") as client:
+            catalog = await self.turn(graph, "What recipes do you have?")
+            timed = await self.turn(graph, "List all the recipes that take less than 30 minutes to cook.")
+            retrieve.assert_not_called()
+            client.assert_not_called()
+        self.assertIn("45 saved recipes", catalog["answer"])
+        self.assertIn("12 saved recipes", timed["answer"])
+        self.assertEqual(len([line for line in catalog["answer"].splitlines() if line.startswith("- ")]), 45)
+        self.assertNotIn("Chipa", timed["answer"])
+        self.assertIsNone(timed["tool_name"])
+        self.assertEqual(timed["telemetry"]["groq_calls"], 0)
+
+    async def test_catalog_uses_allergy_from_the_same_turn_and_later_turns(self):
+        router = AsyncMock(side_effect=AssertionError("Catalog queries should run locally"))
+        graph = build_graph(router=router)
+        result = await self.turn(graph, "I'm allergic to milk, but I want to cook something in under 25 minutes.")
+        self.assertEqual(result["allergies"], ["milk"])
+        self.assertEqual(result["guardrail"], "catalog allergen screening")
+        self.assertIn("3 saved recipes with no recorded conflict", result["answer"])
+        for title in ("Kachumber", "Ensalada Criolla", "Spaghetti Aglio e Olio"):
+            self.assertIn(title, result["answer"])
+        self.assertNotIn("Sweet Lassi", result["answer"])
+        self.assertIn("cross-contact", result["answer"])
+
+        follow_up = await self.turn(graph, "List all recipes under 30 minutes.")
+        self.assertIn("Check labels for breadcrumbs", follow_up["answer"])
+        self.assertIn("Tomatican Cuyano", follow_up["answer"])
+        self.assertNotIn("Milanesa Napolitana", follow_up["answer"])
+        unfiltered = await self.turn(graph, "List all recipes under 30 minutes.", "fresh")
+        self.assertIn("12 saved recipes", unfiltered["answer"])
+        self.assertIn("Sweet Lassi", unfiltered["answer"])
+        router.assert_not_awaited()
+
+    async def test_catalog_does_not_assume_an_unrecognized_allergy_was_screened(self):
+        result = await self.turn(
+            build_graph(), "I'm allergic to milk and strawberries, but I want to cook something in under 25 minutes.",
+        )
+        self.assertEqual(result["route"], "conversation")
+        self.assertIn("couldn't match every allergen", result["answer"])
+        self.assertNotIn("no recorded conflict", result["answer"])
