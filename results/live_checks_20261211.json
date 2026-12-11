@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-11",
+  "revision": "7615a636433cf911dc62bd3531b18560f857c3f2",
+  "selection": "Only the 33 integration checks skipped in the separate standard run",
+  "seconds": 32.79,
+  "result": {
+    "tests_run": 33,
+    "passed": 32,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "groups": {
+    "FastMCP and retrieval": {
+      "passed": 27
+    },
+    "NeMo": {
+      "passed": 2
+    },
+    "Neo4j": {
+      "passed": 2
+    },
+    "Online recipe sources": {
+      "passed": 1,
+      "failed": 1
+    }
+  },
+  "conditions": {
+    "platform": "Windows",
+    "python": "3.13",
+    "services": [
+      "Loopback HTTP FastMCP",
+      "Local Chroma indexes",
+      "Local Neo4j",
+      "NeMo 0.25.0"
+    ],
+    "online_recipe_discovery": "Disabled by default, enabled within the live publisher checks",
+    "nemo_model": "Simulated language model",
+    "neo4j_cleanup": "Temporary test scopes and their ingestion markers removed"
+  },
+  "tavily_live_replay": {
+    "provider": "tavily",
+    "source": "https://www.bbcgoodfood.com/recipes/classic-scones-jam-clotted-cream",
+    "original_servings": 8,
+    "scaled_servings": 16.0,
+    "scaling_tool": "scale_external_recipe",
+    "short_form": {
+      "ingredient_label": "self-raising flour",
+      "tool": null,
+      "answer": "- Self-raising flour: name one ingredient listed in a confirmed recipe."
+    },
+    "full_form": {
+      "ingredient_label": "self-raising flour plus more for dusting",
+      "tool": "convert_units",
+      "converted_amount": 0.7,
+      "to_unit": "kg",
+      "answer": "For 16 servings, you need 0.7 kg of self-raising flour plus more for dusting."
+    },
+    "unmeasured_extra": "Additional flour for dusting"
+  },
+  "separate_standard_run": {
+    "tests_run": 126,
+    "passed": 93,
+    "skipped": 33
+  },
+  "frozen_ragas": {
+    "saved_answers": 40,
+    "metric_scores": 120,
+    "identical_input_reuses": 12,
+    "rerun": false
+  },
+  "checks": [
+    {
+      "id": "test_allergy_adaptation.AllergyAdaptationTests.test_complete_karahi_workflow_keeps_allergy_and_adaptation_on_rescale",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_allergy_adaptation.AllergyAdaptationTests.test_other_recipes_and_unsupported_restrictions",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_allergy_adaptation.AllergyAdaptationTests.test_unseen_requests_distinguish_adapting_from_checking",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_compound_measurements.CompoundMeasurementTests.test_ambiguity_failure_and_recovery",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_compound_measurements.CompoundMeasurementTests.test_cancelled_guests_then_two_requested_units",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_compound_measurements.CompoundMeasurementTests.test_mcp_failure_does_not_make_dependent_results_look_completed",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_compound_measurements.CompoundMeasurementTests.test_other_recipes_and_quantity_only_operations",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_extensions.StreamingTests.test_actual_graph_allergen_exclusion",
+      "group": "Neo4j",
+      "status": "passed"
+    },
+    {
+      "id": "test_extensions.StreamingTests.test_actual_mcp_substitution_plan",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_extensions.StreamingTests.test_actual_nemo_input_output_rails",
+      "group": "NeMo",
+      "status": "passed"
+    },
+    {
+      "id": "test_extensions.StreamingTests.test_mcp_rejects_malformed_or_unsupported_arguments",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_extensions.StreamingTests.test_nemo_in_agent_blocks_before_display",
+      "group": "NeMo",
+      "status": "passed"
+    },
+    {
+      "id": "test_hardening.GraphSyncTests.test_reingestion_replaces_owned_edges_and_preserves_other_scope",
+      "group": "Neo4j",
+      "status": "passed"
+    },
+    {
+      "id": "test_pantry_workflow.PantryWorkflowTests.test_allergy_empty_results_and_recovery",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_pantry_workflow.PantryWorkflowTests.test_inventory_and_ingredient_exclusions_in_one_request",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_pantry_workflow.PantryWorkflowTests.test_inventory_changes_keep_filters_and_allow_selection",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_pantry_workflow.PantryWorkflowTests.test_reported_request_and_three_turn_sequence",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_pantry_workflow.PantryWorkflowTests.test_switching_to_catalog_keeps_pantry_filters",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_pantry_workflow.PantryWorkflowTests.test_unresolved_product_labels_are_excluded_only_for_medical_screening",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_release_completion.ReleaseAgentTests.test_live_compound_replacement_and_rescaling",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_release_completion.ReleaseAgentTests.test_live_mixed_scaling_recipe_and_independent_conversion",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_release_completion.ReleaseAgentTests.test_live_multi_conversion_and_cited_household_weight",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_release_completion.ReleaseAgentTests.test_live_pantry_combines_diet_cuisine_inventory_and_time",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_release_completion.ReleaseAgentTests.test_live_ramen_miss_fetch_source_and_scale",
+      "group": "Online recipe sources",
+      "status": "passed"
+    },
+    {
+      "id": "test_serving_adjustments.ServingAdjustmentTests.test_clarifies_without_scaling_and_preserves_pending_batch",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_serving_adjustments.ServingAdjustmentTests.test_does_not_confirm_a_stale_post_adaptation_serving_count",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_serving_adjustments.ServingAdjustmentTests.test_party_size_relative_and_compound_requests",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_tavily.TavilyLiveTests.test_real_recipe_discovery_and_subsequent_scaling",
+      "group": "Online recipe sources",
+      "status": "failed",
+      "failure": {
+        "step": "Convert the self-raising flour to kilograms.",
+        "expected_tool": "convert_units",
+        "actual_tool": null
+      }
+    },
+    {
+      "id": "test_workflow.IntegrationTests.test_candidate_pool_and_vector_prefix_across_frozen_questions",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_workflow.IntegrationTests.test_http_mcp_and_batch_memory",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_workflow.IntegrationTests.test_quantity_question_for_a_different_yield_uses_http_scaling",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_workflow.IntegrationTests.test_real_metadata_filters",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    },
+    {
+      "id": "test_workflow.IntegrationTests.test_retrieval_configurations",
+      "group": "FastMCP and retrieval",
+      "status": "passed"
+    }
+  ]
+}
