@@ -36,9 +36,13 @@ def suggest_pantry_recipes(
     diet: list[str] | None = None,
     cuisine: list[str] | None = None,
     avoid: list[str] | None = None,
+    exclude_ingredients: list[str] | None = None,
+    candidate_ids: list[str] | None = None,
 ) -> dict:
     """Find recipes that fit the time limit, ranked by missing pantry ingredients."""
-    return {"recipes": find_recipes_for_pantry(pantry, question, max_time=max_time, diet=diet, cuisine=cuisine, avoid=avoid)}
+    return {"recipes": find_recipes_for_pantry(pantry, question, max_time=max_time, diet=diet, cuisine=cuisine,
+                                               avoid=avoid, exclude_ingredients=exclude_ingredients,
+                                               candidate_ids=candidate_ids)}
 
 
 if __name__ == "__main__":

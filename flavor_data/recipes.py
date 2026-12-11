@@ -1,11 +1,23 @@
 """Load and check the recipe JSON files, and turn a recipe into text."""
 import json
+from functools import lru_cache
 from math import isfinite
 from pathlib import Path
 
 from .ingredients import load_ingredients
 
 RECIPE_DIR = Path(__file__).resolve().parent.parent / "data" / "recipes"
+
+
+@lru_cache(maxsize=1)
+def publisher_links():
+    links = {}
+    docs = RECIPE_DIR.parents[1] / "docs"
+    for filename in ("pakistani_recipe_sources.json", "argentinian_recipe_sources.json"):
+        ledger = json.loads((docs / filename).read_text(encoding="utf-8"))
+        for item in ledger["recipes"]:
+            links[item.get("id") or item["recipe_id"]] = item.get("url") or item["source_url"]
+    return links
 
 REQUIRED_FIELDS = ["id", "title", "cuisine", "servings", "cooking_time_min", "calories_per_serving",
                    "dietary_tags", "allergens", "ingredients", "steps", "substitutions"]

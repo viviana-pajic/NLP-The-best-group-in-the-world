@@ -42,7 +42,8 @@ _ALLERGEN_NAMES = {
     "nut": "nuts",
     "soya": "soy",
 }
-_HOUSEHOLD_MEMBER = r"(?:my|our) (?:child|kid|partner|spouse|daughter|son|parent|guest|friend)"
+_HOUSEHOLD_MEMBER = (r"(?:(?:my|our) (?:child|kid|partner|spouse|daughter|son|parent|guest|friend)"
+                     r"|one of (?:my|our) (?:guests|friends|children))")
 _ALLERGY_DECLARATION = re.compile(
     rf"^(?:(?:i am|i'm|we are|we're|{_HOUSEHOLD_MEMBER} is) allergic to\s+(?P<allergic>.+)"
     rf"|(?:i|we|{_HOUSEHOLD_MEMBER}) (?:have|has) "
@@ -51,7 +52,7 @@ _ALLERGY_DECLARATION = re.compile(
 _ALLERGY_DECLARATION_END = re.compile(
     r"[.!?;\n]|(?:,\s*(?:(?:but|and|so)\s+)?|\s+(?:but|and|so)\s+)"
     r"(?=(?:(?:i|we)\s+(?:want|need|would like|prefer)|(?:can|could|would)\s+(?:i|we|you)"
-    r"|what|which|how|please|list|browse|show|find|give|suggest|recommend)\b)",
+    r"|what|which|how|please|list|browse|show|find|give|suggest|recommend|adapt|adjust|modify)\b)",
     re.I,
 )
 _CATEGORY_NAMES = "|".join(re.escape(name) for name in sorted(_ALLERGEN_NAMES, key=len, reverse=True))
@@ -117,9 +118,15 @@ def parse_allergy_declaration(question: str) -> tuple[frozenset[str], tuple[str,
     if declaration is None:
         return frozenset(), (), question
     foods = next(value for value in declaration.groups() if value is not None)
+    exclusions, other = classify_allergy_foods(foods)
+    return exclusions, other, remaining
+
+
+def classify_allergy_foods(foods: str) -> tuple[frozenset[str], tuple[str, ...]]:
+    foods = _ingredient_key(foods)
     names = re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+|\s*&\s*", foods)
     exclusions = frozenset(_ALLERGEN_NAMES[name] for name in names if name in _ALLERGEN_NAMES)
-    return exclusions, tuple(name for name in names if name not in _ALLERGEN_NAMES), remaining
+    return exclusions, tuple(name for name in names if name not in _ALLERGEN_NAMES)
 
 
 @lru_cache(maxsize=1)

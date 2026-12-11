@@ -27,7 +27,7 @@ UNIT_ALIASES: dict[str, MetricUnit] = {
 }
 UNIT_NAMES = "|".join(UNIT_ALIASES)
 CONVERSION_REQUEST = re.compile(
-    r"^(?:how much\s+)?(?P<subject>.+?)"
+    r"^(?:how much\s+)?(?P<subject>(?:[^.!?;]|(?<=\d)\.(?=\d))+?)"
     r"(?:\s+(?:(?:do\s+)?(?:i|we)\s+need|is|would that be))?"
     rf"\s+(?:in|to)\s+(?P<unit>{UNIT_NAMES})\s*[?.!]?\s*$",
     re.IGNORECASE,
