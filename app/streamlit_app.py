@@ -10,7 +10,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from agent.model_config import ModelSpec
-from agent.routing import GROQ_MODEL
 from app import dictation
 from app.presentation import render_turn
 from app.session import ChatSession
@@ -170,11 +169,11 @@ st.set_page_config(page_title="Flavor Chef", page_icon="🥣", layout="centered"
 st.html(f"<style>{(ROOT / 'app' / 'flavor_ui.css').read_text(encoding='utf-8')}</style>")
 offline = offline_enabled()
 providers = ("Ollama",) if offline else ("Groq", "Ollama", "Custom")
-groq_spec = f"groq:{GROQ_MODEL}"
 st.session_state.setdefault("history", {})
 settings = st.session_state.setdefault("settings", {
-    "provider": providers[0], "local": False, "router": groq_spec,
-    "answerer": groq_spec, "nemo": False, "strategy": "section", "rerank": False,
+    "provider": providers[0], "local": False,
+    "router": "ollama:qwen2.5:3b", "answerer": "ollama:qwen3.5:9b-q4_K_M",
+    "nemo": False, "strategy": "section", "rerank": False,
 })
 with st.sidebar:
     st.markdown("## :material/skillet: Flavor Chef")
