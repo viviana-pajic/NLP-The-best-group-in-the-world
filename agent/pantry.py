@@ -76,7 +76,7 @@ DISCOVERY_TIME = re.compile(
 DISCOVERY_TIME_END = re.compile(rf"(?<!\S){DISCOVERY_TIME.pattern}$", re.IGNORECASE)
 EXCLUDE_WORDS = r"without|with\s+no|avoid(?:ing)?|exclud(?:e|ing)"
 EXCLUDE_PREFIX = re.compile(rf"^(?:{EXCLUDE_WORDS}|no)\s+", re.IGNORECASE)
-EXCLUDE_MARKER = re.compile(rf"\b(?:{EXCLUDE_WORDS})\s+", re.IGNORECASE)
+EXCLUDE_MARKER = re.compile(rf"\b(?:{EXCLUDE_WORDS}|but\s+no)\s+", re.IGNORECASE)
 FILTER_SEPARATOR = re.compile(r"\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+", re.IGNORECASE)
 CLAUSE_START = re.compile(r"^\s*,?\s*(?:(?:and|but)\s+)?", re.IGNORECASE)
 CLAUSE_END = re.compile(r"(?:,?\s+\b(?:and|but)\b)?\s*,?\s*$", re.IGNORECASE)
@@ -114,6 +114,8 @@ def ingredients_in_request(question: str) -> list[str]:
     if not match:
         return []
     text = TIME_LIMIT.sub("", match["items"]).strip(" ,.?!")
+    if exclusion := EXCLUDE_MARKER.search(text):
+        text = CLAUSE_END.sub("", text[:exclusion.start()])
     text = re.split(r"\s*(?:[.?!]|\b(?:and make it|it must be|preferably|but (?:keep it|no))\b)", text,
                     maxsplit=1, flags=re.I)[0].strip(" ,")
     if not PANTRY_REFERENCE.fullmatch(text):
@@ -284,7 +286,7 @@ def catalog_ingredient_exclusions(question: str) -> list[str]:
         return []
     pantry = PANTRY_QUESTION.search(text)
     end = pantry.start("connector") if pantry and pantry.start("connector") > marker.start() else len(text)
-    clause = CLAUSE_END.sub("", text[marker.start():end])
+    clause = CLAUSE_END.sub("", CLAUSE_START.sub("", text[marker.start():end]))
     filters = _catalog_criteria(clause)
     return filters.get("excluded_ingredients", []) if filters else (_excluded_ingredients(clause) or [])
 

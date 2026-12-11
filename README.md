@@ -88,14 +88,14 @@ normalize("dragon fruit")  # -> None (unknown, tell Vivi to add it)
 # 4) Pantry-to-dinner: "What can I cook in 25 minutes with what I have?"
 pantry = ["pasta", "garlic", "olive oil", "chili flakes"]
 find_recipes_for_pantry(pantry, question="quick dinner", max_time=25, top_n=3)
-# -> best first (fewest missing ingredients, then quickest):
+# -> best first (fewest missing ingredients, most on hand, then quickest):
 # [{"recipe_id", "title", "cooking_time_min", "have": [...], "missing": [...], "unknown_pantry_items": [...]}, ...]
 match_pantry("spaghetti_aglio_olio", pantry)   # one recipe vs the pantry, same dict
 ```
 
 A real output example is in `docs/example_retrieve_output.json`.
 
-- **Pantry (Tommy):** the agent sends the ingredient list and time limit to FastMCP’s `suggest_pantry_recipes()`, which calls `find_recipes_for_pantry()`. Ingredient aliases work. Salt, black pepper and water count as always available, and eggs also cover egg yolks. The ranking is plain Python, so show `have` / `missing` as returned instead of letting the LLM guess them.
+- **Pantry (Tommy):** the agent sends the ingredient list and filters to FastMCP’s `suggest_pantry_recipes()`, which calls `find_recipes_for_pantry()`. It checks the saved catalog for at least one match beyond staples. Ingredient aliases work, eggs cover egg yolks, and assumed staples are listed separately. Plain Python ranks the results and reports what you have and what you still need.
 - **Reranker:** `retrieve(..., rerank=True)` uses the cross-encoder `cross-encoder/ms-marco-MiniLM-L-6-v2` (downloaded once, ~90 MB; we first tried `BAAI/bge-reranker-base`, but its 1.1 GB download failed on my laptop). The default stays `rerank=False`, so existing calls are unchanged.
 - **Chunking strategies:** `"section"` (one chunk per overview / ingredients / steps / substitutions) and `"fixed"` (128 tokens, 20 overlap). Both are built by `build_index.py`, so the same questions can be compared.
 

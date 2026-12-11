@@ -5,7 +5,7 @@ from uuid import uuid4
 
 from agent.graph import DEFAULT_MCP_URL, build_graph
 from agent.telemetry import run_turn
-from flavor_data.pantry import matches_constraints
+from flavor_data.pantry import listed_exclusion_conflicts, matches_constraints
 from flavor_data.recipes import get_recipe
 
 
@@ -117,6 +117,37 @@ class PantryWorkflowTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(without_cilantro["tool_arguments"]["exclude_ingredients"], ["cilantro"])
         self.assertNotIn("kachumber", [row["recipe_id"] for row in self.rows(without_cilantro)])
         self.assertIn("packaged product ingredients and cross-contact", without_cilantro["answer"])
+
+    async def test_inventory_and_ingredient_exclusions_in_one_request(self):
+        examples = (
+            ("What can I cook in 45 minutes with okra without sugar?", ["okra"]),
+            ("What can I cook with okra and milk, but no sugar?", ["okra", "milk"]),
+        )
+        for question, pantry in examples:
+            with self.subTest(question=question):
+                self.config = {"configurable": {"thread_id": uuid4().hex}}
+                result = await self.turn(question)
+                rows = self.rows(result)
+                self.assertEqual(result["tool_arguments"]["pantry"], pantry)
+                self.assertEqual(result["tool_arguments"]["exclude_ingredients"], ["sugar"])
+                self.assertTrue(rows)
+                for row in rows:
+                    self.assertFalse(listed_exclusion_conflicts(
+                        get_recipe(row["recipe_id"])["ingredients"], {"sugar"},
+                    ))
+
+    async def test_switching_to_catalog_keeps_pantry_filters(self):
+        self.assertEqual(self.rows(await self.turn(ORIGINAL))[0]["recipe_id"], "kachumber")
+        catalog = await self.turn("I have all the ingredients.")
+        self.assertEqual(catalog["action"], "discover_recipes")
+        self.assertIsNone(catalog["tool_name"])
+        filters = catalog["catalog_filters"]
+        self.assertEqual(filters["tags"], ["vegetarian"])
+        self.assertEqual([name.casefold() for name in filters["cuisines"]], ["pakistani"])
+        self.assertEqual(filters["minutes"], 15)
+        self.assertTrue(filters["strict"])
+        self.assertIn("Kachumber", catalog["answer"])
+        self.assertNotIn("Ensalada Criolla", catalog["answer"])
 
     async def test_unresolved_product_labels_are_excluded_only_for_medical_screening(self):
         ordinary = await self.turn("I have fresh okra and vegetable oil. Can you suggest a Pakistani dairy-free dish?")

@@ -57,10 +57,8 @@ from .pantry import (
     PANTRY_FOLLOWUP,
     PANTRY_RETRY,
     PANTRY_SUBSET,
-    TIME_LIMIT,
     CatalogFilters,
     assumes_all_ingredients,
-    catalog_ingredient_exclusions,
     filter_catalog_recipes,
     format_pantry_matches,
     ingredients_in_request,
@@ -841,10 +839,8 @@ def build_graph(
                 elif state.get("action") == "pantry":
                     previous_pantry = state.get("request_question")
                 filters = {**(previous_filters or {})}
-                if previous_pantry and (limit := TIME_LIMIT.search(previous_pantry)):
-                    filters.update(minutes=int(limit["minutes"]), strict=bool(limit["strict"]))
-                if previous_pantry and (excluded := catalog_ingredient_exclusions(previous_pantry)):
-                    filters["excluded_ingredients"] = excluded
+                if previous_pantry:
+                    filters.update(pantry_context if pantry_context is not None else pantry_constraints(previous_pantry))
             if filters is None and previous_filters is not None and pending is None:
                 if update := parse_catalog_update(catalog_question):
                     filters = {**previous_filters, **update}
