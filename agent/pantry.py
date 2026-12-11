@@ -3,8 +3,9 @@
 import re
 from typing import TypedDict
 
-from flavor_data.ingredients import normalize
-from flavor_data.recipes import DIETARY_TAGS, load_recipes
+from flavor_data.ingredients import normalize, normalize_pantry_item
+from flavor_data.pantry import listed_exclusion_conflicts
+from flavor_data.recipes import DIETARY_TAGS, load_recipes, publisher_links
 
 
 class CatalogFilters(TypedDict, total=False):
@@ -15,11 +16,8 @@ class CatalogFilters(TypedDict, total=False):
     excluded_ingredients: list[str]
 
 
-# These sweeteners are recorded explicitly in the recipe ingredient lists.
-SUGAR_INGREDIENTS = {"sugar", "powdered sugar", "dulce de leche"}
-
 PANTRY_QUESTION = re.compile(
-    r"\b(?:what|which)\s+(?:(?:recipes?|meals?)\s+)?(?:can|could|should)\s+"
+    r"\b(?:what|which)\s+(?:(?:[\w-]+\s+){0,4}(?:recipes?|dishes|dish|meals?)\s+)?(?:can|could|should)\s+"
     r"(?:i|we)\s+(?:cook|make|prepare)\b"
     r".*?\b(?P<connector>with(?!\s+no\b)|using|from)\s+(?P<items>.+)",
     re.IGNORECASE | re.DOTALL,
@@ -31,10 +29,26 @@ PANTRY_REFERENCE = re.compile(
     re.IGNORECASE,
 )
 PANTRY_LOCATION = re.compile(r"\s+(?:at home|on hand|in (?:my|our|the) (?:pantry|fridge))$", re.IGNORECASE)
+PANTRY_DECLARATION_END = re.compile(
+    r"[.!?;]|\s*(?:,\s*|\s+(?:so|and)\s+)(?=(?:can you|what can|which|could you)\b)", re.I
+)
+PANTRY_COOK = re.compile(
+    r"^(?:what can (?:i|we) (?:make|cook|prepare)|(?:can|could|would) you (?:recommend|suggest)\b)", re.I
+)
+PANTRY_SUBSET = re.compile(r"^\s*(?:which of (?:those|these)|what about (?:those|these))\b", re.I)
+PANTRY_FOLLOWUP = re.compile(r"^\s*(?:only|keep (?:only|it))\b", re.I)
+PANTRY_RETRY = re.compile(r"^\s*(?:please\s+)?(?:retry|try again|search again)[.?!]?\s*$", re.I)
+PANTRY_CHANGE = re.compile(
+    r"^\s*(?:actually[,]?\s+)?(?:i (?:also have|found|bought|(?:no longer|don't) have|ran out of)"
+    r"|(?:please )?(?:add|remove|take out))\s+(?P<items>[^.!?;]+)", re.I
+)
 STRICT_TIME = r"(?:in\s+)?(?:under|less than)"
 INCLUSIVE_TIME = r"(?:in\s+)?(?:up to|at most|no more than)|in|within"
 MINUTE_COUNT = r"(?P<minutes>[1-9]\d*)\s*(?:minutes?|mins?)\b"
-TIME_LIMIT = re.compile(rf"\b(?:(?P<strict>{STRICT_TIME})|{INCLUSIVE_TIME})\s+{MINUTE_COUNT}", re.IGNORECASE)
+TIME_LIMIT = re.compile(
+    rf"\b(?:(?P<strict>{STRICT_TIME})\s+|(?:{INCLUSIVE_TIME})\s+|(?=[1-9]\d*\s*(?:minutes?|mins?)\s+or less\b))"
+    rf"{MINUTE_COUNT}(?:\s+or less\b)?", re.IGNORECASE
+)
 DISCOVERY_REQUEST = re.compile(
     r"(?:(?:what|which)\s+|(?:(?:can|could|would) you\s+)?(?:please\s+)?"
     r"(?P<verb>suggest|recommend|find|show|give|list)\s+(?:(?:me|us)\s+)?"
@@ -89,10 +103,13 @@ def pantry_items(text: str) -> list[str]:
     """Read a list such as 'I have pasta, garlic and olive oil'."""
     text = PANTRY_INTRO.sub("", text.strip())
     items = re.split(r"[,;\n]|\s+\band\b\s+", text, flags=re.IGNORECASE)
-    return list(dict.fromkeys(item for part in items if (item := part.strip(" .!?"))))
+    return list(dict.fromkeys(item for part in items if (item := part.strip(" .!?").removeprefix("and "))))
 
 
 def ingredients_in_request(question: str) -> list[str]:
+    if PANTRY_INTRO.match(question.strip()):
+        declaration = PANTRY_DECLARATION_END.split(question.strip(), maxsplit=1)[0].strip()
+        return pantry_items(PANTRY_LOCATION.sub("", declaration))
     match = PANTRY_QUESTION.search(question)
     if not match:
         return []
@@ -109,7 +126,26 @@ def ingredients_in_request(question: str) -> list[str]:
 
 def is_pantry_request(question: str) -> bool:
     """Recognize a clear ingredient-based cooking request before model routing."""
-    return PANTRY_QUESTION.search(question) is not None
+    if PANTRY_QUESTION.search(question):
+        return True
+    if not PANTRY_INTRO.match(question.strip()) or assumes_all_ingredients(question):
+        return False
+    parts = PANTRY_DECLARATION_END.split(question.strip(), maxsplit=1)
+    if len(parts) == 1 or not parts[1].strip():
+        return any(normalize_pantry_item(item) for item in ingredients_in_request(question))
+    return bool(PANTRY_COOK.match(parts[1].strip()))
+
+
+def pantry_update(question: str, current: list[str]) -> list[str] | None:
+    change = PANTRY_CHANGE.match(question)
+    if not change:
+        return None
+    items = pantry_items(PANTRY_LOCATION.sub("", change["items"]))
+    names = {normalize_pantry_item(item) or item.casefold() for item in items}
+    if re.search(r"\b(?:remove|take out|no longer|don't|ran out of)\b", change[0][:change.start("items")], re.I):
+        return [item for item in current if (normalize_pantry_item(item) or item.casefold()) not in names]
+    existing = {normalize_pantry_item(item) or item.casefold() for item in current}
+    return current + [item for item in items if (normalize_pantry_item(item) or item.casefold()) not in existing]
 
 
 def _without_availability_statement(question: str) -> str:
@@ -253,6 +289,20 @@ def catalog_ingredient_exclusions(question: str) -> list[str]:
     return filters.get("excluded_ingredients", []) if filters else (_excluded_ingredients(clause) or [])
 
 
+def pantry_constraints(question: str) -> CatalogFilters:
+    requested = pantry_filters(question, load_recipes())
+    filters: CatalogFilters = {}
+    if "diet" in requested:
+        filters["tags"] = requested["diet"]
+    if "cuisine" in requested:
+        filters["cuisines"] = requested["cuisine"]
+    if limit := TIME_LIMIT.search(question):
+        filters.update(minutes=int(limit["minutes"]), strict=bool(limit["strict"]))
+    if excluded := catalog_ingredient_exclusions(question):
+        filters["excluded_ingredients"] = excluded
+    return filters
+
+
 def filter_catalog_recipes(filters: CatalogFilters, recipes: list[dict]) -> list[dict]:
     """Apply supported filters to complete recipe records before ranking."""
     selected_cuisines = {_filter_name(cuisine) for cuisine in filters.get("cuisines", ())}
@@ -279,12 +329,6 @@ def filter_catalog_recipes(filters: CatalogFilters, recipes: list[dict]) -> list
     return sorted(matches, key=lambda recipe: (recipe["cooking_time_min"], recipe["title"].casefold()))
 
 
-def listed_exclusion_conflicts(ingredients: list[dict], excluded: set[str]) -> set[str]:
-    """Find explicit ingredient conflicts, including the saved sugar ingredients."""
-    names = excluded | SUGAR_INGREDIENTS if "sugar" in excluded else excluded
-    return names.intersection(item["name"] for item in ingredients)
-
-
 def looks_like_discovery(question: str) -> bool:
     """Check for a supported catalog request."""
     return parse_catalog_filters(question) is not None
@@ -296,20 +340,30 @@ def find_discovery_matches(question: str, recipes: list[dict]) -> list[dict] | N
     return None if filters is None else filter_catalog_recipes(filters, recipes)
 
 
-def format_pantry_matches(matches: list[dict], max_time: int | None) -> str:
+def format_pantry_matches(matches: list[dict], max_time: int | None, *, strict=False) -> str:
     if not matches:
-        limit = f" in {max_time} minutes or less" if max_time is not None else ""
-        return f"I couldn't find any recipes that fit{limit}."
+        limit = f" in less than {max_time} minutes" if strict else f" in {max_time} minutes or less"
+        return ("I couldn't find a saved recipe that meets all your filters and uses a listed pantry ingredient"
+                + (limit if max_time is not None else "") + ".")
 
     lines = []
     for number, match in enumerate(matches, start=1):
         have = ", ".join(match["have"]) or "none"
         missing = ", ".join(match["missing"]) or "nothing"
+        tags = ", ".join(match.get("dietary_tags", []))
+        meta = " · ".join(filter(None, (match.get("cuisine"), f"{match['cooking_time_min']} min", tags)))
+        source = publisher_links().get(match.get("recipe_id"))
         lines.extend([
-            f"{number}. {match['title']} ({match['cooking_time_min']} min)",
-            f"   You have: {have}",
-            f"   You need: {missing}",
+            f"{number}. **{match['title']}** · {meta}",
+            f"   - You have: {have}",
+            f"   - You need: {missing}",
         ])
+        if staples := match.get("staples"):
+            lines.append("   - Check pantry staples: " + ", ".join(staples))
+        if source:
+            lines.append(f"   - [{match['title']} recipe source]({source})")
+        else:
+            lines.append("   - Source: Flavor Chef saved recipe record.")
     if unknown := matches[0]["unknown_pantry_items"]:
         lines.append("I didn't recognize: " + ", ".join(unknown))
     return "\n".join(lines)

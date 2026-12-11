@@ -7,13 +7,13 @@ and what's missing."
 The ranking is plain Python (no LLM), so the result can be checked:
 the LLM explains the result, it does not decide it.
 """
-from .index import retrieve
-from .ingredients import normalize
+from .ingredients import normalize_pantry_item
 from .recipes import get_recipe, load_recipes
 from .semantics import ingredient_flags, ingredient_form
 
 # Assumed to be in every kitchen, so never reported as missing.
 STAPLES = {"salt", "black pepper", "water"}
+SUGAR_INGREDIENTS = {"sugar", "powdered sugar", "dulce de leche"}
 
 # A recipe ingredient that is covered when the pantry has another ingredient.
 # Example: whoever has eggs also has egg yolks.
@@ -25,7 +25,7 @@ def clean_pantry(pantry: list[str]) -> tuple[set[str], list[str]]:
     Returns (known canonical names, items we did not recognise)."""
     known, unknown = set(), []
     for item in pantry:
-        canonical = normalize(item)
+        canonical = normalize_pantry_item(item)
         if canonical:
             known.add(canonical)
         else:
@@ -43,12 +43,16 @@ def match_pantry(recipe_id: str, pantry: list[str]) -> dict:
         "missing": ["chili flakes", "parsley"],
         "unknown_pantry_items": []}
     """
-    recipe = get_recipe(recipe_id)
-    have_names, unknown = clean_pantry(pantry)
-    have, missing = [], []
+    return _match_recipe(get_recipe(recipe_id), *clean_pantry(pantry))
+
+
+def _match_recipe(recipe, have_names, unknown):
+    have, missing, staples = [], [], []
     for ingredient in recipe["ingredients"]:
         name = ingredient_form(ingredient["name"], ingredient["unit"])
         if name in STAPLES:
+            if name not in have_names:
+                staples.append(name)
             continue
         if name in have_names or COVERED_BY.get(name) in have_names:
             have.append(name)
@@ -58,8 +62,11 @@ def match_pantry(recipe_id: str, pantry: list[str]) -> dict:
         "recipe_id": recipe["id"],
         "title": recipe["title"],
         "cooking_time_min": recipe["cooking_time_min"],
+        "cuisine": recipe["cuisine"],
+        "dietary_tags": recipe["dietary_tags"],
         "have": have,
         "missing": missing,
+        "staples": staples,
         "unknown_pantry_items": unknown,
     }
 
@@ -67,27 +74,27 @@ def match_pantry(recipe_id: str, pantry: list[str]) -> dict:
 def find_recipes_for_pantry(pantry: list[str], question: str = "What can I cook for dinner?",
                             max_time: int | None = None, diet: list[str] | None = None,
                             top_n: int = 3, *, cuisine: list[str] | None = None,
-                            avoid: list[str] | None = None) -> list[dict]:
-    """Pantry-to-dinner: "What can I cook in 25 minutes with what I have?"
-
-    1. Retrieve recipes that fit the question, time and diet (vector search + metadata filters).
-    2. Rank them by how many ingredients are missing (fewest first),
-       then by cooking time (quickest first).
-
-    find_recipes_for_pantry(["pasta", "garlic", "olive oil"], max_time=25)
-    -> list of match_pantry() results, best first
-    """
-    exclusions = set(avoid or ())
-    if diet or cuisine or exclusions:
-        # Hard constraints apply before ranking. A top-k shortlist can hide eligible recipes.
-        recipe_ids = [r["id"] for r in load_recipes() if matches_constraints(
-            r, max_time, set(diet or ()), set(cuisine or ()), exclusions)]
-    else:
-        hits = retrieve(question, strategy="section", top_k=40, max_time=max_time)
-        recipe_ids = list(dict.fromkeys(hit["recipe_id"] for hit in hits))
-    matches = [match_pantry(recipe_id, pantry) for recipe_id in recipe_ids]
-    matches.sort(key=lambda m: (len(m["missing"]), m["cooking_time_min"]))
+                            avoid: list[str] | None = None, exclude_ingredients: list[str] | None = None,
+                            candidate_ids: list[str] | None = None) -> list[dict]:
+    """Filter the saved corpus and rank recipes with a non-staple pantry match."""
+    diets, cuisines, exclusions = set(diet or ()), set(cuisine or ()), set(avoid or ())
+    names = {normalize_pantry_item(name) for name in exclude_ingredients or ()}
+    if None in names:
+        return []
+    known, unknown = clean_pantry(pantry)
+    candidates = set(candidate_ids) if candidate_ids is not None else None
+    matches = [_match_recipe(r, known, unknown) for r in load_recipes()
+               if (candidates is None or r["id"] in candidates)
+               and matches_constraints(r, max_time, diets, cuisines, exclusions)
+               and not listed_exclusion_conflicts(r["ingredients"], names)]
+    matches = [match for match in matches if match["have"]]
+    matches.sort(key=lambda m: (len(m["missing"]), -len(m["have"]), m["cooking_time_min"], m["title"].casefold()))
     return matches[:top_n]
+
+
+def listed_exclusion_conflicts(ingredients: list[dict], excluded: set[str]) -> set[str]:
+    names = excluded | SUGAR_INGREDIENTS if "sugar" in excluded else excluded
+    return names.intersection(item["name"] for item in ingredients)
 
 
 def matches_constraints(recipe, max_time, diet, cuisine, exclusions):

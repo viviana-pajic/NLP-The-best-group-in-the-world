@@ -1,5 +1,4 @@
 """Launch from the repository root with python -m streamlit run app/streamlit_app.py."""
-import json
 import sys
 from os import getenv
 from pathlib import Path
@@ -17,17 +16,8 @@ from app.presentation import render_turn
 from app.session import ChatSession
 from extensions.nemo_adapter import nemo_available
 from flavor_data.neo4j_graph import graph_configured
+from flavor_data.recipes import publisher_links
 from mcp_server.scaling import scale_recipe
-
-
-@st.cache_data
-def publisher_links():
-    links = {}
-    for filename in ("pakistani_recipe_sources.json", "argentinian_recipe_sources.json"):
-        ledger = json.loads((ROOT / "docs" / filename).read_text(encoding="utf-8"))
-        for item in ledger["recipes"]:
-            links[item.get("id") or item["recipe_id"]] = item.get("url") or item["source_url"]
-    return links
 
 
 def inspector(result):

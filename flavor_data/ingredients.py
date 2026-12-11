@@ -24,3 +24,14 @@ def normalize(name: str) -> str | None:
         if name == canonical or name in aliases:
             return canonical
     return None
+
+
+def normalize_pantry_item(name: str) -> str | None:
+    """Resolve a pantry phrase through existing names and aliases, including plurals."""
+    name = name.strip().casefold()
+    if canonical := normalize(name):
+        return canonical
+    for ending, replacement in (("ies", "y"), ("es", ""), ("s", "")):
+        if name.endswith(ending) and (canonical := normalize(name[:-len(ending)] + replacement)):
+            return canonical
+    return None
