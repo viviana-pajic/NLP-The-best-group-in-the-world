@@ -1,7 +1,7 @@
 {
   "publisher": "Tea for Turmeric (Izzah Cheema)",
   "accessed": "2026-12-09",
-  "verification": "Publisher Recipe JSON-LD extracted automatically. Normalization, substitutions and directions are Codex adaptations. No human review or kitchen testing yet.",
+  "verification": "Publisher Recipe JSON-LD extracted automatically. Codex helped adapt ingredient names, substitutions and directions. Viviana desk-reviewed the 15 recipes against publisher cards and recalculated calories. See recipe_review_ledger.csv for findings. Kitchen testing remains open.",
   "method": "Read each publisher card, resolve ranges to one batch and convert household measures to approximate metric weights. The recipe ingredients are the adopted quantities. Vegetable and herb sizes vary. As a guide: US cup about 237 ml, tbsp 15 ml, tsp 5 ml, garlic clove 4 g. Heat, timing and water are approximate.",
   "nutrition": {
     "source": "https://fdc.nal.usda.gov/download-datasets/",
@@ -299,7 +299,7 @@
     {
       "id": "aloo_palak",
       "url": "https://www.teaforturmeric.com/easy-spinach-potato-curry-aloo-palak/",
-      "adaptation": "Omit the optional ghee and garam masala. Allow time for washing and boiling.",
+      "adaptation": "Omit the optional ghee and garam masala. Allow time for washing and boiling. The publisher's frozen-spinach option adds the chopped spinach from frozen and sautés it longer to cook off the extra moisture.",
       "consumed_grams": {
         "spinach": 450,
         "potatoes": 250,
@@ -500,7 +500,7 @@
     {
       "id": "chicken_karahi",
       "url": "https://www.teaforturmeric.com/chicken-karahi/",
-      "adaptation": "Use oil only in the base and combine duplicate ginger and chili entries. Bone-in chicken quantity includes bone. The publisher range uses bone-in chicken and allows oil in place of ghee. The 70% edible weight is an estimate, sensitive to the cut and trimming.",
+      "adaptation": "The team uses oil only in the base and combines duplicate ginger and chili entries. The publisher uses ghee and neutral oil and suggests using extra ghee in place of the oil. The bone-in chicken weight includes bone. The estimated edible yield is 70% and varies with the cut and trimming.",
       "consumed_grams": {
         "chicken": 644,
         "vegetable oil": 54,

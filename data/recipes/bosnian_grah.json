@@ -33,6 +33,6 @@
   "substitutions": [
     {"ingredient": "white beans", "substitute": "canned white beans", "note": "Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total."},
     {"ingredient": "smoked beef", "substitute": "smoked sausage", "note": "Slice the sausage and add it for the last 30 minutes only."},
-    {"ingredient": "smoked beef", "substitute": "smoked tofu", "note": "Add in the last 15 minutes; makes the dish vegan."}
+    {"ingredient": "smoked beef", "substitute": "smoked tofu", "note": "Add the smoked tofu in the last 15 minutes to make the stew vegan. Smoked tofu contains soy. Check the product label."}
   ]
 }

@@ -126,7 +126,7 @@ Diet: gluten-free, dairy-free, high-protein · Allergens: –
 
 - white beans → canned white beans: Use about 3 cans (720 g drained), skip the soaking and first boil, and simmer for 30 minutes in total.
 - smoked beef → smoked sausage: Slice the sausage and add it for the last 30 minutes only.
-- smoked beef → smoked tofu: Add in the last 15 minutes; makes the dish vegan.
+- smoked beef → smoked tofu: Add the smoked tofu in the last 15 minutes to make the stew vegan. Smoked tofu contains soy. Check the product label.
 
 ## Burek (Bosnian Meat Pie)
 

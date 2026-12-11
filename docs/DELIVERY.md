@@ -10,27 +10,37 @@ The repository lists one team ZIP with the PDF report, runnable Python and slide
 |---|---|
 | Runnable project | README, requirements, build and retrieval scripts, `agent/`, `app/`, `evaluation/`, `flavor_data/`, `mcp_server/` and `data/`. |
 | Reproducibility and evidence | `docs/`, `tests/` and `results/`, including the controlled per-case JSON checkpoints, paired deltas, graph replays and provenance. |
-| Team report PDF | Use the rubric matrix and failure analysis in [INTEGRATION.md](INTEGRATION.md). Copy the measured table, matched-pair denominators and figure from [FINDINGS.md](../results/controlled/FINDINGS.md). State the status of human review and the 120B quota at the time of export. |
+| Team report PDF | Use the rubric matrix and failure analysis in [INTEGRATION.md](INTEGRATION.md). Copy the measured table, matched-pair denominators and figure from [FINDINGS.md](../results/controlled/FINDINGS.md). Include the desk review and release checks below. |
 | Team slide deck | Show the corpus and chunk boundaries, one real graph-to-MCP exchange, then the four retrieval conditions and the latency/quality trade-off. Keep the spaghetti packet-time case available for the defense. |
 
-Use the team’s final report and slide files when assembling the ZIP. Leave `.env`, `.venv`, `.git`, `chroma_db/`, caches, model weights and temporary files outside it. In the defense, use the stored evidence to explain the observed failures and demonstrate the chat against the actual MCP server. Recipe adaptations and team peer review still require human sign-off.
+Use the team’s final report and slide files when assembling the ZIP. Leave `.env`, `.venv`, `.git`, `chroma_db/`, caches, model weights and temporary files outside it. In the defense, use the stored evidence to explain the observed failures and demonstrate the chat against the actual MCP server. Kitchen trials and product-label checks remain open.
 
 Include the optional `extensions/` package and `requirements-extensions.txt` if demonstrating NeMo or Neo4j. Include the v1 input ZIP within `results/controlled/`, the separate v2 replay and the v3 validation evidence. Report all 120 Ragas scores, including 12 identical-input reuses, and show one actual graph and one actual MCP scaling exchange. Keep the official report, runnable project and slide deck together in the final submission ZIP. [Internal handover PDF](Flavor_Chef_Contribution_and_Project_Status_2026-12-09.pdf) · [Final validation](FINAL_VALIDATION.md)
+
+### Report update for 11 December 2026
+
+Viviana compared the 15 Pakistani recipes against their published sources, recalculated their stored calorie estimates, reviewed the allergen and diet tags across all 45 recipes, and checked all 18 evaluation references. The calorie calculations matched the saved quantities. She confirmed 15 references and flagged three for a future revision. This was a desk review. Product labels and kitchen yields need separate checks. [Review ledger](recipe_review_ledger.csv) · [Reference follow-up](REFERENCE_REVIEW.md)
+
+The team corrected Karahi’s milk warning for the ghee substitution, Grah’s soy warning for smoked tofu, and Aloo Palak’s frozen-spinach instructions. The pantry now understands plain “okra” as fresh okra and “bamija” as dried okra. Both vegan Lassi ingredients that were missing from the ingredient dictionary now have mappings, including the soy declaration for its cultured base. The 45 saved recipes retain their base quantities and calorie estimates.
+
+The merged Streamlit interface has conversation history and a developer view for evidence and tool traces. Tavily supports optional external recipe discovery when configured. The release evidence records software-offline generation with Ollama and a local FastMCP call. A physically disconnected run remains unverified. Keep these release checks separate from the frozen Ragas study, which has 40 answers and 120 score values, including 12 identical-input reuses. [Release validation](RELEASE_VALIDATION.md) · [Tavily integration](TAVILY_INTEGRATION.md) · [Frozen Ragas findings](../results/controlled/FINDINGS.md)
+
+After the data corrections, both Chroma indexes rebuilt successfully. The suite passed 96 tests with live retrieval, FastMCP and the registered external recipe source. Five optional Neo4j, NeMo and Tavily tests were skipped. A Streamlit walkthrough verified the okra match for Bhindi, the milk warning in a Karahi follow-up, and the 0.6 kg of cassava starch in a 40-bun chipá batch.
 
 ## Final assignment verification
 
 | Requirement | Implementation | Execution evidence and status | Defense limitation |
 |---|---|---|---|
-| 30–50 recipes with ingredients, steps, times and dietary tags | `data/recipes/`, `flavor_data/semantics.py`, source ledger | 45 records validated and both production indexes rebuilt | Human confirmation of adaptations, ingredient labels and yield remains pending |
+| 30–50 recipes with ingredients, steps, times and dietary tags | `data/recipes/`, `flavor_data/semantics.py`, source ledger | 45 records validated, both indexes rebuilt and desk review logged | Product labels and kitchen yields remain unverified |
 | Compare chunking and store vectors locally | `flavor_data/index.py`, LlamaIndex and Chroma | Fixed and section indexes and boundary analysis. Separate BGE/MiniLM results. | Named dishes saturate recipe rank and can hide missing passages |
 | Groq open-weight model with token and latency telemetry | `agent/model_config.py`, `agent/streaming.py`, `agent/telemetry.py` | GPT-OSS 20B baseline, tested ALLaM and Qwen candidates, measured streaming content timing | Strict router responses have no stream timing. The browser's first paint was not measured. |
 | Stateful routing and MCP | `agent/graph.py`, `mcp_server/server.py` | v2 full replay 18/18 route/recipe/tool/conversation checks. MCP tool discovery, scaling, conversion, pantry and compound substitution exercised. | Two v2 answers used saved evidence after provider rate limits |
 | 15–20 queries and three Ragas metrics | `data/eval_cases.json`, `evaluation/benchmark.py`, `evaluation/resume_judge.py` | 18 ground-truth scenarios, 40 controlled answers and 120/120 scores | Ten paired retrieval questions per comparison |
-| Local UI | `app/` | Streamlit AppTest coverage for chat, reset and custom providers. Inspector shows passages, MCP and timing. | An Ollama daemon is needed for live local LLM mode |
+| Local UI | `app/` | Streamlit AppTest coverage for chat, reset and custom providers. Developer mode shows evidence, tools and timing. | An Ollama daemon is needed for live local LLM mode |
 | Reranking Extra Mile | Chroma candidate pool and MS MARCO MiniLM | Live candidate and ordering checks, measured paired Ragas deltas | Precision gains came with latency and faithfulness costs |
 | GraphRAG Extra Mile | `flavor_data/neo4j_graph.py`, `evaluation/graph_evidence.py` | 45 recipe nodes and 72 documented substitution nodes, two live comparisons and gluten exclusion | Bounded ingredient-to-allergen traversal. Arbitrary transitive replacements are unsupported. |
 | NeMo Extra Mile | `extensions/nemo/`, LangGraph input/output hooks | Actual NeMo runtime passed isolated and integrated checks. The integrated output check stops a synthetic unsafe answer before display. | Deterministic patterns cover selected safety behaviors |
-| Zero-cloud Extra Mile | `agent/ollama_backend.py`, offline guard and model experiment | Local capability and simulated transport checks. Live preflight unavailable. | Local model quality, throughput, VRAM and comparable runs still require a daemon and checkpoint |
+| Zero-cloud Extra Mile | `agent/ollama_backend.py`, offline guard and model experiment | Recorded software-offline Ollama generation, local HTTP MCP and measured model runs | Results reflect the tested machine, models and prompts. Physical disconnection remains unverified. |
 | Process and transparent GenAI use | `docs/genai_log.md`, original and final evidence | Baselines retained and changed files inventoried | Human peer feedback, report, slides and oral defense still belong to the team |
 
 Preserve the v1 figure, model comparison figure, detailed v2 traces, independent embedding comparison and graph evidence. Reproduce the final score counts immediately before export. See [integration and defense notes](INTEGRATION.md).

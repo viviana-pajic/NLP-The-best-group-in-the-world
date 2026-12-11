@@ -5,14 +5,17 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import AsyncMock, patch
 
+from agent.adaptations import apply_diet_variant
 from agent.answering import RecipeAnswer
 from agent.graph import build_graph
+from agent.guardrails import ingredient_allergen_conflicts
 from agent.telemetry import run_turn
 from app.session import ChatSession
 from evaluation.benchmark import metric_input, retrieval_record
 from evaluation.corpus import validate
 from evaluation.reporting import ROOT, read_json, summarize
-from flavor_data import match_pantry, normalize
+from flavor_data import get_recipe, match_pantry, normalize
+from flavor_data.semantics import ingredient_flags
 from mcp_server.scaling import scale_recipe
 
 
@@ -24,6 +27,28 @@ class DataTests(unittest.TestCase):
         self.assertEqual(normalize(" DHULI MASOOR DAL "), "split red lentils")
         self.assertNotEqual(normalize("fresh okra"), normalize("dried okra"))
         self.assertEqual(match_pantry("chapati", ["atta"])["missing"], [])
+
+    def test_pantry_distinguishes_fresh_and_dried_okra(self):
+        self.assertEqual(normalize("okra"), "fresh okra")
+        self.assertEqual(match_pantry("bhindi_masala", ["okra"])["have"], ["fresh okra"])
+        self.assertIn("dried okra", match_pantry("begova_corba", ["okra"])["missing"])
+        for name in ("dried okra", "bamija"):
+            with self.subTest(name=name):
+                self.assertEqual(match_pantry("begova_corba", [name])["have"], ["dried okra"])
+                self.assertIn("fresh okra", match_pantry("bhindi_masala", [name])["missing"])
+
+    def test_vegan_lassi_maps_soy_and_ground_cardamom(self):
+        batch = apply_diet_variant(get_recipe("sweet_lassi"), scale_recipe("sweet_lassi", 4), "vegan")
+        names = [item["name"] for item in batch["ingredients"]]
+        self.assertIn("ground cardamom", names)
+        self.assertEqual(normalize("ground cardamom"), "ground cardamom")
+        self.assertEqual(normalize("choti elaichi"), "green cardamom")
+        self.assertEqual(normalize("plain soy cultured base"), "plain soy cultured base")
+        self.assertEqual(ingredient_allergen_conflicts(names, {"soy"}),
+                         {"plain soy cultured base": ("soy",)})
+        flags = ingredient_flags()
+        self.assertIn("check_label", flags["plain soy cultured base"])
+        self.assertIn("ground cardamom", flags)
 
     def test_every_new_record_scales(self):
         for r in read_json(ROOT / "docs/pakistani_recipe_sources.json")["recipes"]:

@@ -28,3 +28,9 @@ The live Karahi card gave 6 servings and 45 minutes, compared with 6 servings an
 Across all 45 records, three declared allergen lists exceeded the definite ingredient flags. Lasagne sheets have an egg label flag. Prepared breaded cutlets in Milanesa have wheat/gluten and egg label flags. Vegetable stock in Risotto has a celery label flag. These differences support keeping both the recorded declaration and the package-check qualification.
 
 [Frozen reference cases](../data/eval_cases.json) · [Pakistani adaptations](pakistani_recipe_sources.json) · [Argentinian provenance](argentinian_recipe_sources.json) · [Live publisher metadata and 45 local records](../results/expanded_source_review.json)
+
+## Follow-up from the manual desk review
+
+The [review ledger](recipe_review_ledger.csv) records three revisions for a future reference set. Qualify the celery and sulphites in Risotto by the stock and wine labels (`vivi-01`). Include soy in the optional smoked-tofu substitution for Grah (`vivi-03`). Verify a drained canned-bean weight before revising `vivi-04`. The current 720 g remains a saved recipe estimate.
+
+The live Aloo Palak recipe now follows the publisher’s frozen-spinach note. A future robustness set should revise `r01` to expect use from frozen and extra sauté time. The frozen evaluation inputs and scores retain their original wording.
