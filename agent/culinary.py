@@ -18,13 +18,40 @@ CARDS = (
      "after shaping. Dough behavior and recipe directions matter because rising times vary."),
 )
 PRIVATE = re.compile(r"\b(?:i|my|we|our|allergy|allergic|medical|address|email|telephone|phone)\b", re.I)
+DISH_REQUEST = re.compile(
+    r"^(?:(?:can|could|would) you\s+)?(?:please\s+)?(?:"
+    r"(?:find|search for|look up|give me|show me)\s+(?:(?:me|us)\s+)?(?:an?\s+)?"
+    r"(?:(?:online|external)\s+)?recipe\s+for|"
+    r"(?:(?:i (?:want|need|would like)|i['’]d like)\s+(?:an?\s+)?)?recipe\s+for|"
+    r"(?:find|search for|look up|give me|show me)\s+(?:(?:me|us)\s+)?(?:the\s+)?"
+    r"(?:ingredients|steps|directions|instructions)\s+(?:for|to make)|"
+    r"(?:i (?:want|would like)|i['’]d like|we (?:want|would like))\s+to\s+(?:make|prepare|cook|bake)|"
+    r"how (?:do|can|should) (?:i|we|you)\s+(?:make|prepare|cook|bake)|"
+    r"what (?:goes into|are the ingredients (?:in|for|of))|"
+    r"(?:find|search for|look up|give me|show me)(?:\s+(?:me|us))?(?=\s+.+\s+recipe\b)"
+    r")\s+(.+)", re.I,
+)
+DISH_SUFFIX = re.compile(
+    r"\s+(?:for\s+(?=[\w -]+\s+(?:guests?|people|servings?|portions?|diners?)\b)|"
+    r"(?:and\s+)?(?:scale|convert|compare|give|show|adapt|include|serve)\b|(?:online|on the web)\s*$)", re.I,
+)
+NON_DISH = re.compile(r"\b(?:some|something|anything|food|dishes|recipes|pantry|dinner|lunch|allergens?|"
+                      r"allergies|intoleran\w*|vegan|vegetarian|gluten|dairy|without|safe|safely|password|token)\b", re.I)
 
 
 def public_dish(question):
-    match = re.fullmatch(r"\s*(?:please\s+)?(?:find|search for|look up|give me|show me)\s+(?:an?\s+)?"
-                         r"(?:(?:online|external)\s+)?recipe\s+for\s+([\w' -]{2,65})[?.!]?\s*", question, re.I)
-    if match and not PRIVATE.search(match[1]):
-        return match[1].strip()
+    """Extract a short dish name without forwarding follow-up instructions or personal details."""
+    first_clause = re.split(r"[,!?;\n]|\.(?!\d)", question.strip().strip('"“”'), maxsplit=1)[0]
+    if not (match := DISH_REQUEST.match(first_clause)):
+        return None
+    dish = DISH_SUFFIX.split(match[1], maxsplit=1)[0].strip()
+    dish = re.sub(r"^(?:(?:an?|the|authentic|traditional)\s+)+|\s+recipe$", "", dish, flags=re.I)
+    if (re.fullmatch(r"[\w'’ -]{2,65}", dish) and any(char.isalpha() for char in dish)
+            and not PRIVATE.search(dish) and not NON_DISH.search(dish)
+            and not re.match(r"(?:it|this|that|one|another|your|their|his|her)\b", dish, re.I)
+            and not re.search(r"\d|\b(?:from|using|under|less|more|if)\b", dish, re.I)):
+        return dish.replace("’", "'")
+    return None
 
 
 def culinary_passages(question):

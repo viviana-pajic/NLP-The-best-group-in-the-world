@@ -2,6 +2,8 @@
 
 Tavily Search is the primary configured provider for external recipe discovery and general culinary questions. The existing registered ramen workflow remains available. Brave is optional for general web evidence, and TheMealDB is the credential-free recipe discovery fallback. Local recipe records and source cards work without provider credentials.
 
+A request for a named dish checks the saved recipes first. When no name matches and online lookup is enabled, the agent sends only the dish name to recipe discovery. A confirmed publisher recipe can be scaled and have its supported units converted in the same turn. Serving instructions and dietary details stay in the app.
+
 ## Setup
 
 From the repository root, set `TAVILY_API_KEY` in the ignored local `.env` or the environment of the MCP process. Optionally configure `BRAVE_SEARCH_API_KEY`. Start `python -m mcp_server.server`, then enable `FLAVOR_EXTERNAL_RECIPES=1` in the app terminal before launching Streamlit. `python -m evaluation.preflight` shows credential availability without displaying its value. Set `FLAVOR_OFFLINE=1` in both terminals for an offline deployment.

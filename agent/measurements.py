@@ -4,6 +4,7 @@ import re
 from fractions import Fraction
 
 from flavor_data.ingredients import normalize as normalize_ingredient
+from mcp_server.conversions import convert_units
 
 from .routing import UNIT_ALIASES
 
@@ -30,6 +31,16 @@ _MEASURE_REQUEST = re.compile(
     r"(?:(?P<quantity>how (?:much|many))\s+|(?:give me|express|convert)\s+)", re.I
 )
 _NEEDED = re.compile(r"\s+(?:(?:do|will|would|should)\s+)?(?:i|we) need(?: now)?(?=\s+in\s|$)", re.I)
+_METRIC_BATCH = re.compile(
+    r"\b(?:convert|express|list|give)\b[^.!?;]{0,160}?\b"
+    r"(?:(?:solids?|dry)(?: ingredients)?\s+(?:in|to)\s+(?P<mass>g|grams?)|"
+    r"liquids?(?: ingredients)?\s+(?:in|to)\s+(?P<volume>ml|millilit[er]+s?))\b"
+    r"(?:[^.!?;]{0,50}?\b(?:and\s+)?liquids?(?: ingredients)?\s+(?:in|to)\s+(?P<also_volume>ml|millilit[er]+s?)\b)?",
+    re.I,
+)
+_LIQUID = re.compile(r"(?:(?:warm |cold |lukewarm )?water|(?:whole |skimmed )?milk|"
+                     r"(?:olive|vegetable|sunflower|canola|grapeseed|grape seed) oil|"
+                     r"(?:lemon|lime|orange) juice|(?:chicken|vegetable|beef) (?:stock|broth))", re.I)
 _MEASURE_ITEM = re.compile(
     rf"^(?:the\s+)?(?P<ingredient>[^\W\d_][\w -]{{0,59}}?)"
     rf"(?:\s+(?:to|into|in)\s+(?P<target>{UNITS_PATTERN}|[a-z]{{2,24}}))?$", re.I
@@ -86,3 +97,28 @@ def recipe_conversions(question: str) -> list[dict]:
                     operation["ambiguous_unit"] = True
                 operation["to_unit"] = target
     return list(operations.values())
+
+
+def metric_batch_request(question: str) -> tuple[bool, bool]:
+    matches = list(_METRIC_BATCH.finditer(question))
+    return any(match["mass"] for match in matches), any(match["volume"] or match["also_volume"] for match in matches)
+
+
+def metric_ingredients(ingredients: list[dict], mass: bool, volume: bool) -> tuple[list[dict], list[str], list[dict]]:
+    """Change display units using source measurements and documented densities only."""
+    converted, unconverted, conversions = [], [], []
+    for item in ingredients:
+        name, unit = item["name"], item["unit"]
+        normalized = normalize_ingredient(name) or name.casefold()
+        liquid = unit in {"ml", "l", "fl oz", "imperial fl oz"} or bool(_LIQUID.fullmatch(normalized))
+        target = "ml" if liquid else "g"
+        if (volume if liquid else mass) and target != unit:
+            try:
+                result = convert_units(item["quantity"], unit, target, normalized)
+            except ValueError:
+                unconverted.append(name)
+            else:
+                conversions.append({"objective": "conversion", "status": "completed", "ingredient": name, **result})
+                item = {**item, "quantity": result["converted_amount"], "unit": target}
+        converted.append(item)
+    return converted, unconverted, conversions
