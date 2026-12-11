@@ -10,12 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agent.model_config import LIGHT_ROUTER, ModelSpec
+from agent.model_config import ModelSpec
 from agent.routing import GROQ_MODEL
 from app import dictation
 from app.presentation import render_turn
 from app.session import ChatSession
 from extensions.nemo_adapter import nemo_available
+from flavor_data.connectivity import offline_enabled
 from flavor_data.neo4j_graph import graph_configured
 from mcp_server.scaling import scale_recipe
 
@@ -177,12 +178,13 @@ def assistant_message(result, developer):
 
 st.set_page_config(page_title="Flavor Chef", page_icon="🥣", layout="centered", initial_sidebar_state="auto")
 st.html(f"<style>{(ROOT / 'app' / 'flavor_ui.css').read_text(encoding='utf-8')}</style>")
-offline = getenv("FLAVOR_OFFLINE", "").casefold() in {"1", "true"}
+offline = offline_enabled()
 providers = ("Ollama",) if offline else ("Groq", "Ollama", "Custom")
+groq_spec = f"groq:{GROQ_MODEL}"
 st.session_state.setdefault("history", {})
 settings = st.session_state.setdefault("settings", {
-    "provider": providers[0], "local": False, "router": f"groq:{LIGHT_ROUTER}",
-    "answerer": f"groq:{GROQ_MODEL}", "nemo": False, "strategy": "section", "rerank": False,
+    "provider": providers[0], "local": False, "router": groq_spec,
+    "answerer": groq_spec, "nemo": False, "strategy": "section", "rerank": False,
 })
 with st.sidebar:
     st.markdown("## :material/skillet: Flavor Chef")
@@ -199,17 +201,23 @@ with st.sidebar:
     developer = st.toggle("Developer mode", key="developer_mode", help="Inspect evidence, tools, models and safety checks.")
     if developer:
         control(st.selectbox, "Model provider", "provider", options=providers, index=providers.index(settings["provider"]))
+        if offline:
+            st.caption("Strict offline mode. To use Groq or Custom, restart Streamlit with `FLAVOR_OFFLINE=0`.")
         control(st.toggle, "Local rule mode", "local", value=settings["local"],
                 help="Runs saved recipes and tools without a language model.")
         if settings["provider"] == "Custom" and not settings["local"]:
-            control(st.text_input, "Router", "router", value=settings["router"])
-            control(st.text_input, "Answerer", "answerer", value=settings["answerer"])
+            st.caption("Set each role with `groq:<model>` or `ollama:<tag>`.")
+            control(st.text_input, "Router", "router", value=settings["router"],
+                    help="Chooses whether to search, run a tool, or reply.")
+            control(st.text_input, "Answerer", "answerer", value=settings["answerer"],
+                    help="Writes the reply using the retrieved evidence.")
         has_nemo = nemo_available()
         control(st.checkbox, "NeMo safety rails", "nemo", disabled=not has_nemo, value=settings["nemo"])
         if not has_nemo:
             st.caption("NeMo unavailable. Baseline culinary safety checks are active.")
-        st.caption("Offline" if offline else "Online · external recipes " +
-                   ("enabled" if getenv("FLAVOR_EXTERNAL_RECIPES") == "1" else "disabled"))
+        if not offline:
+            st.caption("Online · external recipes " +
+                       ("enabled" if getenv("FLAVOR_EXTERNAL_RECIPES") == "1" else "disabled"))
         st.caption("Neo4j configured" if graph_configured() else "Neo4j unconfigured")
         with st.expander("Retrieval settings"):
             control(st.selectbox, "Chunking", "strategy", options=("section", "fixed"),

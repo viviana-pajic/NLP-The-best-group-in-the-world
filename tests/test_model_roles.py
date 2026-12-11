@@ -38,12 +38,32 @@ class ModelRoleTests(unittest.TestCase):
     def test_ui_can_switch_to_custom_models_and_reset_session(self):
         from streamlit.testing.v1 import AppTest
         from evaluation.reporting import ROOT
-        with patch.dict(os.environ, {"FLAVOR_OFFLINE": "0"}):
+        with patch.dict(os.environ, {"FLAVOR_OFFLINE": "0", "GROQ_API_KEY": "test-key"}):
             app = AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=45).run()
             app.toggle(key="developer_mode").set_value(True).run()
-            next(v for v in app.selectbox if v.label == "Model provider").set_value("Custom").run()
-            next(v for v in app.text_input if v.label == "Router").set_value("ollama:qwen2.5:0.5b").run()
-            next(v for v in app.text_input if v.label == "Answerer").set_value("ollama:qwen3.5:2b").run()
+            provider = app.selectbox(key="control_provider")
+            self.assertEqual(provider.options, ["Groq", "Ollama", "Custom"])
+            provider.set_value("Custom").run()
+            self.assertEqual([str(s) for s in app.session_state["chat"].model_specs],
+                             ["groq:openai/gpt-oss-20b"] * 2)
+            original_chat = app.session_state["chat"]
+            app.text_input(key="control_answerer").set_value("ollama:qwen3.5:2b").run()
             chat = app.session_state["chat"]
-            self.assertEqual([s.model for s in chat.model_specs], ["qwen2.5:0.5b", "qwen3.5:2b"])
+            self.assertIsNot(chat, original_chat)
+            self.assertEqual([str(s) for s in chat.model_specs], ["groq:openai/gpt-oss-20b", "ollama:qwen3.5:2b"])
+            app.text_input(key="control_router").set_value("ollama:qwen2.5:0.5b").run()
+            app.text_input(key="control_answerer").set_value("groq:openai/gpt-oss-120b").run()
+            self.assertEqual([str(s) for s in app.session_state["chat"].model_specs],
+                             ["ollama:qwen2.5:0.5b", "groq:openai/gpt-oss-120b"])
+            self.assertFalse(app.exception)
+
+    def test_ui_explains_why_strict_offline_hides_cloud_options(self):
+        from streamlit.testing.v1 import AppTest
+        from evaluation.reporting import ROOT
+        with patch.dict(os.environ, {"FLAVOR_OFFLINE": "1"}), patch("agent.model_config.create_groq_model") as cloud:
+            app = AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=45).run()
+            app.toggle(key="developer_mode").set_value(True).run()
+            self.assertEqual(app.selectbox(key="control_provider").options, ["Ollama"])
+            self.assertTrue(any("FLAVOR_OFFLINE=0" in caption.value for caption in app.caption))
+            cloud.assert_not_called()
             self.assertFalse(app.exception)

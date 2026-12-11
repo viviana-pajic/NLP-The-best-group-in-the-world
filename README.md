@@ -156,10 +156,13 @@ From the repository root, start the MCP server in one PowerShell terminal and St
 .\.venv\Scripts\python -m mcp_server.server
 
 # Terminal 2
+$env:FLAVOR_OFFLINE = '0'
 .\.venv\Scripts\python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1
 ```
 
 Open [Flavor Chef](http://127.0.0.1:8501). Pick a starter or enter a question. Use **New conversation** and the sidebar history to switch between independent chats in the current Streamlit session. Open the sidebar control to see history on mobile. **Developer mode** reveals per-turn evidence, tool calls, safety checks and model settings. The default language model is GPT-OSS 20B on Groq. Saved recipe operations remain available when the model cannot be configured.
+
+To compare models, put `GROQ_API_KEY` in the ignored `.env` and select **Developer mode → Model provider → Custom**. Keep **Local rule mode** off. Set the **Router** and **Answerer** separately, using a name such as `groq:openai/gpt-oss-20b` or `ollama:qwen2.5:3b` if that Ollama tag is installed. Strict offline mode (`FLAVOR_OFFLINE=1`) limits the UI to Ollama and local rules.
 
 On supported browsers, select the microphone next to the composer, speak, then select **Stop** to put the transcript into the editable draft. **Cancel** discards the capture. Review the draft and send it yourself. Your browser may send audio to its own recognition service. Flavor Chef receives the draft text and stores no audio. Dictation is disabled in strict offline mode. If your browser, microphone permission, or speech service is unavailable, use the same text composer. [Browser speech recognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition)
 
